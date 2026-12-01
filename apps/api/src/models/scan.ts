@@ -27,3 +27,18 @@ export const wasteScanSchema = new Schema(
   base,
 );
 export const WasteScan = model('WasteScan', wasteScanSchema);
+
+/**
+ * Uploaded photos live in MongoDB (not on local disk) so the API can run on stateless / read-only hosts such as
+ * Vercel. Images are re-encoded to <= 1600px JPEG first (typically 100-400 KB), far below the 16 MB document limit.
+ * They are only readable through the authenticated /ai/files route.
+ */
+export const storedImageSchema = new Schema(
+  {
+    name: { type: String, required: true, unique: true },
+    mime: { type: String, default: 'image/jpeg' },
+    data: { type: Buffer, required: true },
+  },
+  base,
+);
+export const StoredImage = model('StoredImage', storedImageSchema);

@@ -1,16 +1,16 @@
-import fs from 'node:fs/promises';
-import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import sharp from 'sharp';
-import { env } from '../config/env';
+import { StoredImage } from '../models';
 import { badRequest } from '../utils/errors';
 
 // Uploads are validated by content (not the claimed MIME type), re-encoded as JPEG, resized and stripped of
-// EXIF metadata (GPS position, device info) by sharp. Files live outside the web root and are served only
+// EXIF metadata (GPS position, device info) by sharp. Images are stored in MongoDB (see StoredImage) and served only
 // through an authenticated route.
 
 const ALLOWED = new Set(['jpeg', 'png', 'webp']);
-export const MAX_UPLOAD_BYTES = 8 * 1024 * 1024;
+// Kept below Vercel's 4.5 MB request-body limit so users get a clear error instead of a platform 413.
+// The web app downsizes photos to <= 1600px JPEG before upload, so real photos are far smaller.
+export const MAX_UPLOAD_BYTES = 4 * 1024 * 1024;
 
 export async function saveImage(buf: Buffer): Promise<{ name: string; data: Buffer; mime: string }> {
   let meta;
@@ -27,12 +27,11 @@ export async function saveImage(buf: Buffer): Promise<{ name: string; data: Buff
     .jpeg({ quality: 80 })
     .toBuffer(); // metadata dropped by default
   const name = `${randomUUID()}.jpg`;
-  await fs.mkdir(env.UPLOAD_DIR, { recursive: true });
-  await fs.writeFile(path.join(env.UPLOAD_DIR, name), data);
+  await StoredImage.create({ name, mime: 'image/jpeg', data });
   return { name, data, mime: 'image/jpeg' };
 }
 
-export async function readImagePath(name: string) {
+export async function readStoredImage(name: string) {
   if (!/^[0-9a-f-]{36}\.jpg$/.test(name)) throw badRequest('Bad file name');
-  return path.join(env.UPLOAD_DIR, name);
+  return StoredImage.findOne({ name }); // hydrated doc: `data` is a Node Buffer (lean() would return a BSON Binary)
 }

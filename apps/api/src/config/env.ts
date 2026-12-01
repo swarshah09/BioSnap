@@ -1,9 +1,5 @@
 import 'dotenv/config';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { z } from 'zod';
-
-const here = path.dirname(fileURLToPath(import.meta.url));
 
 const Env = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
@@ -22,11 +18,19 @@ const Env = z.object({
   // Demo switches. DEMO_MODE exposes one-click role entry; never enable on a real deployment.
   DEMO_MODE: z.enum(['true', 'false']).default('true'),
   ALLOW_DEMO_RESET: z.enum(['true', 'false']).default('false'),
-  UPLOAD_DIR: z.string().default(path.resolve(here, '../../storage/uploads')),
   COOKIE_SECURE: z.enum(['true', 'false']).optional(),
 });
 
 export const env = Env.parse(process.env);
+
+// A real deployment must never run on the development defaults.
+if (env.NODE_ENV === 'production') {
+  const problems: string[] = [];
+  if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32)
+    problems.push('JWT_SECRET must be set to a random string of at least 32 characters');
+  if (!process.env.MONGODB_URI) problems.push('MONGODB_URI must be set (e.g. a MongoDB Atlas connection string)');
+  if (problems.length) throw new Error(`Invalid production configuration: ${problems.join('; ')}`);
+}
 export const isProd = env.NODE_ENV === 'production';
 export const isTest = env.NODE_ENV === 'test';
 export const demoMode = env.DEMO_MODE === 'true';

@@ -13,7 +13,6 @@ export default defineConfig({
       MONGODB_URI: 'mongodb://127.0.0.1:27017/biosnap_test',
       JWT_SECRET: 'test-secret-test-secret',
       DEMO_MODE: 'true',
-      UPLOAD_DIR: '/tmp/biosnap-test-uploads',
     },
   },
 });

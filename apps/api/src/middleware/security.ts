@@ -3,15 +3,26 @@ import rateLimit from 'express-rate-limit';
 import { clientOrigins, isTest } from '../config/env';
 import { forbidden } from '../utils/errors';
 
+/** True when the Origin is the host this request was addressed to (the web app and API share one domain on Vercel). */
+function isSameHost(origin: string, req: Request) {
+  try {
+    const host = req.get('x-forwarded-host')?.split(',')[0]?.trim() || req.get('host');
+    return !!host && new URL(origin).host === host;
+  } catch {
+    return false;
+  }
+}
+
 /**
  * CSRF defence for cookie auth: state-changing requests must carry a custom header that a cross-site form
- * cannot set, and (when present) the Origin must be one of our allowed origins. Combined with SameSite=Lax cookies.
+ * cannot set, and (when present) the Origin must be an allowed origin or the same host that served the request. Combined with SameSite=Lax cookies.
  */
 export function csrfGuard(req: Request, _res: Response, next: NextFunction) {
   if (['GET', 'HEAD', 'OPTIONS'].includes(req.method)) return next();
   if (req.get('x-biosnap-csrf') !== '1') return next(forbidden('Missing CSRF header'));
   const origin = req.get('origin');
-  if (origin && !clientOrigins.includes(origin) && !isTest) return next(forbidden('Origin not allowed'));
+  if (origin && !isTest && !clientOrigins.includes(origin) && !isSameHost(origin, req))
+    return next(forbidden('Origin not allowed'));
   next();
 }
 

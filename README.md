@@ -72,8 +72,9 @@ Not covered by automation: live camera capture (needs a device camera), real AI 
 
 ## Documentation
 
-[Product overview](docs/PRODUCT_OVERVIEW.md) · [Architecture](docs/ARCHITECTURE.md) · [Database schema](docs/DATABASE_SCHEMA.md) · [API reference](docs/API_REFERENCE.md) · [AI estimation engine](docs/AI_ESTIMATION_ENGINE.md) · [Pricing engine](docs/PRICING_ENGINE.md) · [Business model](docs/BUSINESS_MODEL.md) · [Localization](docs/LOCALIZATION.md) · [Accessibility](docs/ACCESSIBILITY.md) · [Pitch demo guide](docs/PITCH_DEMO_GUIDE.md) · [Pitch Q&A](docs/PITCH_QUESTIONS_AND_ANSWERS.md) · [Known limitations](docs/KNOWN_LIMITATIONS.md) · [Production roadmap](docs/PRODUCTION_ROADMAP.md) · [Requirements traceability](docs/REQUIREMENTS_TRACEABILITY.md)
+[Product overview](docs/PRODUCT_OVERVIEW.md) · [Architecture](docs/ARCHITECTURE.md) · [Database schema](docs/DATABASE_SCHEMA.md) · [API reference](docs/API_REFERENCE.md) · [AI estimation engine](docs/AI_ESTIMATION_ENGINE.md) · [Pricing engine](docs/PRICING_ENGINE.md) · [Business model](docs/BUSINESS_MODEL.md) · [Localization](docs/LOCALIZATION.md) · [Accessibility](docs/ACCESSIBILITY.md) · [Pitch demo guide](docs/PITCH_DEMO_GUIDE.md) · [Pitch Q&A](docs/PITCH_QUESTIONS_AND_ANSWERS.md) · [Known limitations](docs/KNOWN_LIMITATIONS.md) · [Production roadmap](docs/PRODUCTION_ROADMAP.md) · [Deployment](docs/DEPLOYMENT.md) · [Requirements traceability](docs/REQUIREMENTS_TRACEABILITY.md)
 
 ## Deploying
 
-Frontend: any static host (Vercel) – `npm run build -w apps/web`, set the API origin via a rewrite of `/api` to the backend. Backend: Render/Railway (`npm start -w apps/api`), MongoDB Atlas via `MONGODB_URI`, `CLIENT_ORIGINS` set to the web origin, `NODE_ENV=production`, a strong `JWT_SECRET`, `DEMO_MODE=false` for any non-demo deployment.
+One Vercel project serves the web app (static) and the API (serverless function) from the same domain, with MongoDB Atlas as the database.
+See **[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)** for the step-by-step guide. In short: create an Atlas database, `MONGODB_URI=... npm run seed`, import the repo into Vercel, set `MONGODB_URI`, `JWT_SECRET` and `DEMO_MODE`, deploy, then `npm run verify:deploy -- https://your-app.vercel.app`.

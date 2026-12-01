@@ -6,7 +6,8 @@ Interfaces already exist for the items marked ◦; the rest is net-new work.
 * Payments: payout provider (UPI/bank), reconciliation, KYC for farmers/buyers; keep the "simulated" switch for demos ◦ (`Payment` model, `RecordPaymentSchema`).
 * Compiled API build + container images, CI (typecheck, unit, e2e), staging environment, secrets management, backups.
 * MongoDB replica set + transactions for multi-document operations (hub delivery, batch completion, order completion); idempotency keys.
-* Object storage for images, malware scan, signed URLs.
+* Object storage (S3/R2/Vercel Blob) for images instead of MongoDB, malware scan, signed URLs.
+* Global rate limiting (Vercel Firewall or Redis) instead of per-instance memory.
 * Native-speaker review of hi/gu/mr; translate buyer and broker screens; first Rajasthan dialect pilots; recorded voice guidance for top flows ◦ (`RecordedGuidance`); cloud TTS fallback ◦ (`CloudTtsProvider`).
 * Run the live AI providers against real photo sets; add a provider evaluation harness.
 

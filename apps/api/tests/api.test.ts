@@ -106,6 +106,36 @@ describe('authentication & role authorization', () => {
     const st = await seller.get('/ai/status');
     expect(JSON.stringify(st.body)).not.toMatch(/key/i);
   });
+  it('stores uploaded photos in the database and serves them only to the owner or a broker', async () => {
+    const sharp = (await import('sharp')).default;
+    const png = await sharp({ create: { width: 64, height: 48, channels: 3, background: '#7a8f3a' } })
+      .png()
+      .toBuffer();
+    const owner = request.agent(app);
+    await owner
+      .post('/api/v1/auth/login')
+      .set('x-biosnap-csrf', '1')
+      .send({ email: 's1@test.dev', password: 'Passw0rd!' });
+    const scan = await owner
+      .post('/api/v1/ai/scan')
+      .set('x-biosnap-csrf', '1')
+      .field('mode', 'demo')
+      .attach('images', png, 'pile.png');
+    expect(scan.status).toBe(201);
+    const name: string = scan.body.data.images[0];
+    const got = await owner.get(`/api/v1/ai/files/${name}`).buffer(true).parse((res, cb) => {
+      const chunks: Buffer[] = [];
+      res.on('data', (c: Buffer) => chunks.push(c));
+      res.on('end', () => cb(null, Buffer.concat(chunks)));
+    });
+    expect(got.status).toBe(200);
+    expect(got.headers['content-type']).toMatch(/image\/jpeg/);
+    expect((got.body as Buffer).length).toBeGreaterThan(100); // a real JPEG, not an empty body
+    expect((got.body as Buffer)[0]).toBe(0xff); // JPEG magic number
+    expect((await request(app).get(`/api/v1/ai/files/${name}`)).status).toBe(401);
+    expect((await buyer.get(`/ai/files/${name}`)).status).toBe(403);
+  });
+
   it('live AI without a configured key is an explicit error, not a silent demo fallback', async () => {
     const agent = request.agent(app);
     await agent

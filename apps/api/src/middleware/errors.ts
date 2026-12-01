@@ -1,5 +1,6 @@
 import type { NextFunction, Request, Response } from 'express';
 import multer from 'multer';
+import { MAX_UPLOAD_BYTES } from '../services/files';
 import { InvalidTransitionError } from '@biosnap/shared';
 import { AppError } from '../utils/errors';
 import { logger } from '../config/logger';
@@ -21,7 +22,7 @@ export function errorHandler(err: any, req: Request, res: Response, _next: NextF
       ok: false,
       error: {
         code: 'UPLOAD_ERROR',
-        message: err.code === 'LIMIT_FILE_SIZE' ? 'Photo is too large (max 8 MB)' : 'Upload failed',
+        message: err.code === 'LIMIT_FILE_SIZE' ? `Photo is too large (max ${MAX_UPLOAD_BYTES / 1024 / 1024} MB)` : 'Upload failed',
       },
     });
   if (err?.code === 11000)

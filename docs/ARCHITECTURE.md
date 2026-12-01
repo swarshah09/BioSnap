@@ -110,4 +110,9 @@ flowchart LR
 
 ## Security summary
 
-Helmet, restricted CORS, rate limits (auth, AI, global), zod validation everywhere, bcrypt password hashing (`bcryptjs`, cost 10), upload content sniffing + re-encode + EXIF strip (sharp), private image route with ownership check, safe logging (cookie/password redaction), no AI keys in the browser, demo login only when `DEMO_MODE=true`, seed reset refuses production and non dev/demo/test databases. See [KNOWN_LIMITATIONS](KNOWN_LIMITATIONS.md) for what a production hardening pass still needs.
+Helmet, restricted CORS, rate limits (auth, AI, global), zod validation everywhere, bcrypt password hashing (`bcryptjs`, cost 10), upload content sniffing + re-encode + EXIF strip (sharp), photos stored in MongoDB behind a private image route with ownership check, safe logging (cookie/password redaction), no AI keys in the browser, demo login only when `DEMO_MODE=true`, seed reset refuses production and non dev/demo/test databases. See [KNOWN_LIMITATIONS](KNOWN_LIMITATIONS.md) for what a production hardening pass still needs.
+
+
+## Deployment
+
+The same code runs as a long-lived Node server (`npm run dev` / `npm start -w apps/api`) or as a Vercel serverless function (`apps/api/src/vercel.ts`). See [DEPLOYMENT](DEPLOYMENT.md).

@@ -15,6 +15,7 @@ Primary spec: the pitch deck PDF + the master prompt. Requirement-to-code map: `
 - `npm test` shared + API (needs MongoDB; uses db `biosnap_test`) + web unit tests
 - `npm run e2e` Playwright against an isolated seeded DB (`biosnap_e2e_test`, API :4100, web :5273)
 - `npm run typecheck`, `npm run lint`, `npm run build`
+- `npm run build:vercel` builds `.vercel/output` (web + bundled API function); `npm run preview:vercel` serves it locally; `npm run verify:deploy -- <url>` smoke-tests a deployment. Guide: `docs/DEPLOYMENT.md`
 - Demo logins (password `Demo@1234`): farmer@/buyer@/admin@`demo.biosnap.test`
 
 ## Rules that matter (do not break)
@@ -30,6 +31,8 @@ Primary spec: the pitch deck PDF + the master prompt. Requirement-to-code map: `
 10. Authorization is server-side (`requireRole`, `assertOwnerOrBroker`); never rely on hidden UI.
 
 ## Gotchas
+- Vercel: no writable disk, so photos live in MongoDB (`StoredImage`). Never write files at runtime. The API is bundled with esbuild (`keepNames` is required: mongoose resolves `ObjectId` by class name); `sharp` stays external.
+- `sed -i` needs `-i ''` on macOS; prefer Python or the Edit tool for scripted edits.
 - Node 18: keep Vite 5 / Vitest 2 / Playwright 1.49.
 - zsh does not word-split `$VAR`; use arrays or `bash -c` in scripts.
 - The seed runs the real services then back-dates timestamps; do not insert raw documents that bypass services.

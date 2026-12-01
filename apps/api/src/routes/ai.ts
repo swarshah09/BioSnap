@@ -1,13 +1,12 @@
 import { Router } from 'express';
 import multer from 'multer';
-import fs from 'node:fs';
 import { EstimateInputSchema } from '@biosnap/shared';
 import { authenticate, assertOwnerOrBroker, requireRole } from '../middleware/auth';
 import { aiLimiter } from '../middleware/security';
 import { WasteScan } from '../models';
 import { applyEstimate, aiStatus, getScan, runScan } from '../services/scanService';
-import { MAX_UPLOAD_BYTES, readImagePath } from '../services/files';
-import { badRequest, notFound } from '../utils/errors';
+import { MAX_UPLOAD_BYTES, readStoredImage } from '../services/files';
+import { notFound } from '../utils/errors';
 import { objectId, ok, parse, wrap } from '../utils/http';
 import { z } from 'zod';
 
@@ -72,12 +71,12 @@ aiRouter.post(
 aiRouter.get(
   '/files/:name',
   wrap(async (req, res) => {
-    const p = await readImagePath(req.params.name);
     const scan = await WasteScan.findOne({ images: req.params.name }).lean();
     if (!scan) throw notFound('Image');
     assertOwnerOrBroker(scan.seller, req.user);
-    if (!fs.existsSync(p)) throw badRequest('Image not found');
+    const img = await readStoredImage(req.params.name);
+    if (!img) throw notFound('Image');
     res.setHeader('Cache-Control', 'private, max-age=3600');
-    res.type('image/jpeg').sendFile(p);
+    res.type(img.mime || 'image/jpeg').send(img.data);
   }),
 );
