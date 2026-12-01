@@ -1,0 +1,66 @@
+import { useTranslation } from 'react-i18next';
+import { Async } from '@/components/feedback';
+import { DL, Grid, StatCard } from '@/components/data';
+import { Notice } from '@/components/ui';
+import { useGet } from '@/lib/hooks';
+import { money, num, weight } from '@/lib/format';
+import s from './public.module.scss';
+
+export default function Impact() {
+  const { t } = useTranslation();
+  const q = useGet<any>('/analytics/public-impact');
+  return (
+    <div className={s.prose} style={{ maxWidth: 960 }}>
+      <h1>{t('impact.title')}</h1>
+      <Notice tone="warn">{t('impact.demoLabel')}</Notice>
+      <Async q={q}>
+        {(d) => (
+          <>
+            <h2>{t('impact.recorded')}</h2>
+            <Grid min={200}>
+              <StatCard label={t('impact.farmers')} value={num(d.verified.farmers, 0)} />
+              <StatCard
+                label={t('impact.earnings')}
+                value={money(d.verified.farmerEarningsPaise)}
+                tone="gold"
+              />
+              <StatCard label={t('impact.collected')} value={weight(d.verified.residueCollectedKg)} />
+              <StatCard label={t('impact.collections')} value={num(d.verified.completedCollections, 0)} />
+              <StatCard label={t('impact.processed')} value={weight(d.verified.biomassProcessedKg)} />
+              <StatCard label={t('impact.buyers')} value={num(d.verified.industrialBuyersServed, 0)} />
+            </Grid>
+            <h2>{t('impact.modelled')}</h2>
+            <Notice tone="info">{t('impact.modelledNote')}</Notice>
+            <Grid min={220}>
+              <StatCard
+                label={t('impact.burnAvoided')}
+                value={weight(d.modelled.residueBurningAvoidedKg)}
+                hint={t('impact.modelledTag')}
+              />
+              <StatCard
+                label={t('impact.co2Burn')}
+                value={`${num(d.modelled.emissionsAvoidedKgCo2e, 0)} kg CO₂e`}
+                hint={t('impact.modelledTag')}
+              />
+              <StatCard
+                label={t('impact.coal')}
+                value={weight(d.modelled.fossilFuelDisplacedKgCoal)}
+                hint={t('impact.modelledTag')}
+              />
+            </Grid>
+            <h2>{t('impact.assumptions')}</h2>
+            <DL
+              items={[
+                [t('impact.a.burnShare'), `${d.assumptions.burnAvoidedShare * 100}%`],
+                [t('impact.a.co2Burn'), `${num(d.assumptions.co2ePerTonneResidueBurnedKg, 0)} kg CO₂e / t`],
+                [t('impact.a.coalRatio'), `${d.assumptions.coalDisplacementRatio} t / t`],
+                [t('impact.a.co2Coal'), `${num(d.assumptions.co2ePerTonneCoalKg, 0)} kg CO₂e / t`],
+              ]}
+            />
+            <p className={s.sub}>{d.disclaimer}</p>
+          </>
+        )}
+      </Async>
+    </div>
+  );
+}

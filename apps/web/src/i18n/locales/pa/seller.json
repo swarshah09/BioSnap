@@ -1,0 +1,12 @@
+{
+  "seller": {
+    "greeting": "ਸਤ ਸ੍ਰੀ ਅਕਾਲ, {{name}}",
+    "scanMyWaste": "ਮੇਰਾ ਕੂੜਾ ਸਕੈਨ ਕਰੋ",
+    "sellMyWaste": "ਮੇਰਾ ਕੂੜਾ ਵੇਚੋ",
+    "requestPickup": "ਪਿਕਅੱਪ ਮੰਗੋ",
+    "estEarnings": "ਅੰਦਾਜ਼ਨ ਕਮਾਈ"
+  },
+  "help": {
+    "helpMe": "ਮਦਦ ਕਰੋ"
+  }
+}

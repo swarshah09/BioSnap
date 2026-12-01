@@ -1,0 +1,212 @@
+{
+  "market": {
+    "title": "Biomass marketplace",
+    "intro": "Browse processed fuels and raw biomass. Raw biomass is not a finished fuel.",
+    "publicNote": "You can browse without an account. Sign in as a buyer to order.",
+    "register": "Create a buyer account",
+    "search": "Search",
+    "searchPh": "e.g. wheat straw pellets",
+    "productType": "Product type",
+    "material": "Material",
+    "grade": "Quality grade",
+    "maxPrice": "Max price (₹ per tonne)",
+    "minQty": "Min available (kg)",
+    "availability": "Availability",
+    "facility": "Processing facility",
+    "all": "All",
+    "results": "{{count}} products",
+    "available": "Available",
+    "pricePerTonne": "Price per tonne",
+    "pricePerKg": "Price per kg",
+    "onEnquiry": "On enquiry",
+    "moq": "Minimum order",
+    "source": "Source",
+    "delivery": "Delivery / pickup",
+    "signInToOrder": "Sign in to order",
+    "view": "View details",
+    "types": {
+      "RAW_BIOMASS": "Raw biomass",
+      "PELLET": "Biomass pellets",
+      "BRIQUETTE": "Biomass briquettes",
+      "CBG_ENQUIRY": "Compressed Bio-Gas (enquiry)"
+    },
+    "avail": {
+      "IN_STOCK": "In stock",
+      "LOW_STOCK": "Low stock",
+      "OUT_OF_STOCK": "Out of stock",
+      "ENQUIRY_ONLY": "By enquiry"
+    },
+    "opt": {
+      "SELF_PICKUP": "Self-pickup",
+      "DELIVERY": "BioSnap delivery"
+    },
+    "rawNote": "This is raw agricultural residue, not a finished fuel. It has not been pelletised or briquetted.",
+    "cbgNote": "Compressed Bio-Gas comes from anaerobic digestion and gas upgrading, a different process from pelletising. It is available by enquiry only.",
+    "specs": "Specifications",
+    "moisture": "Moisture",
+    "notVerified": "Not verified",
+    "calorific": "Calorific value (indicative)",
+    "ash": "Ash content",
+    "size": "Size",
+    "specDemo": "Specification values are illustrative demonstration data.",
+    "priceBreakdown": "Price",
+    "extra": "Transport, loading and demonstration tax are added at checkout.",
+    "qtyKg": "Quantity (kg)",
+    "qtyHint": "Minimum order {{min}}",
+    "overStock": "Only {{max}} is available. Request a bulk quotation instead.",
+    "addToCart": "Add to cart",
+    "added": "Added to cart",
+    "requestBulk": "Request bulk quotation",
+    "bulkEnquiry": "Bulk enquiry",
+    "cbgEnquire": "Send CBG enquiry"
+  },
+  "cart": {
+    "title": "Cart",
+    "intro": "Review your items before checkout.",
+    "empty": "Your cart is empty",
+    "emptyText": "Browse the marketplace to add biomass products.",
+    "product": "Product",
+    "qty": "Quantity (kg)",
+    "subtotal": "Subtotal",
+    "remove": "Remove",
+    "total": "Items total {{amount}} for {{weight}}",
+    "note": "Transport and taxes are calculated at checkout.",
+    "checkout": "Go to checkout"
+  },
+  "checkout": {
+    "title": "Checkout",
+    "intro": "Choose how you will receive the material.",
+    "fulfilment": "Fulfilment",
+    "mode": {
+      "SELF_PICKUP": "Self-pickup",
+      "DELIVERY": "BioSnap delivery",
+      "RECURRING": "Recurring supply"
+    },
+    "modeText": {
+      "SELF_PICKUP": "Collect from a BioSnap hub with your own vehicle.",
+      "DELIVERY": "BioSnap transports to your plant.",
+      "RECURRING": "Request repeated bulk supply; BioSnap will send a quotation."
+    },
+    "company": "Company name",
+    "gstin": "GSTIN (optional)",
+    "gstinHint": "Use a demonstration value; no verification is done.",
+    "collectFrom": "Collection centre district",
+    "district": "Delivery district",
+    "address": "Delivery address",
+    "date": "Preferred date",
+    "slot": "Time slot",
+    "slots": {
+      "MORNING": "Morning (8–12)",
+      "AFTERNOON": "Afternoon (12–4)",
+      "EVENING": "Evening (4–7)"
+    },
+    "vehicle": "Vehicle number",
+    "vehicleHint": "The vehicle that will collect the material",
+    "contact": "Contact person",
+    "instructions": "Special handling instructions",
+    "summary": "Order summary",
+    "calc": "Calculate total",
+    "subtotal": "Product subtotal",
+    "transport": "Transportation",
+    "selfFree": "Not applicable (self-pickup)",
+    "handling": "Loading & handling",
+    "tax": "Demonstration tax ({{pct}}%)",
+    "total": "Total",
+    "demoTax": "Tax shown is a demonstration value, not real GST.",
+    "place": "Place order",
+    "sendRecurring": "Send recurring request",
+    "recurringNote": "A recurring request does not create an order. BioSnap will send a quotation you can accept.",
+    "recurringSent": "Request sent"
+  },
+  "orders": {
+    "title": "My orders",
+    "intro": "Track every order from placement to completion.",
+    "order": "Order",
+    "tracking": "Order tracking",
+    "items": "Items",
+    "fulfilment": "Delivery / pickup",
+    "payment": "Payment",
+    "simulated": "simulated",
+    "invoice": "Download demo invoice",
+    "invoiceDemo": "Invoices are demonstration documents only and are not tax invoices.",
+    "cancel": "Cancel order",
+    "cancelled": "Order cancelled",
+    "closed": {
+      "CANCELLED": "This order was cancelled.",
+      "REJECTED": "BioSnap could not accept this order."
+    }
+  },
+  "explain": {
+    "placeOrder": {
+      "what": "Press this button to send your order to BioSnap.",
+      "next": "BioSnap confirms it and reserves the stock for you.",
+      "reversible": "You can cancel until the material is ready.",
+      "commitment": "Yes, it is a purchase request at the shown price (demonstration).",
+      "needs": "Company, contact and delivery or collection details."
+    },
+    "cancelOrder": {
+      "what": "This cancels your order and releases the reserved stock.",
+      "next": "BioSnap is told.",
+      "reversible": "You would need to place a new order.",
+      "commitment": "No charge in this demonstration.",
+      "needs": "Nothing."
+    }
+  },
+  "pickup": {
+    "title": "Pickup and delivery",
+    "intro": "Your upcoming collections and deliveries, and where to collect.",
+    "upcoming": "Upcoming",
+    "points": "Collection points",
+    "pointsNote": "Self-pickup is from a BioSnap hub or approved collection centre (demonstration locations)."
+  },
+  "quote": {
+    "title": "Quotations",
+    "intro": "Ask for a price on larger quantities or recurring supply.",
+    "new": "New quotation",
+    "requirementsTitle": "Requirements",
+    "requirementsIntro": "Tell BioSnap what you need regularly and receive an offer.",
+    "newRequirement": "New requirement",
+    "type": "Type",
+    "types": {
+      "BULK": "Bulk quotation",
+      "RECURRING": "Recurring supply",
+      "CBG_ENQUIRY": "CBG enquiry",
+      "REQUIREMENT": "Requirement"
+    },
+    "ref": "Reference",
+    "qty": "Quantity (kg)",
+    "frequency": "Frequency",
+    "freq": {
+      "ONE_TIME": "One time",
+      "WEEKLY": "Weekly",
+      "MONTHLY": "Monthly",
+      "QUARTERLY": "Quarterly"
+    },
+    "target": "Target price (₹ per tonne)",
+    "targetHint": "Optional",
+    "location": "Delivery location",
+    "send": "Send request",
+    "sent": "Request sent to BioSnap",
+    "offer": "Offer",
+    "offerPrice": "Price per tonne (₹)",
+    "accept": "Accept",
+    "decline": "Decline"
+  },
+  "invoices": {
+    "title": "Invoices",
+    "intro": "Demonstration invoices for your orders.",
+    "number": "Invoice",
+    "download": "Download"
+  },
+  "consumer": {
+    "greeting": "Welcome, {{name}}",
+    "intro": "Your biomass procurement overview.",
+    "activeOrders": "Active orders",
+    "completed": "Completed orders",
+    "purchased": "Material purchased",
+    "spend": "Total spend",
+    "recentOrders": "Recent orders",
+    "quotesOpen": "{{count}} quotation(s) open.",
+    "viewAll": "View all"
+  }
+}

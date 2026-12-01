@@ -1,0 +1,358 @@
+@use '../styles/mixins' as m;
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--touch);
+  padding: 0 20px;
+  border-radius: 12px;
+  border: 2px solid transparent;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    transform 0.1s,
+    background 0.15s,
+    box-shadow 0.15s;
+  white-space: nowrap;
+  &:active {
+    transform: translateY(1px);
+  }
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  &.lg {
+    min-height: 60px;
+    font-size: 1.125rem;
+    padding: 0 26px;
+    border-radius: 16px;
+  }
+  &.block {
+    width: 100%;
+  }
+}
+.primary {
+  background: var(--forest);
+  color: #fff;
+  &:hover:not(:disabled) {
+    background: #0f3828;
+  }
+}
+.secondary {
+  background: #fff;
+  color: var(--forest);
+  border-color: var(--forest);
+  &:hover:not(:disabled) {
+    background: var(--sage);
+  }
+}
+.ghost {
+  background: transparent;
+  color: var(--forest);
+  &:hover:not(:disabled) {
+    background: var(--sage);
+  }
+}
+.danger {
+  background: #fff;
+  color: var(--danger);
+  border-color: var(--danger);
+  &:hover:not(:disabled) {
+    background: var(--danger-bg);
+  }
+}
+.gold {
+  background: var(--gold);
+  color: var(--charcoal);
+  &:hover:not(:disabled) {
+    background: #c8962f;
+  }
+}
+.spin {
+  animation: spin 0.9s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.card {
+  @include m.card;
+  &.pad {
+    padding: 20px;
+  }
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.good {
+  background: #dff2e6;
+  color: #14502f;
+  border-color: #a9d8bb;
+}
+.warn {
+  background: var(--warn-bg);
+  color: #6b4a00;
+  border-color: #ecd08c;
+}
+.bad {
+  background: var(--danger-bg);
+  color: #8a1b14;
+  border-color: #f0b4af;
+}
+.info {
+  background: var(--info-bg);
+  color: #15485f;
+  border-color: #a9cfe0;
+}
+.neutral {
+  background: #eef1ee;
+  color: #38463f;
+  border-color: #d3dad5;
+}
+.notice {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid;
+  margin: 0 0 16px;
+  font-size: 0.9375rem;
+  p {
+    margin: 0;
+  }
+  svg {
+    flex: none;
+    margin-top: 2px;
+  }
+}
+.n_warn {
+  background: var(--warn-bg);
+  border-color: #ecd08c;
+  color: #5a3f00;
+}
+.n_info {
+  background: var(--info-bg);
+  border-color: #a9cfe0;
+  color: #15485f;
+}
+.n_bad {
+  background: var(--danger-bg);
+  border-color: #f0b4af;
+  color: #8a1b14;
+}
+.n_good {
+  background: #dff2e6;
+  border-color: #a9d8bb;
+  color: #14502f;
+}
+.pageHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  h1 {
+    margin-bottom: 4px;
+  }
+  .intro {
+    color: var(--text-muted);
+    max-width: 62ch;
+    margin: 0;
+  }
+}
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 30, 22, 0.55);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  z-index: 100;
+}
+.modal {
+  background: #fff;
+  border-radius: 18px;
+  width: min(560px, 100%);
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-2);
+}
+.modalHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px 0;
+  h2 {
+    margin: 0;
+  }
+}
+.modalBody {
+  padding: 16px 20px;
+  overflow: auto;
+}
+.modalFoot {
+  padding: 12px 20px 20px;
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+.iconBtn {
+  width: var(--touch);
+  height: var(--touch);
+  border: 0;
+  background: transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  &:hover {
+    background: var(--sage);
+  }
+}
+.progress {
+  height: 10px;
+  background: var(--sage);
+  border-radius: 99px;
+  overflow: hidden;
+  div {
+    height: 100%;
+    background: var(--green);
+    transition: width 0.3s;
+  }
+}
+.stepper {
+  margin-bottom: 18px;
+  .stepLabel {
+    margin: 0 0 8px;
+    color: var(--text-muted);
+  }
+  ol {
+    display: flex;
+    gap: 6px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  li {
+    flex: 1;
+    height: 8px;
+    border-radius: 99px;
+    background: #d6e0d8;
+    position: relative;
+    span {
+      position: absolute;
+      inset: -9px auto auto 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      overflow: hidden;
+    }
+    &.done {
+      background: var(--green);
+    }
+    &.now {
+      background: var(--gold);
+    }
+  }
+}
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  li {
+    display: flex;
+    gap: 14px;
+    position: relative;
+    padding-bottom: 22px;
+    &:last-child {
+      padding-bottom: 0;
+    }
+    &:not(:last-child)::before {
+      content: '';
+      position: absolute;
+      inset-inline-start: 13px;
+      top: 28px;
+      bottom: 0;
+      width: 2px;
+      background: #cdd8d0;
+    }
+    strong {
+      display: block;
+    }
+    small {
+      color: var(--text-muted);
+    }
+  }
+  .dot {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid #b6c4ba;
+    background: #fff;
+    display: grid;
+    place-items: center;
+    color: #fff;
+  }
+  .done .dot {
+    background: var(--green);
+    border-color: var(--green);
+  }
+  .done:not(:last-child)::before {
+    background: var(--green);
+  }
+  .current .dot {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--charcoal);
+  }
+  .current strong {
+    color: var(--forest);
+  }
+  .todo strong {
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+}
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+  small {
+    display: block;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.8;
+    margin-top: -3px;
+  }
+  span {
+    line-height: 1.05;
+  }
+}

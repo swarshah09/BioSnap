@@ -1,0 +1,9 @@
+# Optional: a local MongoDB for development. (If you already run mongod locally you do not need this.)
+services:
+  mongo:
+    image: mongo:6
+    restart: unless-stopped
+    ports: ["27017:27017"]
+    volumes: ["biosnap-mongo:/data/db"]
+volumes:
+  biosnap-mongo:

@@ -1,0 +1,41 @@
+// BioSnap design tokens. Contrast checked against WCAG AA for the text/background pairs used.
+:root {
+  --forest: #174a36;
+  --green: #27865a;
+  --green-600: #1f6f4a; // text-safe green on white (>= 5.3:1)
+  --sage: #e7f0e8;
+  --ivory: #faf8f2;
+  --earth: #896b49;
+  --earth-700: #6d5337;
+  --charcoal: #172820;
+  --white: #ffffff;
+  --gold: #d5a548;
+  --gold-700: #8a6414;
+  --danger: #b3261e;
+  --danger-bg: #fdecea;
+  --warn-bg: #fff4d6;
+  --info: #1f5d7a;
+  --info-bg: #e4f1f7;
+
+  --text: var(--charcoal);
+  --text-muted: #4a5e55;
+  --bg: var(--ivory);
+  --surface: var(--white);
+  --border: #d8e2da;
+  --focus: #0b57d0;
+
+  --radius: 14px;
+  --radius-sm: 8px;
+  --shadow-1: 0 1px 2px rgba(23, 40, 32, 0.06), 0 2px 8px rgba(23, 40, 32, 0.05);
+  --shadow-2: 0 6px 24px rgba(23, 40, 32, 0.12);
+
+  --font-sans: 'Manrope', 'Noto Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.375rem;
+  --fs-2xl: 1.75rem;
+  --fs-3xl: 2.25rem;
+  --touch: 48px;
+  --gutter: 16px;
+}

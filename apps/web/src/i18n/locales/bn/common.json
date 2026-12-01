@@ -1,0 +1,58 @@
+{
+  "common": {
+    "back": "পিছনে",
+    "cancel": "বাতিল করুন",
+    "close": "বন্ধ করুন",
+    "next": "পরবর্তী",
+    "save": "সংরক্ষণ করুন"
+  },
+  "brand": {
+    "tagline": "গ্রামীণ বর্জ্যকে সবুজ শক্তিতে রূপান্তর"
+  },
+  "nav": {
+    "help": "সাহায্য",
+    "home": "হোম",
+    "scan": "স্ক্যান",
+    "myWaste": "আমার বর্জ্য",
+    "earnings": "আয়"
+  },
+  "units": {
+    "kg": "কেজি",
+    "quintal": "কুইন্টাল",
+    "tonne": "টন",
+    "perKg": "প্রতি কেজি"
+  },
+  "validation": {
+    "required": "অনুগ্রহ করে এটি পূরণ করুন"
+  },
+  "lang": {
+    "title": "ভাষা বেছে নিন",
+    "change": "ভাষা পরিবর্তন করুন"
+  },
+  "voice": {
+    "title": "ভয়েস সহায়তা",
+    "listen": "শুনুন"
+  },
+  "pickupFlow": {
+    "REQUESTED": "অনুরোধ পাওয়া গেছে",
+    "UNDER_REVIEW": "BioSnap অনুরোধ পর্যালোচনা করছে",
+    "CONFIRMED": "পিকআপ নিশ্চিত",
+    "VEHICLE_ASSIGNED": "গাড়ি নির্ধারিত",
+    "ON_THE_WAY": "গাড়ি পথে আছে",
+    "COLLECTED": "বর্জ্য সংগ্রহ হয়েছে",
+    "WEIGHT_VERIFIED": "ওজন যাচাই হয়েছে",
+    "COMPLETED": "পেমেন্ট সম্পূর্ণ"
+  },
+  "biomass": {
+    "wheat_straw": "গমের খড়",
+    "rice_straw": "ধানের খড়",
+    "mustard_stalks": "সরষের কাণ্ড",
+    "cotton_stalks": "তুলার কাণ্ড",
+    "sugarcane_bagasse": "আখের ছিবড়ে",
+    "maize_residue": "ভুট্টার অবশিষ্টাংশ",
+    "groundnut_shells": "চিনাবাদামের খোসা",
+    "rice_husk": "ধানের তুষ",
+    "sawdust": "কাঠের গুঁড়ো",
+    "mixed_biomass": "মিশ্র কৃষি বায়োমাস"
+  }
+}

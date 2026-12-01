@@ -1,0 +1,290 @@
+{
+  "landing": {
+    "hero": {
+      "title": "Turn Agricultural Waste into Real Income.",
+      "text": "BioSnap connects farmers with industrial energy buyers through AI-powered waste assessment, transparent pricing and doorstep collection.",
+      "sell": "Sell Your Waste",
+      "market": "Explore Biomass Marketplace",
+      "scan": "Try AI Waste Scanner",
+      "listen": "Listen to this introduction",
+      "alt": "Golden crop residue in a field at sunrise (illustration)"
+    },
+    "problem": {
+      "title": "A big opportunity is being burned",
+      "sub": "Rajasthan’s farms produce vast amounts of crop residue. Without a buyer, most of it is wasted or burned.",
+      "access": {
+        "title": "No market access",
+        "text": "Smallholder farmers lack local networks to sell heavy crop residue."
+      },
+      "transport": {
+        "title": "Costly transport",
+        "text": "Moving bulky residue to distant plants is not affordable for one farmer."
+      },
+      "burning": {
+        "title": "Stubble burning",
+        "text": "With no profitable alternative, farmers burn residue, harming soil and air."
+      },
+      "procurement": {
+        "title": "Unreliable supply",
+        "text": "Industries that need biomass fuel struggle with fragmented, unorganised supply."
+      }
+    },
+    "how": {
+      "title": "How BioSnap works",
+      "more": "See the full journey",
+      "snap": {
+        "title": "Snap your waste",
+        "text": "Photograph your residue. AI helps identify the material."
+      },
+      "price": {
+        "title": "Get an instant price estimate",
+        "text": "See a fair, transparent range before you commit."
+      },
+      "pickup": {
+        "title": "Schedule doorstep pickup",
+        "text": "A vehicle collects from your farm and weighs on site."
+      },
+      "convert": {
+        "title": "Turn waste into green energy feedstock",
+        "text": "At local hubs it becomes biomass pellets and briquettes for industry."
+      }
+    },
+    "who": {
+      "title": "Everyone gains",
+      "farmers": {
+        "title": "Farmers",
+        "text": "A second income, no transport worries, and a reason not to burn."
+      },
+      "buyers": {
+        "title": "Industrial buyers",
+        "text": "Reliable biomass pellets and briquettes with clear specifications."
+      },
+      "partners": {
+        "title": "Processing partners",
+        "text": "Steady, organised raw material and tracked batches."
+      },
+      "biosnap": {
+        "title": "BioSnap Markets",
+        "text": "Earns from the margin between collection, processing and industrial sales."
+      }
+    },
+    "tech": {
+      "title": "Technology that is honest about what it does",
+      "honest": "BioSnap’s AI identifies material and gives estimates. It never replaces the scale: payment always follows the physically verified weight.",
+      "ai": {
+        "title": "AI material recognition",
+        "text": "A vision model names the residue and says when it is unsure."
+      },
+      "qty": {
+        "title": "Assisted quantity estimation",
+        "text": "Pile size, bags or known weight give a weight range with the maths shown."
+      },
+      "pricing": {
+        "title": "Transparent pricing",
+        "text": "Prices come from a published list, locked at approval."
+      },
+      "chain": {
+        "title": "Digital supply chain",
+        "text": "Listings, pickups, weighing, processing and orders in one system."
+      },
+      "voice": {
+        "title": "Multilingual voice help",
+        "text": "Every screen can be read aloud in the farmer’s language where a voice exists."
+      }
+    },
+    "impact": {
+      "title": "Impact so far",
+      "demoLabel": "Calculated from the fictional demonstration data in this app, not from real operations.",
+      "more": "See impact details"
+    }
+  },
+  "about": {
+    "title": "About BioSnap Markets",
+    "mission": "BioSnap Markets is an AI-powered circular economy platform connecting rural farmers, residue suppliers, biomass processing hubs and industrial energy buyers. This app is a working MVP built for demonstration.",
+    "honestyTitle": "What is real, simulated and planned",
+    "honesty": [
+      "Real in this MVP: accounts and roles, listings, pickups, weighing, payouts logic, processing, inventory, orders, finance calculations, language switching, voice (where the browser has a voice).",
+      "Simulated: payments, vehicle movement, factory processing, market prices, conversion yields and environmental assumptions.",
+      "Planned: real payment gateway, live fleet tracking, native-reviewed translations, recorded voice guidance."
+    ],
+    "contact": "Contact details would appear here. This is a demonstration site.",
+    "placeholder": "Placeholder text for the demonstration. A real policy would be written before launch.",
+    "coverageTitle": "Translation coverage",
+    "coverageText": "Measured from the actual translation files. “Core” covers the farmer workflow, scanner, navigation and voice help.",
+    "cov": {
+      "language": "Language",
+      "status": "Status",
+      "core": "Core workflow",
+      "all": "All screens"
+    }
+  },
+  "how": {
+    "title": "From farm to factory",
+    "intro": "Every kilogram follows the same traceable path.",
+    "cta": "Try the guided demo",
+    "aiTitle": "What the AI does and does not do",
+    "ai": [
+      "It names the residue type and says how sure it is, or asks for a better photo.",
+      "It can describe visible dryness and dirt.",
+      "It does not weigh anything. Quantity comes from sizes, bag counts or a known weight.",
+      "Final payment always follows the scale."
+    ],
+    "chain": {
+      "farmer": {
+        "title": "Farmer",
+        "text": "Has residue and needs a buyer."
+      },
+      "scan": {
+        "title": "AI assessment",
+        "text": "Photo identifies the material."
+      },
+      "price": {
+        "title": "Price estimate",
+        "text": "Range from the price list."
+      },
+      "listing": {
+        "title": "Listing",
+        "text": "Farmer confirms and submits."
+      },
+      "approval": {
+        "title": "BioSnap approval",
+        "text": "Price is locked."
+      },
+      "pickup": {
+        "title": "Farm pickup",
+        "text": "Vehicle collects."
+      },
+      "weight": {
+        "title": "Weight verification",
+        "text": "Scale and quality decide payment."
+      },
+      "payment": {
+        "title": "Farmer payment",
+        "text": "Recorded after weighing."
+      },
+      "hub": {
+        "title": "Processing hub",
+        "text": "Raw biomass becomes pellets or briquettes."
+      },
+      "fuel": {
+        "title": "Pellets, briquettes, CBG",
+        "text": "CBG is a separate process, handled as an enquiry."
+      },
+      "buyer": {
+        "title": "Industrial buyer",
+        "text": "Orders with pickup or delivery."
+      }
+    }
+  },
+  "impact": {
+    "title": "Impact",
+    "demoLabel": "Demonstration data: these figures are calculated from the fictional records in this app.",
+    "recorded": "Recorded in the system",
+    "modelled": "Modelled estimates",
+    "modelledNote": "Modelled values use editable assumptions. They are NOT verified emission reductions and are not carbon credits.",
+    "modelledTag": "Modelled, not verified",
+    "assumptions": "Assumptions used",
+    "farmers": "Participating farmers",
+    "earnings": "Farmer earnings",
+    "collected": "Residue collected",
+    "collections": "Completed collections",
+    "processed": "Biomass processed",
+    "buyers": "Industrial buyers served",
+    "burnAvoided": "Residue burning potentially avoided",
+    "co2Burn": "Emissions potentially avoided (burning)",
+    "coal": "Coal potentially displaced",
+    "co2Coal": "Emissions potentially avoided (coal)",
+    "a": {
+      "burnShare": "Share of collected residue that would otherwise be burned",
+      "co2Burn": "Emissions from burning residue",
+      "coalRatio": "Coal displaced per tonne of pellets/briquettes",
+      "co2Coal": "Emissions per tonne of coal"
+    }
+  },
+  "auth": {
+    "loginTitle": "Sign in",
+    "email": "Email",
+    "password": "Password",
+    "passwordHint": "At least 8 characters",
+    "noAccount": "New here?",
+    "haveAccount": "Already have an account?",
+    "demoHint": "Want to look around? Use one-click demo access.",
+    "registerSeller": "Create a seller account",
+    "registerBuyer": "Create a buyer account",
+    "name": "Full name",
+    "phone": "Phone (optional)",
+    "phoneHint": "Fictional or your own number. We store only what is needed.",
+    "company": "Company name"
+  },
+  "role": {
+    "title": "Who are you?",
+    "sub": "Choose how you will use BioSnap.",
+    "seller": {
+      "title": "I have agricultural waste",
+      "text": "Farmers, suppliers and households: scan, sell and get paid."
+    },
+    "consumer": {
+      "title": "I buy biomass fuel",
+      "text": "Factories and plants: browse pellets, order and track."
+    },
+    "broker": {
+      "title": "I work for BioSnap",
+      "text": "Administrators: sign in to the command centre."
+    }
+  },
+  "demo": {
+    "title": "Demo and pitch mode",
+    "intro": "Enter as any of the three roles with one click, or follow the guided walkthrough in about five to seven minutes.",
+    "dataNote": "Everything here is fictional demonstration data stored in the real database. Changes you make persist across roles.",
+    "disabled": "Demo access is turned off on this server.",
+    "enter": "Enter",
+    "go": "Open as {{role}}",
+    "guideTitle": "Guided pitch walkthrough",
+    "guideText": "Follow the scenes in order. Each button signs in as the right role and opens the right screen.",
+    "as": {
+      "seller": "Experience as a Farmer",
+      "consumer": "Experience as an Industrial Buyer",
+      "broker": "Experience as BioSnap Administrator"
+    },
+    "asText": {
+      "seller": "Scan waste, list it, request pickup and track payment, in a simple voice-guided interface.",
+      "consumer": "Browse pellets, place bulk orders, choose pickup or delivery and track orders.",
+      "broker": "Approve, collect, weigh, pay, process, sell and see the business numbers."
+    },
+    "roleName": {
+      "seller": "farmer",
+      "consumer": "buyer",
+      "broker": "administrator"
+    },
+    "scenes": {
+      "1": {
+        "title": "Farmer onboarding",
+        "text": "Open the farmer app in Hindi. Press the speaker to hear the instructions. Try the language picker."
+      },
+      "2": {
+        "title": "AI waste scanning",
+        "text": "Choose the wheat straw demo sample. See the material, the quantity range and the earnings range. Listen to the result."
+      },
+      "3": {
+        "title": "Waste listing",
+        "text": "Use Sell this waste, confirm the quantity, pick a date and submit with a pickup request."
+      },
+      "4": {
+        "title": "Broker operations",
+        "text": "As administrator open the approval queue, approve the new listing, assign a vehicle, dispatch, collect, verify the weight, record the simulated payment and deliver to a hub."
+      },
+      "5": {
+        "title": "Processing",
+        "text": "Create a processing batch from the raw stock, move it through the stages, and complete it to create finished pellets."
+      },
+      "6": {
+        "title": "Industrial procurement",
+        "text": "As a buyer, browse pellets, add to the cart and place a bulk order with self-pickup or delivery. Then confirm it as administrator."
+      },
+      "7": {
+        "title": "Business impact",
+        "text": "Return to the administrator dashboard to see revenue, direct costs, gross contribution, inventory and farmer earnings update."
+      }
+    }
+  }
+}

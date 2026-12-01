@@ -1,0 +1,12 @@
+{
+  "seller": {
+    "greeting": "নমস্কার, {{name}}",
+    "scanMyWaste": "আমার বর্জ্য স্ক্যান করুন",
+    "sellMyWaste": "আমার বর্জ্য বিক্রি করুন",
+    "requestPickup": "পিকআপ চান",
+    "estEarnings": "আনুমানিক আয়"
+  },
+  "help": {
+    "helpMe": "সাহায্য করুন"
+  }
+}

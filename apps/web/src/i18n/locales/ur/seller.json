@@ -1,0 +1,12 @@
+{
+  "seller": {
+    "greeting": "السلام علیکم، {{name}}",
+    "scanMyWaste": "میرا کچرا اسکین کریں",
+    "sellMyWaste": "میرا کچرا بیچیں",
+    "requestPickup": "پک اپ مانگیں",
+    "estEarnings": "اندازاً آمدنی"
+  },
+  "help": {
+    "helpMe": "میری مدد کریں"
+  }
+}

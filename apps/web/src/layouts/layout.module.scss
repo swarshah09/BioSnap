@@ -1,0 +1,465 @@
+@use '../styles/mixins' as m;
+// ---------- shared header controls
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.ctrl,
+.iconBtn {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 0;
+  background: transparent;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+  color: inherit;
+  position: relative;
+  &:hover {
+    background: rgba(23, 74, 54, 0.08);
+  }
+  &.live {
+    background: var(--gold);
+    color: var(--charcoal);
+  }
+}
+.badge {
+  position: absolute;
+  top: 2px;
+  inset-inline-end: 2px;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 9px;
+  background: var(--danger);
+  color: #fff;
+  font-size: 0.7rem;
+  display: grid;
+  place-items: center;
+  padding: 0 4px;
+}
+.bellWrap {
+  position: relative;
+}
+.popover {
+  position: absolute;
+  inset-inline-end: 0;
+  top: 48px;
+  width: min(340px, 92vw);
+  background: #fff;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-2);
+  z-index: 80;
+  padding: 10px;
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-height: 320px;
+    overflow: auto;
+  }
+  li button {
+    width: 100%;
+    text-align: start;
+    background: none;
+    border: 0;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: grid;
+    &:hover {
+      background: var(--sage);
+    }
+    small {
+      color: var(--text-muted);
+    }
+  }
+  li.unread button {
+    font-weight: 700;
+    border-inline-start: 4px solid var(--gold);
+  }
+}
+.popHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 8px;
+  button {
+    background: none;
+    border: 0;
+    color: var(--green-600);
+    font-weight: 700;
+    cursor: pointer;
+    min-height: 36px;
+  }
+}
+.muted,
+.small {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+.noticeSlot {
+  padding: 0 var(--gutter);
+}
+// ---------- public
+.publicShell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  main {
+    flex: 1;
+  }
+}
+.pubHeader {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(250, 248, 242, 0.96);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--border);
+}
+.pubInner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 10px var(--gutter);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.pubNav {
+  display: none;
+  gap: 4px;
+  margin-inline-start: auto;
+  flex-wrap: wrap;
+  a {
+    padding: 10px 12px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--charcoal);
+    font-weight: 600;
+    &:hover,
+    &.active {
+      background: var(--sage);
+    }
+  }
+  &.open {
+    display: flex;
+    flex-direction: column;
+    order: 5;
+    width: 100%;
+  }
+  @include m.up(m.$bp-md) {
+    display: flex;
+    &.open {
+      flex-direction: row;
+      order: 0;
+      width: auto;
+    }
+  }
+}
+.burger {
+  margin-inline-start: auto;
+  min-height: 44px;
+  min-width: 44px;
+  background: transparent;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  @include m.up(m.$bp-md) {
+    display: none;
+  }
+}
+.pubFooter {
+  background: var(--forest);
+  color: #dfeee5;
+  margin-top: 60px;
+  .pubInner {
+    align-items: flex-start;
+    justify-content: space-between;
+    padding-block: 32px;
+  }
+  nav {
+    display: grid;
+    gap: 2px;
+    a {
+      color: #dfeee5;
+      padding: 6px 0;
+    }
+  }
+  p {
+    margin: 8px 0 0;
+    max-width: 34ch;
+  }
+}
+.footLang {
+  min-height: 44px;
+  border: 2px solid #8fb9a1;
+  color: #fff;
+  background: transparent;
+  border-radius: 10px;
+  padding: 0 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+// ---------- seller (mobile first)
+.sellerShell {
+  min-height: 100vh;
+  background: var(--ivory);
+  padding-bottom: 110px;
+}
+.sellerHeader {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px var(--gutter);
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+}
+.sellerMain {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 18px var(--gutter);
+}
+.bottomNav {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 50;
+  background: #fff;
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  padding-bottom: env(safe-area-inset-bottom);
+  box-shadow: 0 -4px 16px rgba(23, 40, 32, 0.08);
+  a {
+    display: grid;
+    justify-items: center;
+    gap: 2px;
+    padding: 8px 2px 10px;
+    min-height: 64px;
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    font-weight: 700;
+    &.on {
+      color: var(--forest);
+      background: var(--sage);
+    }
+  }
+  .scanTab {
+    position: relative;
+    color: #fff;
+    background: var(--forest);
+    border-radius: 20px 20px 0 0;
+    margin-top: -14px;
+    box-shadow: 0 -4px 14px rgba(23, 74, 54, 0.3);
+    &.on {
+      background: var(--forest);
+      color: #fff;
+    }
+  }
+}
+.headRight {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.helpMe {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--gold);
+  color: var(--charcoal);
+  font-weight: 800;
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  cursor: pointer;
+  margin-inline-end: 4px;
+  &:hover {
+    background: #c8962f;
+  }
+}
+.sellerHeader span[data-wordmark] {
+  @media (max-width: 520px) {
+    display: none;
+  }
+}
+.helpList {
+  display: grid;
+  gap: 10px;
+  margin: 12px 0;
+}
+// ---------- consumer
+.consumerShell {
+  min-height: 100vh;
+}
+.conHeader {
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+.conInner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 8px var(--gutter);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.conNav {
+  display: flex;
+  gap: 2px;
+  flex: 1;
+  overflow-x: auto;
+  a {
+    padding: 10px 12px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--charcoal);
+    font-weight: 600;
+    white-space: nowrap;
+    &.active {
+      background: var(--sage);
+      color: var(--forest);
+    }
+    &:hover {
+      background: #f1f5f1;
+    }
+  }
+}
+.cart {
+  position: relative;
+  min-height: 44px;
+  min-width: 44px;
+  display: grid;
+  place-items: center;
+  color: var(--forest);
+  border-radius: 10px;
+  &:hover {
+    background: var(--sage);
+  }
+}
+.conMain {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px var(--gutter) 60px;
+}
+// ---------- broker (desktop first)
+.brokerShell {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  min-height: 100vh;
+  &.collapsed {
+    grid-template-columns: 68px 1fr;
+    .sidebar span,
+    .sidebar .group p {
+      display: none;
+    }
+    .sidebar a {
+      justify-content: center;
+    }
+    .sideTop {
+      display: none;
+    }
+  }
+  @media (max-width: 860px) {
+    grid-template-columns: 68px 1fr;
+    .sidebar span,
+    .sidebar .group p {
+      display: none;
+    }
+    .sideTop {
+      display: none;
+    }
+  }
+}
+.sidebar {
+  background: var(--forest);
+  color: #dfeee5;
+  padding: 14px 10px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  .sideTop {
+    padding: 6px 8px 14px;
+  }
+  .group {
+    margin-bottom: 10px;
+    p {
+      margin: 8px 10px 4px;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.65;
+    }
+  }
+  a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    min-height: 40px;
+    border-radius: 10px;
+    color: #dfeee5;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    &:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+    &.active {
+      background: #fff;
+      color: var(--forest);
+    }
+  }
+}
+.brokerMain {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: #f4f6f2;
+}
+.brokerBar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  .controls {
+    margin-inline-start: auto;
+  }
+}
+.barTitle {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+.brokerContent {
+  padding: 24px;
+  max-width: 1500px;
+  width: 100%;
+}

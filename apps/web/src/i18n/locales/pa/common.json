@@ -1,0 +1,58 @@
+{
+  "common": {
+    "back": "ਪਿੱਛੇ",
+    "cancel": "ਰੱਦ ਕਰੋ",
+    "close": "ਬੰਦ ਕਰੋ",
+    "next": "ਅੱਗੇ",
+    "save": "ਸੇਵ ਕਰੋ"
+  },
+  "brand": {
+    "tagline": "ਪੇਂਡੂ ਕੂੜੇ ਨੂੰ ਹਰੀ ਊਰਜਾ ਵਿੱਚ ਬਦਲਣਾ"
+  },
+  "nav": {
+    "help": "ਮਦਦ",
+    "home": "ਹੋਮ",
+    "scan": "ਸਕੈਨ",
+    "myWaste": "ਮੇਰਾ ਕੂੜਾ",
+    "earnings": "ਕਮਾਈ"
+  },
+  "units": {
+    "kg": "ਕਿਲੋ",
+    "quintal": "ਕੁਇੰਟਲ",
+    "tonne": "ਟਨ",
+    "perKg": "ਪ੍ਰਤੀ ਕਿਲੋ"
+  },
+  "validation": {
+    "required": "ਕਿਰਪਾ ਕਰਕੇ ਇਹ ਭਰੋ"
+  },
+  "lang": {
+    "title": "ਭਾਸ਼ਾ ਚੁਣੋ",
+    "change": "ਭਾਸ਼ਾ ਬਦਲੋ"
+  },
+  "voice": {
+    "title": "ਆਵਾਜ਼ ਮਦਦ",
+    "listen": "ਸੁਣੋ"
+  },
+  "pickupFlow": {
+    "REQUESTED": "ਬੇਨਤੀ ਮਿਲੀ",
+    "UNDER_REVIEW": "BioSnap ਬੇਨਤੀ ਦੀ ਸਮੀਖਿਆ ਕਰ ਰਿਹਾ ਹੈ",
+    "CONFIRMED": "ਪਿਕਅੱਪ ਪੱਕਾ",
+    "VEHICLE_ASSIGNED": "ਗੱਡੀ ਤੈਅ ਹੋਈ",
+    "ON_THE_WAY": "ਗੱਡੀ ਰਾਹ ਵਿੱਚ ਹੈ",
+    "COLLECTED": "ਕੂੜਾ ਇਕੱਠਾ ਹੋਇਆ",
+    "WEIGHT_VERIFIED": "ਵਜ਼ਨ ਦੀ ਪੁਸ਼ਟੀ ਹੋਈ",
+    "COMPLETED": "ਭੁਗਤਾਨ ਪੂਰਾ"
+  },
+  "biomass": {
+    "wheat_straw": "ਕਣਕ ਦਾ ਤੂੜੀ",
+    "rice_straw": "ਝੋਨੇ ਦੀ ਪਰਾਲੀ",
+    "mustard_stalks": "ਸਰ੍ਹੋਂ ਦੇ ਡੰਡੇ",
+    "cotton_stalks": "ਕਪਾਹ ਦੇ ਡੰਡੇ",
+    "sugarcane_bagasse": "ਗੰਨੇ ਦੀ ਖੋਰੀ",
+    "maize_residue": "ਮੱਕੀ ਦੀ ਰਹਿੰਦ-ਖੂੰਹਦ",
+    "groundnut_shells": "ਮੂੰਗਫਲੀ ਦੇ ਛਿਲਕੇ",
+    "rice_husk": "ਝੋਨੇ ਦੀ ਭੂਸੀ",
+    "sawdust": "ਲੱਕੜ ਦਾ ਬੂਰਾ",
+    "mixed_biomass": "ਮਿਲਿਆ-ਜੁਲਿਆ ਖੇਤੀ ਬਾਇਓਮਾਸ"
+  }
+}

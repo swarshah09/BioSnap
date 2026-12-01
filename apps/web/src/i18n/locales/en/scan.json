@@ -1,0 +1,183 @@
+{
+  "scan": {
+    "title": "Scan My Waste",
+    "intro": "Take a photo of your waste to see what it is, how much there may be and what you may earn.",
+    "mode": {
+      "label": "Analysis mode",
+      "demo": "Demonstration",
+      "live": "Live AI",
+      "demoNote": "Demonstration mode returns sample results to show how BioSnap works. It does not look at your photo.",
+      "liveNote": "Your photos are analysed by the {{provider}} vision model. Results are estimates.",
+      "liveOff": "Live AI is not set up on this server."
+    },
+    "guide": {
+      "title": "Before you take the photo",
+      "readAll": "Read all instructions aloud",
+      "place": "Place the waste where it can be seen clearly.",
+      "whole": "Take a photo of the whole pile.",
+      "light": "Use daylight or good light.",
+      "blur": "Hold the phone steady so the photo is not blurry.",
+      "reference": "If you can, put something of known size beside the pile, such as a 1 metre stick.",
+      "angles": "Take more photos from other sides for a better estimate."
+    },
+    "input": {
+      "title": "Choose how to add a photo",
+      "camera": "Open camera",
+      "cameraHint": "Take a photo now",
+      "upload": "Upload a photo",
+      "uploadHint": "Choose from your phone",
+      "sample": "Try a demo sample",
+      "sampleHint": "No camera needed",
+      "sampleDemoOnly": "Only in demonstration mode"
+    },
+    "sample": {
+      "note": "These are illustrative pictures, not photographs. The result shown is a pre-written demonstration result.",
+      "wheat_straw": "Wheat straw",
+      "rice_straw": "Rice straw",
+      "mustard_stalks": "Mustard stalks",
+      "cotton_stalks": "Cotton stalks",
+      "rice_husk": "Rice husk",
+      "sawdust": "Sawdust",
+      "unclear": "Blurry photo (retake example)",
+      "unsupported": "Not biomass (unsupported example)"
+    },
+    "camera": {
+      "title": "Camera",
+      "consent": "BioSnap needs your permission to use the camera. The photo is used only to analyse your waste.",
+      "start": "Start camera",
+      "useUpload": "Upload a photo instead",
+      "viewfinder": "Live camera view",
+      "hint": "Keep the whole pile inside the frame",
+      "capture": "Take photo",
+      "flash": "Flash",
+      "err": {
+        "denied": "Camera access was blocked. Allow the camera in your browser settings, or upload a photo instead.",
+        "insecure": "The camera only works on a secure (https) page. Please upload a photo instead.",
+        "unsupported": "This browser cannot open the camera. Please upload a photo instead.",
+        "notfound": "No camera was found on this device. Please upload a photo instead.",
+        "inuse": "The camera is being used by another app. Close it and try again.",
+        "other": "The camera could not start. Please try again or upload a photo."
+      }
+    },
+    "preview": {
+      "title": "Your photos",
+      "demoSample": "Demonstration sample",
+      "photo": "Photo {{n}}",
+      "remove": "Remove this photo",
+      "retake": "Retake",
+      "addAngle": "Add another angle",
+      "clear": "Start again"
+    },
+    "quality": {
+      "dark": "Looks dark. Use more light.",
+      "blurry": "Looks blurry. Hold steady.",
+      "ok": "Photo looks usable",
+      "advice": "A clearer photo gives a better estimate. You can retake it, or continue anyway."
+    },
+    "analyse": "Analyse my waste",
+    "analysing": {
+      "demo": "Demonstration mode: loading a sample result…",
+      "live": "Sending your photos to the AI service…"
+    },
+    "result": {
+      "title": "Scan result",
+      "demoBadge": "Demo estimate.",
+      "demoText": "This result comes from demonstration mode and was not produced by analysing your photograph.",
+      "photoAlt": "Your waste photo",
+      "found": "We found {{material}}. You may earn between {{min}} and {{max}} from this waste.",
+      "foundNoPrice": "We found {{material}}. A price is not available for your area yet.",
+      "needInfo": "We found {{material}}. Tell us how much there is so we can show what you may earn.",
+      "retake": "We could not recognise this waste clearly. Please retake the photo or choose the material yourself.",
+      "final": "Final payment is decided after BioSnap weighs your waste and checks its quality.",
+      "material": "Material",
+      "quantity": "Estimated quantity",
+      "earnings": "Estimated earnings",
+      "needsInput": "Needs your input",
+      "quality": "What we can see",
+      "condition": "Condition",
+      "dryness": "Looks",
+      "contamination": "Dirt or other material",
+      "confidence": "Confidence",
+      "alternatives": "Could also be",
+      "use": "Good for",
+      "suggested": "What would help",
+      "priceTitle": "How the price is worked out",
+      "retakeWhy": "The photo is unclear or not a supported material.",
+      "retakeBtn": "Retake photo",
+      "chooseMaterial": "Choose material myself",
+      "needsMore": "We need a little more information to estimate the weight.",
+      "addInfo": "Add information",
+      "edit": "Edit information",
+      "sell": "Sell this waste",
+      "pickup": "Request pickup",
+      "noScan": "No scan yet",
+      "noScanText": "Scan your waste first and the result will appear here."
+    },
+    "dryness": {
+      "dry": "Dry",
+      "slightly_moist": "Slightly moist",
+      "wet": "Wet",
+      "unknown": "Cannot tell from photo"
+    },
+    "contam": {
+      "unknown": "Not sure",
+      "none": "None seen",
+      "low": "A little",
+      "medium": "Some",
+      "high": "A lot"
+    },
+    "confidence": {
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High"
+    },
+    "price": {
+      "perKg": "Price per kg",
+      "perQuintal": "Price per quintal",
+      "perTonne": "Price per tonne",
+      "gross": "Estimated value",
+      "contam": "Dirt adjustment ({{pct}}%)",
+      "pickup": "Pickup charge",
+      "none": "None",
+      "net": "Estimated amount to you",
+      "updated": "Price last updated",
+      "note": "Prices are illustrative demonstration prices and may change before approval."
+    },
+    "method": {
+      "title": "How we estimated this",
+      "DIMENSIONS": "Quantity = pile length × width × height × shape factor, then × the usual weight of this material per cubic metre. We show a range, not one exact number.",
+      "BAGS": "Quantity = number of bags × usual weight of one bag of this material.",
+      "KNOWN_WEIGHT": "You told us the weight, so we used that.",
+      "none": "A photograph alone cannot give a weight. Please add the pile size, the number of bags, or the weight if you know it.",
+      "formula": "Volume {{vol}} m³ (shape factor {{shape}}) × {{dmin}}–{{dmax}} kg per m³."
+    },
+    "limits": {
+      "title": "Limits of this estimate",
+      "list": [
+        "A photo cannot measure weight. The estimate depends on the sizes or counts you give.",
+        "Moisture cannot be measured from a photo. It is checked at weighing.",
+        "Final payment follows the weight and quality measured at collection."
+      ]
+    },
+    "edit": {
+      "title": "Edit information",
+      "material": "Waste type",
+      "choose": "Choose…",
+      "how": "How will you tell us the quantity?",
+      "method": {
+        "DIMENSIONS": "I will measure the pile",
+        "BAGS": "I know the number of bags",
+        "KNOWN_WEIGHT": "I know the weight"
+      },
+      "length": "Length (m)",
+      "width": "Width (m)",
+      "height": "Height (m)",
+      "bags": "Number of bags",
+      "kgPerBag": "Weight of one bag (kg)",
+      "kgPerBagHint": "Optional. We use a usual weight if empty.",
+      "weight": "Weight (kg)",
+      "contamination": "Dirt or other material mixed in",
+      "save": "Save and recalculate"
+    }
+  }
+}

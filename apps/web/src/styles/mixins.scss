@@ -1,0 +1,14 @@
+@mixin up($bp) {
+  @media (min-width: $bp) {
+    @content;
+  }
+}
+$bp-sm: 640px;
+$bp-md: 900px;
+$bp-lg: 1200px;
+@mixin card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-1);
+}

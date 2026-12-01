@@ -1,0 +1,58 @@
+{
+  "common": {
+    "back": "پیچھے",
+    "cancel": "منسوخ کریں",
+    "close": "بند کریں",
+    "next": "اگلا",
+    "save": "محفوظ کریں"
+  },
+  "brand": {
+    "tagline": "دیہی کچرے کو سبز توانائی میں بدلنا"
+  },
+  "nav": {
+    "help": "مدد",
+    "home": "ہوم",
+    "scan": "اسکین",
+    "myWaste": "میرا کچرا",
+    "earnings": "آمدنی"
+  },
+  "units": {
+    "kg": "کلو",
+    "quintal": "کوئنٹل",
+    "tonne": "ٹن",
+    "perKg": "فی کلو"
+  },
+  "validation": {
+    "required": "براہِ کرم یہ پُر کریں"
+  },
+  "lang": {
+    "title": "زبان منتخب کریں",
+    "change": "زبان تبدیل کریں"
+  },
+  "voice": {
+    "title": "آواز کی مدد",
+    "listen": "سنیں"
+  },
+  "pickupFlow": {
+    "REQUESTED": "درخواست موصول ہوئی",
+    "UNDER_REVIEW": "BioSnap درخواست کا جائزہ لے رہا ہے",
+    "CONFIRMED": "پک اپ کی تصدیق",
+    "VEHICLE_ASSIGNED": "گاڑی مقرر ہو گئی",
+    "ON_THE_WAY": "گاڑی راستے میں ہے",
+    "COLLECTED": "کچرا جمع ہو گیا",
+    "WEIGHT_VERIFIED": "وزن کی تصدیق ہو گئی",
+    "COMPLETED": "ادائیگی مکمل"
+  },
+  "biomass": {
+    "wheat_straw": "گندم کا بھوسا",
+    "rice_straw": "دھان کی پرالی",
+    "mustard_stalks": "سرسوں کے ڈنٹھل",
+    "cotton_stalks": "کپاس کے ڈنٹھل",
+    "sugarcane_bagasse": "گنے کا پھوک",
+    "maize_residue": "مکئی کی باقیات",
+    "groundnut_shells": "مونگ پھلی کے چھلکے",
+    "rice_husk": "چاول کی بھوسی",
+    "sawdust": "لکڑی کا برادہ",
+    "mixed_biomass": "ملی جلی زرعی بایوماس"
+  }
+}

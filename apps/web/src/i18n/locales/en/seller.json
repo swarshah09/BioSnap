@@ -1,0 +1,288 @@
+{
+  "seller": {
+    "greeting": "Hello, {{name}}",
+    "intro": "This is your home page. Press the big green button to scan your waste and see how much you can earn. Press the speaker button to hear any page.",
+    "scanMyWaste": "Scan My Waste",
+    "scanHint": "Take a photo and see your price",
+    "sellMyWaste": "Sell My Waste",
+    "requestPickup": "Request Pickup",
+    "estEarnings": "Estimated earnings",
+    "estHint": "Estimate only. Final payment is after weighing.",
+    "pendingPickups": "Pending pickups",
+    "completedSales": "Completed sales",
+    "paymentStatus": "Payment status",
+    "payDue": "{{amount}} to be paid",
+    "payNone": "Nothing due",
+    "paidTotal": "Paid so far: {{amount}}",
+    "localPrices": "Today’s prices near you",
+    "pricesNote": "Illustrative demonstration prices for {{district}}. Not live market rates.",
+    "recent": "Recent waste",
+    "language": "Language",
+    "tapToOpen": "Tap to open",
+    "myWaste": "My Waste",
+    "myWasteIntro": "All the waste you have scanned or listed for sale.",
+    "newListing": "New listing",
+    "tabs": {
+      "all": "All",
+      "draft": "Drafts",
+      "active": "In progress",
+      "paid": "Weighed / paid",
+      "closed": "Closed"
+    },
+    "listingSummary": "{{material}}, about {{qty}}. Status: {{status}}.",
+    "rejected": "This listing was not accepted.",
+    "agreedRate": "Agreed price",
+    "rateNotLocked": "Fixed when BioSnap approves",
+    "rateHint": "The price per kg is fixed when BioSnap approves your listing. Later market changes will not reduce it.",
+    "created": "Created",
+    "paidOn": "{{amount}} paid on {{date}} by {{method}}.",
+    "seePayments": "See all payments",
+    "statusHistory": "What has happened so far",
+    "trackPickup": "Track pickup",
+    "continueDraft": "Continue where I stopped",
+    "cancelListing": "Cancel this listing",
+    "cancelYes": "Yes, cancel",
+    "cancelled": "Listing cancelled",
+    "pickupRequested": "Pickup requested",
+    "rescheduled": "New date saved",
+    "pickupCancelled": "Pickup cancelled",
+    "weightConfirmed": "Thank you. Weight confirmed.",
+    "verifiedTitle": "Weighed and verified",
+    "grossWeight": "Total weight with vehicle/bags",
+    "tare": "Weight of bags/vehicle",
+    "netWeight": "Your waste weight",
+    "grade": "Quality grade",
+    "moisture": "moisture",
+    "grossValue": "Value at agreed price",
+    "deductions": "Deductions",
+    "netPayment": "Net payment to you",
+    "vsEstimate": "We estimated about {{est}} kg from your photo; the scale showed {{act}} kg. This helps us improve.",
+    "verifiedSpeech": "Your waste weighed {{kg}} kilograms. Your net payment is {{amount}}.",
+    "confirmWeight": "Weight is correct",
+    "weightConfirmedOn": "You confirmed this weight on {{date}}.",
+    "pickups": "Pickups",
+    "pickupsIntro": "Follow each pickup from request to payment.",
+    "requestFromListing": "Request from a listing",
+    "pickupProgress": "Pickup progress",
+    "scheduled": "Pickup date",
+    "vehicleInfo": "Your vehicle",
+    "vehicle": "Vehicle",
+    "driver": "Driver",
+    "phone": "Phone",
+    "demoDriver": "Driver and vehicle details are fictional demonstration data. Vehicle location is not tracked live.",
+    "reschedule": "Change pickup date",
+    "cancelPickup": "Cancel pickup",
+    "pickupLocked": "The vehicle is already on the way, so the pickup can no longer be changed here.",
+    "viewListing": "View listing",
+    "pickupSpeech": "Your pickup status is: {{status}}. Pickup date: {{date}}.",
+    "pickupClosed": {
+      "CANCELLED": "This pickup was cancelled. You can request a new one from your listing.",
+      "REJECTED": "BioSnap could not accept this pickup request."
+    },
+    "earnings": "Earnings",
+    "earningsIntro": "Money you have earned and money still to come.",
+    "earningsSpeech": "You have been paid {{total}}. Another {{pending}} is waiting to be paid.",
+    "totalEarned": "Total earned",
+    "pendingPay": "Waiting to be paid",
+    "completedPay": "Completed payments",
+    "qtySold": "Waste sold",
+    "monthly": "Earnings by month",
+    "history": "Transaction history",
+    "date": "Date",
+    "payments": "Payments",
+    "paymentsIntro": "Every payment recorded for you.",
+    "simulated": "Payments in this demonstration are simulated. No real money moves and no bank details are collected.",
+    "preferredMethod": "Preferred payment method",
+    "methodCol": "Method",
+    "reference": "Reference",
+    "statusCol": "Status",
+    "amount": "Amount",
+    "method": {
+      "UPI": "UPI",
+      "BANK_TRANSFER": "Bank transfer",
+      "CASH": "Cash"
+    },
+    "profile": "My profile",
+    "profileIntro": "Your details help BioSnap plan pickups."
+  },
+  "help": {
+    "title": "Help",
+    "sub": "Simple answers. Press the speaker to listen.",
+    "helpMe": "Help me",
+    "helpIntro": "I can read this page aloud, open the help guide, or change voice settings.",
+    "openHelp": "Open help guide",
+    "helplineDemo": "A helpline number would appear here in a real launch. This is a demonstration.",
+    "topics": {
+      "scan": {
+        "q": "How do I scan my waste?",
+        "a": "Press Scan My Waste. Place your waste where it can be seen fully, use daylight and keep the phone steady. Take the photo and press Analyse."
+      },
+      "weight": {
+        "q": "How is my weight decided?",
+        "a": "The photo only gives an estimate. The real weight is measured on a scale when our vehicle collects your waste. You are paid for the weighed amount."
+      },
+      "price": {
+        "q": "How is the price decided?",
+        "a": "The price per kilogram comes from BioSnap’s price list for your area. It is fixed when your listing is approved. Quality and moisture found at weighing can change the final amount."
+      },
+      "pickup": {
+        "q": "How does pickup work?",
+        "a": "After you submit, BioSnap reviews your listing and confirms a date. A vehicle comes to your farm, weighs the waste, and you can follow every step on the pickup page."
+      },
+      "payment": {
+        "q": "When do I get paid?",
+        "a": "After weighing, BioSnap records your payment. In this demonstration payments are simulated."
+      },
+      "voice": {
+        "q": "How do I listen to the page?",
+        "a": "Press any speaker button, or open Voice help to read the whole page, change speed, or choose a voice. Sound never starts by itself unless you turn that on."
+      },
+      "language": {
+        "q": "How do I change language?",
+        "a": "Press the globe button at the top and pick your language. If a voice is not installed for it, we will tell you."
+      }
+    }
+  },
+  "explain": {
+    "labels": {
+      "what": "What this does",
+      "next": "What happens next",
+      "reversible": "Can I undo it?",
+      "commitment": "Is it a financial commitment?",
+      "needs": "What you need"
+    },
+    "scanWaste": {
+      "what": "Press this button to take a photo of your waste. We will show what it is, how much there may be, and what you may earn.",
+      "next": "You see an estimate with the reasons behind it.",
+      "reversible": "Yes. Scanning costs nothing and you can retake the photo.",
+      "commitment": "No. A scan is only an estimate.",
+      "needs": "Your waste, daylight and a steady hand."
+    },
+    "analyse": {
+      "what": "Press this button to check your photo and estimate the material.",
+      "next": "You will see the material, a weight range and an earnings range.",
+      "reversible": "Yes. You can retake or change anything.",
+      "commitment": "No. It is only an estimate.",
+      "needs": "At least one clear photo, or a demonstration sample."
+    },
+    "sellWaste": {
+      "what": "Press this button to list this waste for sale to BioSnap.",
+      "next": "We guide you through a few simple steps and then BioSnap reviews your listing.",
+      "reversible": "Yes. You can save a draft or cancel before collection.",
+      "commitment": "Not yet. You are only listing. Payment depends on the weight and quality found at weighing.",
+      "needs": "Your farm location and a pickup date."
+    },
+    "requestPickup": {
+      "what": "Press this button to ask BioSnap to collect waste from your farm.",
+      "next": "Our team will review your request and confirm a pickup date. Your final payment will be calculated after weighing the waste.",
+      "reversible": "Yes. You can change the date or cancel until the vehicle is on the way.",
+      "commitment": "No money is paid by you. The sale is final only after weighing and your confirmation.",
+      "needs": "Farm location and a date that suits you."
+    },
+    "submitListing": {
+      "what": "Press this button to send your listing to BioSnap for approval.",
+      "next": "BioSnap reviews it, fixes the price and confirms a pickup date.",
+      "reversible": "Yes. You can cancel before the waste is collected.",
+      "commitment": "You are not paid or charged now. You will be paid for the weighed quantity.",
+      "needs": "Check the material, quantity and location on this screen."
+    },
+    "location": {
+      "what": "Press this button to fill in your farm position using your phone.",
+      "next": "Your browser will ask for permission first. Only the position of your farm is used.",
+      "reversible": "Yes. You can type the place instead.",
+      "commitment": "No.",
+      "needs": "Location permission on your phone."
+    },
+    "reschedule": {
+      "what": "Press this button to choose a new pickup date.",
+      "next": "BioSnap confirms the new date. If a vehicle was assigned, BioSnap assigns it again.",
+      "reversible": "Yes, until the vehicle is on the way.",
+      "commitment": "No.",
+      "needs": "A new date."
+    },
+    "cancelPickup": {
+      "what": "This stops the pickup. Your listing stays, and you can ask for a new pickup later.",
+      "next": "BioSnap is told and the vehicle is released.",
+      "reversible": "You can request a new pickup.",
+      "commitment": "No.",
+      "needs": "Nothing."
+    },
+    "cancelListing": {
+      "what": "This removes your listing from sale. Nobody will collect this waste.",
+      "next": "The listing and any pickup are cancelled.",
+      "reversible": "This cannot be undone. You can create a new listing.",
+      "commitment": "No.",
+      "needs": "Nothing."
+    },
+    "confirmWeight": {
+      "what": "Press this button to confirm that the weight shown matches what was weighed.",
+      "next": "We record your confirmation.",
+      "reversible": "If something looks wrong, contact BioSnap before confirming.",
+      "commitment": "It confirms the quantity used to calculate your payment.",
+      "needs": "Compare with the weighing slip."
+    }
+  },
+  "wizard": {
+    "title": "Sell my waste",
+    "noScan": "First scan your waste so we can identify it and estimate the quantity.",
+    "material": "Waste type",
+    "kgMin": "Lowest weight (kg)",
+    "kgMax": "Highest weight (kg)",
+    "qtyNote": "Give a range. Final payment is for the weighed quantity.",
+    "reestimate": "Re-estimate using measurements",
+    "qty": "Quantity",
+    "noPrice": "No price is set for this material in your area yet. BioSnap will price it after review.",
+    "district": "District",
+    "village": "Village or place",
+    "useLocation": "Use my location",
+    "located": "Your farm position was added.",
+    "locationDenied": "We could not get your location. Please type your district and village.",
+    "pickupDate": "Pickup date",
+    "requestPickup": "Also request a pickup from my farm",
+    "noPickup": "No pickup requested yet",
+    "submit": "Submit my listing",
+    "saved": "Saved as draft",
+    "draftSaved": "Your progress is saved as a draft.",
+    "doneText": "Your listing {{code}} was sent to BioSnap.",
+    "nextSteps": [
+      "BioSnap reviews your listing.",
+      "The price per kg is fixed when it is approved.",
+      "A vehicle collects and weighs your waste.",
+      "You are paid for the weighed quantity."
+    ],
+    "viewListing": "View my listing",
+    "steps": {
+      "photo": {
+        "title": "Photograph your waste",
+        "help": "This is the photo and estimate from your scan. If it is wrong, go back and scan again."
+      },
+      "type": {
+        "title": "Confirm waste type",
+        "help": "Check what kind of waste this is. Change it if the scan got it wrong."
+      },
+      "quantity": {
+        "title": "Confirm quantity",
+        "help": "Check how much waste you have. A range is fine."
+      },
+      "earnings": {
+        "title": "Review earnings",
+        "help": "This is what you may earn. The final amount is decided after weighing."
+      },
+      "location": {
+        "title": "Confirm farm location",
+        "help": "Tell us where the waste is so a vehicle can find you."
+      },
+      "date": {
+        "title": "Choose pickup date",
+        "help": "Pick a day that suits you. BioSnap will confirm it."
+      },
+      "review": {
+        "title": "Review and submit",
+        "help": "Check everything, then press submit."
+      },
+      "done": {
+        "title": "Listing sent"
+      }
+    }
+  }
+}

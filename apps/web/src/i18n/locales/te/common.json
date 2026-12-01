@@ -1,0 +1,58 @@
+{
+  "common": {
+    "back": "వెనుకకు",
+    "cancel": "రద్దు చేయి",
+    "close": "మూసివేయి",
+    "next": "తదుపరి",
+    "save": "సేవ్ చేయి"
+  },
+  "brand": {
+    "tagline": "గ్రామీణ వ్యర్థాలను హరిత శక్తిగా మార్చడం"
+  },
+  "nav": {
+    "help": "సహాయం",
+    "home": "హోమ్",
+    "scan": "స్కాన్",
+    "myWaste": "నా వ్యర్థాలు",
+    "earnings": "ఆదాయం"
+  },
+  "units": {
+    "kg": "కిలో",
+    "quintal": "క్వింటాల్",
+    "tonne": "టన్ను",
+    "perKg": "కిలోకు"
+  },
+  "validation": {
+    "required": "దయచేసి ఇది పూరించండి"
+  },
+  "lang": {
+    "title": "భాషను ఎంచుకోండి",
+    "change": "భాషను మార్చండి"
+  },
+  "voice": {
+    "title": "వాయిస్ సహాయం",
+    "listen": "వినండి"
+  },
+  "pickupFlow": {
+    "REQUESTED": "అభ్యర్థన అందింది",
+    "UNDER_REVIEW": "BioSnap అభ్యర్థనను సమీక్షిస్తోంది",
+    "CONFIRMED": "పికప్ నిర్ధారించబడింది",
+    "VEHICLE_ASSIGNED": "వాహనం కేటాయించబడింది",
+    "ON_THE_WAY": "వాహనం దారిలో ఉంది",
+    "COLLECTED": "వ్యర్థాలు సేకరించబడ్డాయి",
+    "WEIGHT_VERIFIED": "బరువు ధృవీకరించబడింది",
+    "COMPLETED": "చెల్లింపు పూర్తయింది"
+  },
+  "biomass": {
+    "wheat_straw": "గోధుమ గడ్డి",
+    "rice_straw": "వరి గడ్డి",
+    "mustard_stalks": "ఆవాల కాండాలు",
+    "cotton_stalks": "పత్తి కాండాలు",
+    "sugarcane_bagasse": "చెరకు పిప్పి",
+    "maize_residue": "మొక్కజొన్న అవశేషాలు",
+    "groundnut_shells": "వేరుశనగ పొట్టు",
+    "rice_husk": "వరి ఊక",
+    "sawdust": "రంపపు పొట్టు",
+    "mixed_biomass": "మిశ్రమ వ్యవసాయ జీవద్రవ్యం"
+  }
+}

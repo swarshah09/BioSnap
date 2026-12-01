@@ -1,0 +1,58 @@
+{
+  "common": {
+    "back": "पछाडि",
+    "cancel": "रद्द गर्नुहोस्",
+    "close": "बन्द गर्नुहोस्",
+    "next": "अर्को",
+    "save": "सुरक्षित गर्नुहोस्"
+  },
+  "brand": {
+    "tagline": "ग्रामीण फोहोरलाई हरित ऊर्जामा रूपान्तरण"
+  },
+  "nav": {
+    "help": "सहायता",
+    "home": "होम",
+    "scan": "स्क्यान",
+    "myWaste": "मेरो फोहोर",
+    "earnings": "आम्दानी"
+  },
+  "units": {
+    "kg": "के.जी.",
+    "quintal": "क्विन्टल",
+    "tonne": "टन",
+    "perKg": "प्रति के.जी."
+  },
+  "validation": {
+    "required": "कृपया यो भर्नुहोस्"
+  },
+  "lang": {
+    "title": "भाषा छान्नुहोस्",
+    "change": "भाषा परिवर्तन गर्नुहोस्"
+  },
+  "voice": {
+    "title": "आवाज सहायता",
+    "listen": "सुन्नुहोस्"
+  },
+  "pickupFlow": {
+    "REQUESTED": "अनुरोध प्राप्त भयो",
+    "UNDER_REVIEW": "BioSnap ले अनुरोध समीक्षा गर्दैछ",
+    "CONFIRMED": "पिकअप पक्का भयो",
+    "VEHICLE_ASSIGNED": "सवारी तोकियो",
+    "ON_THE_WAY": "सवारी बाटोमा छ",
+    "COLLECTED": "फोहोर सङ्कलन भयो",
+    "WEIGHT_VERIFIED": "तौल प्रमाणित भयो",
+    "COMPLETED": "भुक्तानी पूरा"
+  },
+  "biomass": {
+    "wheat_straw": "गहुँको पराल",
+    "rice_straw": "धानको पराल",
+    "mustard_stalks": "तोरीका डाँठ",
+    "cotton_stalks": "कपासका डाँठ",
+    "sugarcane_bagasse": "उखुको खोस्टा",
+    "maize_residue": "मकैको अवशेष",
+    "groundnut_shells": "बदामको बोक्रा",
+    "rice_husk": "धानको भुस",
+    "sawdust": "काठको धुलो",
+    "mixed_biomass": "मिश्रित कृषि बायोमास"
+  }
+}

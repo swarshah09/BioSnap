@@ -1,0 +1,58 @@
+{
+  "common": {
+    "back": "ಹಿಂದೆ",
+    "cancel": "ರದ್ದುಮಾಡಿ",
+    "close": "ಮುಚ್ಚಿ",
+    "next": "ಮುಂದೆ",
+    "save": "ಉಳಿಸಿ"
+  },
+  "brand": {
+    "tagline": "ಗ್ರಾಮೀಣ ತ್ಯಾಜ್ಯವನ್ನು ಹಸಿರು ಶಕ್ತಿಯಾಗಿ ಪರಿವರ್ತಿಸುವುದು"
+  },
+  "nav": {
+    "help": "ಸಹಾಯ",
+    "home": "ಮುಖಪುಟ",
+    "scan": "ಸ್ಕ್ಯಾನ್",
+    "myWaste": "ನನ್ನ ತ್ಯಾಜ್ಯ",
+    "earnings": "ಆದಾಯ"
+  },
+  "units": {
+    "kg": "ಕೆಜಿ",
+    "quintal": "ಕ್ವಿಂಟಾಲ್",
+    "tonne": "ಟನ್",
+    "perKg": "ಪ್ರತಿ ಕೆಜಿಗೆ"
+  },
+  "validation": {
+    "required": "ದಯವಿಟ್ಟು ಇದನ್ನು ಭರ್ತಿಮಾಡಿ"
+  },
+  "lang": {
+    "title": "ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+    "change": "ಭಾಷೆ ಬದಲಿಸಿ"
+  },
+  "voice": {
+    "title": "ಧ್ವನಿ ಸಹಾಯ",
+    "listen": "ಕೇಳಿ"
+  },
+  "pickupFlow": {
+    "REQUESTED": "ವಿನಂತಿ ಸ್ವೀಕರಿಸಲಾಗಿದೆ",
+    "UNDER_REVIEW": "BioSnap ವಿನಂತಿಯನ್ನು ಪರಿಶೀಲಿಸುತ್ತಿದೆ",
+    "CONFIRMED": "ಪಿಕಪ್ ದೃಢಪಟ್ಟಿದೆ",
+    "VEHICLE_ASSIGNED": "ವಾಹನ ನಿಯೋಜಿಸಲಾಗಿದೆ",
+    "ON_THE_WAY": "ವಾಹನ ದಾರಿಯಲ್ಲಿದೆ",
+    "COLLECTED": "ತ್ಯಾಜ್ಯ ಸಂಗ್ರಹಿಸಲಾಗಿದೆ",
+    "WEIGHT_VERIFIED": "ತೂಕ ಪರಿಶೀಲಿಸಲಾಗಿದೆ",
+    "COMPLETED": "ಪಾವತಿ ಪೂರ್ಣಗೊಂಡಿದೆ"
+  },
+  "biomass": {
+    "wheat_straw": "ಗೋಧಿ ಹುಲ್ಲು",
+    "rice_straw": "ಭತ್ತದ ಹುಲ್ಲು",
+    "mustard_stalks": "ಸಾಸಿವೆ ಕಾಂಡಗಳು",
+    "cotton_stalks": "ಹತ್ತಿ ಕಾಂಡಗಳು",
+    "sugarcane_bagasse": "ಕಬ್ಬಿನ ಸಿಪ್ಪೆ",
+    "maize_residue": "ಮೆಕ್ಕೆಜೋಳದ ಅವಶೇಷ",
+    "groundnut_shells": "ಕಡಲೆಕಾಯಿ ಸಿಪ್ಪೆ",
+    "rice_husk": "ಭತ್ತದ ಹೊಟ್ಟು",
+    "sawdust": "ಮರದ ಪುಡಿ",
+    "mixed_biomass": "ಮಿಶ್ರ ಕೃಷಿ ಜೈವಿಕ ರಾಶಿ"
+  }
+}

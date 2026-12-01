@@ -1,0 +1,58 @@
+{
+  "common": {
+    "back": "ପଛକୁ",
+    "cancel": "ବାତିଲ୍ କରନ୍ତୁ",
+    "close": "ବନ୍ଦ କରନ୍ତୁ",
+    "next": "ପରବର୍ତ୍ତୀ",
+    "save": "ସେଭ୍ କରନ୍ତୁ"
+  },
+  "brand": {
+    "tagline": "ଗ୍ରାମୀଣ ବର୍ଜ୍ୟକୁ ସବୁଜ ଶକ୍ତିରେ ପରିଣତ କରିବା"
+  },
+  "nav": {
+    "help": "ସହାୟତା",
+    "home": "ହୋମ୍",
+    "scan": "ସ୍କାନ୍",
+    "myWaste": "ମୋର ବର୍ଜ୍ୟ",
+    "earnings": "ଆୟ"
+  },
+  "units": {
+    "kg": "କିଲୋ",
+    "quintal": "କ୍ୱିଣ୍ଟାଲ୍",
+    "tonne": "ଟନ୍",
+    "perKg": "ପ୍ରତି କିଲୋ"
+  },
+  "validation": {
+    "required": "ଦୟାକରି ଏହା ପୂରଣ କରନ୍ତୁ"
+  },
+  "lang": {
+    "title": "ଭାଷା ବାଛନ୍ତୁ",
+    "change": "ଭାଷା ବଦଳାନ୍ତୁ"
+  },
+  "voice": {
+    "title": "ସ୍ୱର ସହାୟତା",
+    "listen": "ଶୁଣନ୍ତୁ"
+  },
+  "pickupFlow": {
+    "REQUESTED": "ଅନୁରୋଧ ମିଳିଲା",
+    "UNDER_REVIEW": "BioSnap ଅନୁରୋଧ ସମୀକ୍ଷା କରୁଛି",
+    "CONFIRMED": "ପିକଅପ୍ ନିଶ୍ଚିତ",
+    "VEHICLE_ASSIGNED": "ଗାଡ଼ି ନିର୍ଦ୍ଧାରିତ",
+    "ON_THE_WAY": "ଗାଡ଼ି ବାଟରେ ଅଛି",
+    "COLLECTED": "ବର୍ଜ୍ୟ ସଂଗ୍ରହ ହେଲା",
+    "WEIGHT_VERIFIED": "ଓଜନ ଯାଞ୍ଚ ହେଲା",
+    "COMPLETED": "ଦେୟ ସମ୍ପୂର୍ଣ୍ଣ"
+  },
+  "biomass": {
+    "wheat_straw": "ଗହମ ନଡ଼ା",
+    "rice_straw": "ଧାନ ନଡ଼ା",
+    "mustard_stalks": "ସୋରିଷ ଡାଳ",
+    "cotton_stalks": "କପା ଡାଳ",
+    "sugarcane_bagasse": "ଆଖୁ ଛୋଟା",
+    "maize_residue": "ମକା ଅବଶିଷ୍ଟାଂଶ",
+    "groundnut_shells": "ଚିନାବାଦାମ ଖୋସା",
+    "rice_husk": "ଧାନ ଭୁଷି",
+    "sawdust": "କାଠ ଗୁଣ୍ଡ",
+    "mixed_biomass": "ମିଶ୍ରିତ କୃଷି ବାୟୋମାସ୍"
+  }
+}

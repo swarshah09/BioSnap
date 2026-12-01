@@ -1,0 +1,58 @@
+{
+  "common": {
+    "back": "উভতি যাওক",
+    "cancel": "বাতিল কৰক",
+    "close": "বন্ধ কৰক",
+    "next": "পৰৱৰ্তী",
+    "save": "সংৰক্ষণ কৰক"
+  },
+  "brand": {
+    "tagline": "গ্ৰাম্য আৱৰ্জনাক সেউজ শক্তিলৈ ৰূপান্তৰ"
+  },
+  "nav": {
+    "help": "সহায়",
+    "home": "হোম",
+    "scan": "স্কেন",
+    "myWaste": "মোৰ আৱৰ্জনা",
+    "earnings": "উপাৰ্জন"
+  },
+  "units": {
+    "kg": "কিগ্ৰা",
+    "quintal": "কুইণ্টল",
+    "tonne": "টন",
+    "perKg": "প্ৰতি কিগ্ৰা"
+  },
+  "validation": {
+    "required": "অনুগ্ৰহ কৰি এইটো পূৰণ কৰক"
+  },
+  "lang": {
+    "title": "ভাষা বাছনি কৰক",
+    "change": "ভাষা সলনি কৰক"
+  },
+  "voice": {
+    "title": "কণ্ঠ সহায়",
+    "listen": "শুনক"
+  },
+  "pickupFlow": {
+    "REQUESTED": "অনুৰোধ পোৱা গ’ল",
+    "UNDER_REVIEW": "BioSnap-এ অনুৰোধ পৰীক্ষা কৰি আছে",
+    "CONFIRMED": "পিকআপ নিশ্চিত",
+    "VEHICLE_ASSIGNED": "গাড়ী নিৰ্ধাৰিত",
+    "ON_THE_WAY": "গাড়ী বাটত আছে",
+    "COLLECTED": "আৱৰ্জনা সংগ্ৰহ কৰা হ’ল",
+    "WEIGHT_VERIFIED": "ওজন পৰীক্ষা কৰা হ’ল",
+    "COMPLETED": "পেমেণ্ট সম্পূৰ্ণ"
+  },
+  "biomass": {
+    "wheat_straw": "ঘেঁহুৰ নৰা",
+    "rice_straw": "ধানৰ নৰা",
+    "mustard_stalks": "সৰিয়হৰ ডাল",
+    "cotton_stalks": "কপাহৰ ডাল",
+    "sugarcane_bagasse": "কুঁহিয়াৰৰ ছাল",
+    "maize_residue": "বাওঁফুলীৰ অৱশিষ্ট",
+    "groundnut_shells": "চীনাবাদামৰ খোলা",
+    "rice_husk": "ধানৰ কুঁৰা",
+    "sawdust": "কাঠৰ গুড়ি",
+    "mixed_biomass": "মিশ্ৰিত কৃষি বায়োমাছ"
+  }
+}
