@@ -203,8 +203,8 @@ export function MarketplaceView({ base, publicMode = false }: { base: string; pu
                       </div>
                     </dl>
                     <div className={s.pActions}>
-                      <Link className={s.viewBtn} to={publicMode ? '/login' : `/consumer/products/${p._id}`}>
-                        {publicMode ? t('market.signInToOrder') : t('market.view')}
+                      <Link className={s.viewBtn} to={`/consumer/products/${p._id}`}>
+                        {t('market.view')}
                       </Link>
                       <SpeakButton
                         text={`${p.name}. ${t('market.pricePerTonne')} ${p.pricePerTonnePaise ? money(p.pricePerTonnePaise) : t('market.onEnquiry')}. ${t('market.available')} ${p.availableKg != null ? num(p.availableKg, 0) + ' kg' : '-'}.`}

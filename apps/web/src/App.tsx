@@ -24,8 +24,9 @@ export default function App() {
           <Route path="how-it-works" element={P(() => import('./features/public/HowItWorks'))} />
           <Route path="impact" element={P(() => import('./features/public/Impact'))} />
           <Route path="marketplace" element={P(() => import('./features/public/PublicMarketplace'))} />
-          <Route path="login" element={P(() => import('./features/public/Login'))} />
-          <Route path="register" element={P(() => import('./features/public/Register'))} />
+          {/* Sign-in is switched off for now; old links land on the app chooser. */}
+          <Route path="login" element={<Navigate to="/select-role" replace />} />
+          <Route path="register" element={<Navigate to="/select-role" replace />} />
           <Route path="select-role" element={P(() => import('./features/public/SelectRole'))} />
           <Route path="help" element={P(() => import('./features/public/Help'))} />
           <Route path="demo" element={P(() => import('./features/public/Demo'))} />

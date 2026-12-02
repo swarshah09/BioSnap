@@ -11,10 +11,18 @@ import {
   WasteListing,
   B2BOrder,
 } from '../models';
-import { COOKIE, authenticate, issueToken, requireRole } from '../middleware/auth';
+import {
+  COOKIE,
+  authEnabled,
+  authenticate,
+  demoUserFor,
+  issueToken,
+  requestedRole,
+  requireRole,
+} from '../middleware/auth';
 import { authLimiter } from '../middleware/security';
 import jwt from 'jsonwebtoken';
-import { demoMode, env } from '../config/env';
+import { demoMode, env, isAuthDisabled } from '../config/env';
 import { badRequest, conflict, notFound, unauthorized } from '../utils/errors';
 import { objectId, ok, paging, parse, wrap } from '../utils/http';
 import { audit } from '../services/audit';
@@ -33,10 +41,11 @@ const publicUser = (u: any, extra: Record<string, unknown> = {}) => ({
   ...extra,
 });
 
-authRouter.get('/config', (_req, res) => ok(res, { demoMode }));
+authRouter.get('/config', (_req, res) => ok(res, { demoMode, authDisabled: isAuthDisabled() }));
 
 authRouter.post(
   '/register',
+  authEnabled,
   authLimiter,
   wrap(async (req, res) => {
     const d = parse(RegisterSchema, req.body);
@@ -59,6 +68,7 @@ authRouter.post(
 
 authRouter.post(
   '/login',
+  authEnabled,
   authLimiter,
   wrap(async (req, res) => {
     const d = parse(LoginSchema, req.body);
@@ -75,6 +85,7 @@ authRouter.post(
 // One-click role entry for pitch environments. Disabled unless DEMO_MODE=true.
 authRouter.post(
   '/demo-login',
+  authEnabled,
   authLimiter,
   wrap(async (req, res) => {
     if (!demoMode) throw notFound('Route');
@@ -86,7 +97,7 @@ authRouter.post(
   }),
 );
 
-authRouter.post('/logout', (_req, res) => {
+authRouter.post('/logout', authEnabled, (_req, res) => {
   res.clearCookie(COOKIE, { path: '/' });
   ok(res, { loggedOut: true });
 });
@@ -95,6 +106,10 @@ authRouter.post('/logout', (_req, res) => {
 authRouter.get(
   '/session',
   wrap(async (req, res) => {
+    if (isAuthDisabled()) {
+      const role = requestedRole(req);
+      return ok(res, { user: role ? publicUser(await demoUserFor(role)) : null });
+    }
     const token = req.cookies?.[COOKIE];
     if (!token) return ok(res, { user: null });
     try {

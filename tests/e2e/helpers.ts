@@ -1,14 +1,12 @@
 import { expect, type Page } from '@playwright/test';
 
-/** One-click demo role entry (the /demo page is only available when the server runs with DEMO_MODE=true). */
+/** There is no sign-in for now: opening /<role>/dashboard enters that app as its demo user. */
 export async function enterAs(
   page: Page,
   role: 'seller' | 'consumer' | 'broker',
   opts: { keepLanguage?: boolean } = {},
 ) {
-  await page.goto('/demo');
-  const idx = { seller: 0, consumer: 1, broker: 2 }[role];
-  await page.getByRole('button', { name: 'Enter', exact: true }).nth(idx).click();
+  await page.goto(`/${role}/dashboard`);
   await expect(page).toHaveURL(new RegExp(`/${role}/dashboard`));
   // The demo farmer's saved language is Hindi (pitch scene 1). Tests switch to English through the real language picker.
   if (!opts.keepLanguage) await setLanguage(page, 'English');
@@ -29,8 +27,7 @@ export async function setLanguage(page: Page, nativeName: string) {
 
 export const rupees = (n: number) => new RegExp(`₹\\s?${n.toLocaleString('en-IN')}`);
 
-/** Switch the pitch demo between roles without leaving the browser (same database, same session cookie swap). */
+/** Switch the pitch demo between roles without leaving the browser (same database). */
 export async function switchRole(page: Page, role: 'seller' | 'consumer' | 'broker') {
-  await page.request.post('/api/v1/auth/logout', { headers: { 'x-biosnap-csrf': '1' } });
   await enterAs(page, role);
 }

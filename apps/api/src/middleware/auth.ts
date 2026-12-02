@@ -1,9 +1,9 @@
 import type { NextFunction, Request, Response } from 'express';
 import jwt from 'jsonwebtoken';
-import type { Role } from '@biosnap/shared';
-import { env, isProd } from '../config/env';
+import { ROLES, type Role } from '@biosnap/shared';
+import { env, isAuthDisabled, isProd } from '../config/env';
 import { User } from '../models';
-import { forbidden, unauthorized } from '../utils/errors';
+import { AppError, badRequest, forbidden, unauthorized } from '../utils/errors';
 
 export const COOKIE = 'biosnap_token';
 
@@ -24,9 +24,36 @@ declare module 'express-serve-static-core' {
   }
 }
 
-/** Loads the user from the JWT cookie. The role is re-read from the database on every request, never trusted from the token. */
+export const ROLE_HEADER = 'x-biosnap-role';
+
+/** The role named by the request header, or undefined when absent. An unknown role is a client error. */
+export function requestedRole(req: Request): Role | undefined {
+  const raw = req.get(ROLE_HEADER);
+  if (!raw) return undefined;
+  if (!(ROLES as readonly string[]).includes(raw)) throw badRequest(`Unknown role "${raw}"`, 'BAD_ROLE');
+  return raw as Role;
+}
+
+/** No-auth mode: the seeded demo user for a role. */
+export async function demoUserFor(role: Role) {
+  const user = await User.findOne({ role, isDemo: true, status: 'ACTIVE' }).sort({ createdAt: 1 });
+  if (!user) throw badRequest('Demo data is not seeded. Run "npm run seed".', 'NOT_SEEDED');
+  return user;
+}
+
+/** Guards the sign-in endpoints: they are switched off while AUTH_DISABLED=true. */
+export function authEnabled(_req: Request, _res: Response, next: NextFunction) {
+  if (isAuthDisabled()) return next(new AppError(404, 'AUTH_DISABLED', 'Sign-in is switched off in this build'));
+  next();
+}
+
+/** Loads the user from the JWT cookie (or, in no-auth mode, from the role header). The role is re-read from the database on every request, never trusted from the token. */
 export async function authenticate(req: Request, _res: Response, next: NextFunction) {
   try {
+    if (isAuthDisabled()) {
+      req.user = await demoUserFor(requestedRole(req) ?? 'seller');
+      return next();
+    }
     const token = req.cookies?.[COOKIE];
     if (!token) throw unauthorized();
     let payload: any;

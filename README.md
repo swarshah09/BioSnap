@@ -14,7 +14,7 @@ npm run seed          # deterministic demo data (25 farmers, 8 buyers, 30 listin
 npm run dev           # API http://localhost:4000 · web http://localhost:5173
 ```
 
-Open <http://localhost:5173/demo> and pick a role (one click, no password). Or sign in with password `Demo@1234`:
+Open <http://localhost:5173/> and choose **Open app** (or <http://localhost:5173/demo> for the guided walkthrough). **There is no sign-in for now** (`AUTH_DISABLED=true`): each app opens directly as its seeded demo user, and the *Switch app* button moves between farmer, buyer and admin. Role permissions are still enforced by the API. To bring sign-in back, set `AUTH_DISABLED=false`; the demo accounts then use password `Demo@1234`:
 `farmer@demo.biosnap.test` · `buyer@demo.biosnap.test` · `admin@demo.biosnap.test`.
 
 No AI key and no internet connection to an AI provider are required: the app runs in *demonstration analysis* mode. To use a real vision model, copy `.env.example`, set `AI_PROVIDER=gemini|anthropic|openai` plus its key, and use the **Live AI** toggle on the scan page. Failures are shown as errors – never silently replaced by fake results.

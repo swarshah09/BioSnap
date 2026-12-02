@@ -16,7 +16,8 @@ Primary spec: the pitch deck PDF + the master prompt. Requirement-to-code map: `
 - `npm run e2e` Playwright against an isolated seeded DB (`biosnap_e2e_test`, API :4100, web :5273)
 - `npm run typecheck`, `npm run lint`, `npm run build`
 - `npm run build:vercel` builds `.vercel/output` (web + bundled API function); `npm run preview:vercel` serves it locally; `npm run verify:deploy -- <url>` smoke-tests a deployment. Guide: `docs/DEPLOYMENT.md`
-- Demo logins (password `Demo@1234`): farmer@/buyer@/admin@`demo.biosnap.test`
+- **Sign-in is temporarily OFF** (`AUTH_DISABLED=true`, the default): no login/logout UI; the web sends `x-biosnap-role` (from the URL: /seller, /consumer, /broker) and the API acts as that role's seeded demo user. Role checks (`requireRole`, `assertOwnerOrBroker`) still apply. To bring sign-in back set `AUTH_DISABLED=false`: the JWT-cookie code and endpoints are intact; restore `Login`/`Register` pages from git history (`git log -- apps/web/src/features/public/Login.tsx`), re-add sign-out in `layouts/Chrome.tsx` and drop `lib/role.ts`.
+- Demo logins for sign-in mode (password `Demo@1234`): farmer@/buyer@/admin@`demo.biosnap.test`
 
 ## Rules that matter (do not break)
 1. **Money = integer paise, weight = kg.** Format only at the edge (`apps/web/src/lib/format.ts`).

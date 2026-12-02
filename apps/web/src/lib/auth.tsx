@@ -1,8 +1,9 @@
 import { createContext, useContext, type ReactNode } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
+import { useLocation } from 'react-router-dom';
 import type { Role } from '@biosnap/shared';
 import { api } from './api';
-import { setAppLanguage } from '@/i18n';
+import { roleFromPath } from './role';
 
 export interface Me {
   id: string;
@@ -13,43 +14,29 @@ export interface Me {
   isDemo: boolean;
 }
 interface Ctx {
+  /** The demo user for the app the visitor is in (null on public pages). There is no sign-in for now. */
   user: Me | null;
   loading: boolean;
-  refresh: () => Promise<unknown>;
-  signIn: (u: Me) => void;
-  signOut: () => Promise<void>;
 }
 const AuthCtx = createContext<Ctx>(null as unknown as Ctx);
 export const useAuth = () => useContext(AuthCtx);
-export const homeFor = (role: Role) => `/${role === 'consumer' ? 'consumer' : role}/dashboard`;
+export const homeFor = (role: Role) => `/${role}/dashboard`;
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const qc = useQueryClient();
+  const role = roleFromPath(useLocation().pathname);
   const q = useQuery<Me | null>({
-    queryKey: ['me'],
+    queryKey: ['me', role],
     queryFn: () =>
       api
         .get<{ user: Me | null }>('/auth/session')
         .then((r) => r.user)
         .catch(() => null),
+    enabled: !!role,
     staleTime: 60_000,
     retry: false,
   });
-  const signIn = (u: Me) => {
-    // Drop cached data from the previous account, but keep the session entry so route guards never see a "no user" gap.
-    qc.removeQueries({ predicate: (q) => q.queryKey[0] !== 'me' });
-    qc.setQueryData(['me'], u);
-    if (u.language) setAppLanguage(u.language).catch(() => undefined);
-  };
-  const signOut = async () => {
-    await api.post('/auth/logout').catch(() => undefined);
-    qc.removeQueries({ predicate: (q) => q.queryKey[0] !== 'me' });
-    qc.setQueryData(['me'], null);
-  };
   return (
-    <AuthCtx.Provider
-      value={{ user: q.data ?? null, loading: q.isLoading, refresh: q.refetch, signIn, signOut }}
-    >
+    <AuthCtx.Provider value={{ user: role ? (q.data ?? null) : null, loading: !!role && q.isLoading }}>
       {children}
     </AuthCtx.Provider>
   );

@@ -10,6 +10,8 @@ export class ApiError extends Error {
   }
 }
 
+import { currentRole } from './role';
+
 const BASE = '/api/v1';
 
 async function request<T>(
@@ -21,7 +23,11 @@ async function request<T>(
   const res = await fetch(BASE + url, {
     method,
     credentials: 'include',
-    headers: { 'x-biosnap-csrf': '1', ...(body !== undefined ? { 'content-type': 'application/json' } : {}) },
+    headers: {
+      'x-biosnap-csrf': '1',
+      ...(currentRole() ? { 'x-biosnap-role': currentRole()! } : {}),
+      ...(body !== undefined ? { 'content-type': 'application/json' } : {}),
+    },
     body: form ?? (body !== undefined ? JSON.stringify(body) : undefined),
   });
   const json = await res.json().catch(() => null);

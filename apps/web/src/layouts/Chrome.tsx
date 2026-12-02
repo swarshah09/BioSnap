@@ -2,10 +2,9 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useQuery } from '@tanstack/react-query';
-import { Bell, Globe, LogOut, Volume2 } from 'lucide-react';
+import { ArrowLeftRight, Bell, Globe, Volume2 } from 'lucide-react';
 import { LANGUAGE_MAP } from '@biosnap/shared';
 import { api } from '@/lib/api';
-import { useAuth } from '@/lib/auth';
 import { LanguageDialog } from '@/components/LanguageDialog';
 import { Toaster } from '@/components/feedback';
 import { VoiceNotice, VoicePanel } from '@/voice/components';
@@ -90,7 +89,7 @@ export function NotificationBell() {
   );
 }
 
-/** Language + voice + (when signed in) notifications and sign-out. Shared by all four layouts. */
+/** Language + voice + (inside an app) notifications and a switch-app link. Shared by all four layouts. */
 export function HeaderControls({
   chrome,
   signedIn = false,
@@ -101,8 +100,6 @@ export function HeaderControls({
   compact?: boolean;
 }) {
   const { t, i18n } = useTranslation();
-  const { signOut } = useAuth();
-  const nav = useNavigate();
   const status = useVoice((v) => v.status);
   const cur = LANGUAGE_MAP[i18n.language];
   return (
@@ -128,18 +125,10 @@ export function HeaderControls({
       </button>
       {signedIn && <NotificationBell />}
       {signedIn && (
-        <button
-          type="button"
-          className={s.ctrl}
-          onClick={async () => {
-            await signOut();
-            nav('/');
-          }}
-          aria-label={t('nav.logout')}
-        >
-          <LogOut size={20} aria-hidden />
-          {!compact && <span>{t('nav.logout')}</span>}
-        </button>
+        <Link to="/select-role" className={s.ctrl} aria-label={t('nav.switchApp')}>
+          <ArrowLeftRight size={20} aria-hidden />
+          {!compact && <span>{t('nav.switchApp')}</span>}
+        </Link>
       )}
     </div>
   );

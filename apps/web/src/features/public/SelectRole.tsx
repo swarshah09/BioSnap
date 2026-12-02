@@ -7,9 +7,9 @@ import s from './public.module.scss';
 export default function SelectRole() {
   const { t } = useTranslation();
   const roles = [
-    ['/register?role=seller', Tractor, 'seller'],
-    ['/register?role=consumer', Factory, 'consumer'],
-    ['/login', ShieldCheck, 'broker'],
+    ['/seller/dashboard', Tractor, 'seller'],
+    ['/consumer/dashboard', Factory, 'consumer'],
+    ['/broker/dashboard', ShieldCheck, 'broker'],
   ] as const;
   return (
     <div className={s.authCard} style={{ maxWidth: 640 }}>

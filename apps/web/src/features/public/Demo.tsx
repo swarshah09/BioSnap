@@ -1,14 +1,11 @@
 import { useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { useMutation, useQuery } from '@tanstack/react-query';
 import { Factory, ShieldCheck, Tractor } from 'lucide-react';
 import type { Role } from '@biosnap/shared';
-import { api } from '@/lib/api';
-import { homeFor, useAuth, type Me } from '@/lib/auth';
+import { homeFor } from '@/lib/auth';
 import { Button, Card, Notice } from '@/components/ui';
 import { setAppLanguage } from '@/i18n';
-import { useErrorText } from '@/lib/hooks';
 import { SpeakButton } from '@/voice/components';
 import s from './public.module.scss';
 
@@ -27,33 +24,19 @@ const ROLES: [Role, typeof Tractor][] = [
   ['broker', ShieldCheck],
 ];
 
-/** One-click role entry + guided pitch walkthrough. Only works when the server runs with DEMO_MODE=true. */
+/** One-click app entry + guided pitch walkthrough. There is no sign-in for now: each app opens as its demo user. */
 export default function Demo() {
   const { t } = useTranslation();
-  const { user, signIn } = useAuth();
   const nav = useNavigate();
   const [sp] = useSearchParams();
-  const errText = useErrorText();
-  const cfg = useQuery({
-    queryKey: ['auth-config'],
-    queryFn: () => api.get<{ demoMode: boolean }>('/auth/config'),
-  });
-  const enter = useMutation({
-    mutationFn: async ({ role, to, lang }: { role: Role; to?: string; lang?: string }) => {
-      const u = user?.role === role ? user : await api.post<Me>('/auth/demo-login', { role });
-      return { u, to: to ?? homeFor(role), lang };
-    },
-    onSuccess: async ({ u, to, lang }) => {
-      if (u !== user) signIn(u);
-      if (lang) await setAppLanguage(lang); // scene 1 demonstrates a regional-language farmer experience
-      nav(to);
-    },
-  });
+  const go = async (to: string, lang?: string) => {
+    if (lang) await setAppLanguage(lang); // scene 1 demonstrates a regional-language farmer experience
+    nav(to);
+  };
   useEffect(() => {
-    if (sp.get('goto') === 'scan' && cfg.data?.demoMode && !enter.isPending && !enter.isSuccess)
-      enter.mutate({ role: 'seller', to: '/seller/scan' });
+    if (sp.get('goto') === 'scan') nav('/seller/scan', { replace: true });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [cfg.data?.demoMode]);
+  }, []);
 
   return (
     <div className={s.prose} style={{ maxWidth: 960 }}>
@@ -62,8 +45,6 @@ export default function Demo() {
       </h1>
       <p>{t('demo.intro')}</p>
       <Notice tone="warn">{t('demo.dataNote')}</Notice>
-      {cfg.data && !cfg.data.demoMode && <Notice tone="bad">{t('demo.disabled')}</Notice>}
-      {enter.error && <Notice tone="bad">{errText(enter.error)}</Notice>}
       <div className={s.demoGrid}>
         {ROLES.map(([role, Icon]) => (
           <Card key={role}>
@@ -73,9 +54,7 @@ export default function Demo() {
             <Button
               block
               size="lg"
-              loading={enter.isPending && enter.variables?.role === role}
-              disabled={cfg.data?.demoMode === false}
-              onClick={() => enter.mutate({ role })}
+              onClick={() => go(homeFor(role))}
             >
               {t('demo.enter')}
             </Button>
@@ -93,10 +72,7 @@ export default function Demo() {
           <div className={s.row}>
             <Button
               variant="secondary"
-              disabled={cfg.data?.demoMode === false}
-              onClick={() =>
-                enter.mutate({ role: sc.role, to: sc.to, lang: 'lang' in sc ? sc.lang : undefined })
-              }
+              onClick={() => go(sc.to, 'lang' in sc ? sc.lang : undefined)}
             >
               {t('demo.go', { role: t(`demo.roleName.${sc.role}`) })}
             </Button>

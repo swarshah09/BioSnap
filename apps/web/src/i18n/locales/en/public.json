@@ -229,14 +229,13 @@
     },
     "broker": {
       "title": "I work for BioSnap",
-      "text": "Administrators: sign in to the command centre."
+      "text": "Administrators: open the command centre."
     }
   },
   "demo": {
     "title": "Demo and pitch mode",
     "intro": "Enter as any of the three roles with one click, or follow the guided walkthrough in about five to seven minutes.",
     "dataNote": "Everything here is fictional demonstration data stored in the real database. Changes you make persist across roles.",
-    "disabled": "Demo access is turned off on this server.",
     "enter": "Enter",
     "go": "Open as {{role}}",
     "guideTitle": "Guided pitch walkthrough",

@@ -8,7 +8,7 @@ export default function PublicMarketplace() {
   return (
     <div style={{ maxWidth: 1200, margin: '0 auto', padding: '28px var(--gutter)' }}>
       <Notice tone="info">
-        {t('market.publicNote')} <Link to="/register?role=consumer">{t('market.register')}</Link>
+        {t('market.publicNote')} <Link to="/consumer/marketplace">{t('market.register')}</Link>
       </Notice>
       <MarketplaceView base="/marketplace" publicMode />
     </div>

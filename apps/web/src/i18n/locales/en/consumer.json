@@ -2,8 +2,8 @@
   "market": {
     "title": "Biomass marketplace",
     "intro": "Browse processed fuels and raw biomass. Raw biomass is not a finished fuel.",
-    "publicNote": "You can browse without an account. Sign in as a buyer to order.",
-    "register": "Create a buyer account",
+    "publicNote": "You can browse here. Open the buyer app to order.",
+    "register": "Open the buyer app",
     "search": "Search",
     "searchPh": "e.g. wheat straw pellets",
     "productType": "Product type",
@@ -22,7 +22,6 @@
     "moq": "Minimum order",
     "source": "Source",
     "delivery": "Delivery / pickup",
-    "signInToOrder": "Sign in to order",
     "view": "View details",
     "types": {
       "RAW_BIOMASS": "Raw biomass",

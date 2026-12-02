@@ -16,6 +16,9 @@ const Env = z.object({
   OPENAI_API_KEY: z.string().optional(),
   OPENAI_MODEL: z.string().default('gpt-4o-mini'),
   // Demo switches. DEMO_MODE exposes one-click role entry; never enable on a real deployment.
+  // TEMPORARY: while true there is no sign-in. Each request acts as the seeded demo user of the role named in the
+  // `x-biosnap-role` header (seller | consumer | broker). Set AUTH_DISABLED=false to restore JWT-cookie sign-in.
+  AUTH_DISABLED: z.enum(['true', 'false']).default('true'),
   DEMO_MODE: z.enum(['true', 'false']).default('true'),
   ALLOW_DEMO_RESET: z.enum(['true', 'false']).default('false'),
   COOKIE_SECURE: z.enum(['true', 'false']).optional(),
@@ -33,5 +36,7 @@ if (env.NODE_ENV === 'production') {
 }
 export const isProd = env.NODE_ENV === 'production';
 export const isTest = env.NODE_ENV === 'test';
+/** Read at request time (not import time) so tests can switch modes. */
+export const isAuthDisabled = () => env.AUTH_DISABLED === 'true';
 export const demoMode = env.DEMO_MODE === 'true';
 export const clientOrigins = env.CLIENT_ORIGINS.split(',').map((s) => s.trim());

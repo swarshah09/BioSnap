@@ -43,3 +43,5 @@ Honest list of what this MVP does **not** do or only does partially.
 ## Security items deliberately left for production
 
 Secrets management, HTTPS/HSTS termination, dependency scanning, audit-log tamper protection, per-account lockout, password reset and email verification, field-level encryption for any real PII, data retention and privacy policy (placeholders only).
+
+* **No sign-in for now (`AUTH_DISABLED=true`).** Anyone who can reach the app can act as a farmer, buyer or broker/admin on the shared demo accounts. Role rules are still enforced server-side, but identity is not verified. Use only with fictional data; set `AUTH_DISABLED=false` to restore sign-in.

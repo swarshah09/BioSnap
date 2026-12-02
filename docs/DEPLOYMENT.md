@@ -46,7 +46,8 @@ flowchart LR
    | --- | --- | --- |
    | `MONGODB_URI` | the Atlas connection string | required; the server refuses to start in production without it |
    | `JWT_SECRET` | output of `openssl rand -hex 32` | required, at least 32 characters |
-   | `DEMO_MODE` | `true` for the pitch, `false` for anything real | `true` exposes one-click role login at `/demo` |
+   | `AUTH_DISABLED` | `true` (default) while sign-in is off | no login: each app opens as its seeded demo user. Set `false` to require JWT-cookie sign-in |
+   | `DEMO_MODE` | `true` for the pitch | only affects the demo-login endpoint, which is used when `AUTH_DISABLED=false` |
    | `AI_PROVIDER` | `demo` (default), `gemini`, `anthropic` or `openai` | live providers also need their `*_API_KEY` |
    | `CLIENT_ORIGINS` | optional | only needed to allow *other* origins; the deployment's own domain is accepted automatically |
    | `COOKIE_SECURE` | optional | defaults to `true` in production |
@@ -55,8 +56,9 @@ flowchart LR
    ```bash
    npm run verify:deploy -- https://YOUR-APP.vercel.app
    ```
-   It checks the web app, deep-link fallback, security headers, API health, database access (seeded categories), the CSRF
-   guard, the auth guard and the demo login cookie flags (`HttpOnly; Secure; SameSite=Lax`).
+   It checks the web app, deep-link fallback, security headers, API health, database access (seeded categories) and the CSRF
+   guard. With `AUTH_DISABLED=true` it also checks that each role works without credentials, that role permissions still
+   apply and that the sign-in endpoints are off; with sign-in on it checks the auth guard and the cookie flags (`HttpOnly; Secure; SameSite=Lax`).
 
 ## Preview the production build locally
 
@@ -86,6 +88,6 @@ identical; a Vercel preview deployment is the authoritative check.
 - **Rate limiting is per function instance** (in-memory). It slows abuse but is not a global limit; use Vercel Firewall or a Redis-backed store for a real launch.
 - **Function limits:** 30 s max duration, 1 GB memory (set in `build-vercel.mjs`). Live AI calls normally finish well within that. Hobby plans may cap duration lower; reduce `maxDuration` if Vercel rejects it.
 - **Simulated features stay simulated** (payments, GPS, processing, prices, impact). Deploying does not change that.
-- **`DEMO_MODE=true` lets anyone enter as a demo farmer, buyer or broker.** That is intended for an investor demo with fictional data; turn it off before using real data.
+- **While `AUTH_DISABLED=true` (the default), anyone with the URL can act as a farmer, buyer or broker/admin.** That is acceptable for an investor demo with fictional data; set `AUTH_DISABLED=false` before using real data or sharing the link widely.
 - Image storage in MongoDB suits a demo (photos are 50 to 400 KB). For real volume move them to object storage (see [PRODUCTION_ROADMAP](PRODUCTION_ROADMAP.md)).
 - To reset the live demo data, re-run `npm run seed:reset` against the Atlas URI.

@@ -2,14 +2,12 @@ import { Link, NavLink, Outlet } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Menu } from 'lucide-react';
 import { useState } from 'react';
-import { homeFor, useAuth } from '@/lib/auth';
 import { Logo, LinkButton } from '@/components/ui';
 import { ChromeOverlays, HeaderControls, NoticeSlot, SkipLink, useChrome } from './Chrome';
 import s from './layout.module.scss';
 
 export function PublicLayout() {
   const { t } = useTranslation();
-  const { user } = useAuth();
   const chrome = useChrome();
   const [menu, setMenu] = useState(false);
   const links = [
@@ -44,15 +42,9 @@ export function PublicLayout() {
             ))}
           </nav>
           <HeaderControls chrome={chrome} compact />
-          {user ? (
-            <LinkButton to={homeFor(user.role)} variant="primary">
-              {t('nav.dashboard')}
-            </LinkButton>
-          ) : (
-            <LinkButton to="/login" variant="secondary">
-              {t('nav.login')}
-            </LinkButton>
-          )}
+          <LinkButton to="/select-role" variant="primary">
+            {t('nav.openApp')}
+          </LinkButton>
         </div>
       </header>
       <main id="main-content" tabIndex={-1}>
@@ -81,7 +73,7 @@ export function PublicLayout() {
           </div>
         </div>
       </footer>
-      <ChromeOverlays chrome={chrome} signedIn={!!user} />
+      <ChromeOverlays chrome={chrome} signedIn={false} />
     </div>
   );
 }
