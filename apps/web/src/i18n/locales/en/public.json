@@ -203,18 +203,9 @@
     "wasteSold": "Waste sold in bulk"
   },
   "auth": {
-    "loginTitle": "Sign in",
     "email": "Email",
-    "password": "Password",
-    "passwordHint": "At least 8 characters",
-    "noAccount": "New here?",
-    "haveAccount": "Already have an account?",
-    "demoHint": "Want to look around? Use one-click demo access.",
-    "registerSeller": "Create a seller account",
-    "registerBuyer": "Create a buyer account",
     "name": "Full name",
     "phone": "Phone (optional)",
-    "phoneHint": "Fictional or your own number. We store only what is needed.",
     "company": "Company name"
   },
   "role": {
