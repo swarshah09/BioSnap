@@ -168,3 +168,46 @@
   gap: 14px;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
 }
+
+// Place Bulk Order: "what happens next" list and quotation card
+.nextSteps {
+  margin: 8px 0 0;
+  padding-inline-start: 22px;
+  display: grid;
+  gap: 8px;
+  li::marker {
+    color: var(--green-600);
+    font-weight: 800;
+  }
+}
+.twoCol {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+.modes2 {
+  @extend .modes;
+  @include m.up(m.$bp-sm) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.quoteCard {
+  border: 2px solid var(--gold);
+  background: #fffaf0;
+}
+.bigPrice {
+  font-size: var(--fs-2xl);
+  font-weight: 800;
+  color: var(--forest);
+}
+.statusMsg {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  p {
+    margin: 0;
+    flex: 1 1 260px;
+    font-size: var(--fs-lg);
+  }
+}

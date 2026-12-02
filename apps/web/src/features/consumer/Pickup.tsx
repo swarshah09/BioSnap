@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Async } from '@/components/feedback';
-import { Card, Notice, PageHeader, StatusBadge } from '@/components/ui';
+import { Notice, PageHeader, StatusBadge } from '@/components/ui';
+import { orderStatusLabel } from './shared';
 import { DataTable } from '@/components/data';
 import { useGet } from '@/lib/hooks';
 import { date, money, weight } from '@/lib/format';
@@ -12,7 +13,6 @@ export default function Pickup() {
   const orders = useGet<any[]>(
     '/orders?limit=50&status=INVENTORY_RESERVED,READY,PICKUP_SCHEDULED,DISPATCHED',
   );
-  const hubs = useGet<any[]>('/hubs');
   return (
     <>
       <PageHeader title={t('pickup.title')} intro={t('pickup.intro')} />
@@ -44,11 +44,20 @@ export default function Pickup() {
                 render: (r) => weight(r.items.reduce((x: number, i: any) => x + i.quantityKg, 0)),
                 hideOnMobile: true,
               },
-              { key: 's', header: t('seller.statusCol'), render: (r) => <StatusBadge status={r.status} /> },
+              {
+                key: 's',
+                header: t('seller.statusCol'),
+                render: (r) => <StatusBadge status={r.status} label={orderStatusLabel(t, r)} />,
+              },
+              {
+                key: 'p',
+                header: t('bulk.pickupPoint'),
+                render: (r) => r.pickupPoint ?? (r.fulfilment === 'DELIVERY' ? t('bulk.mode.DELIVERY') : '-'),
+              },
               {
                 key: 't',
                 header: t('checkout.total'),
-                render: (r) => money(r.pricing.totalPaise),
+                render: (r) => (r.pricing ? money(r.pricing.totalPaise) : '-'),
                 align: 'end',
                 hideOnMobile: true,
               },
@@ -56,25 +65,8 @@ export default function Pickup() {
           />
         )}
       </Async>
-      <h2 style={{ marginTop: 28 }}>{t('pickup.points')}</h2>
-      <Notice tone="info">{t('pickup.pointsNote')}</Notice>
-      <Async q={hubs}>
-        {(rows) => (
-          <div
-            style={{ display: 'grid', gap: 12, gridTemplateColumns: 'repeat(auto-fit,minmax(260px,1fr))' }}
-          >
-            {rows.map((h) => (
-              <Card key={h._id}>
-                <h3>{h.name}</h3>
-                <p>
-                  {h.district}, {h.state}
-                </p>
-                <p>{t(`broker.hubKind.${h.kind}`)}</p>
-              </Card>
-            ))}
-          </div>
-        )}
-      </Async>
+      {/* Pickup points are given per order by BioSnap; where stock is held is not shown to buyers. */}
+      <Notice tone="info">{t('bulk.pickupNote')}</Notice>
     </>
   );
 }

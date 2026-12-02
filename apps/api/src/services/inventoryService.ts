@@ -7,12 +7,13 @@ import { AppError, conflict } from '../utils/errors';
 // both succeed - this prevents overselling, negative stock and double consumption without needing a
 // replica-set transaction. Each change is mirrored in an InventoryTransaction ledger row.
 
-type Key = { hub: unknown; productType: string; category: string };
+type Key = { hub: unknown; productType: string; category: string; grade?: string };
 
 export async function ensureItem(k: Key) {
+  const grade = k.grade ?? 'A';
   return InventoryItem.findOneAndUpdate(
-    { hub: k.hub, productType: k.productType, category: k.category },
-    { $setOnInsert: k },
+    { hub: k.hub, productType: k.productType, category: k.category, grade },
+    { $setOnInsert: { ...k, grade } },
     { upsert: true, new: true },
   );
 }

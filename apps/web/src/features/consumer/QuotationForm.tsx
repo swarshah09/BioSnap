@@ -6,7 +6,8 @@ import { Button } from '@/components/ui';
 import { SelectField, TextAreaField, TextField } from '@/components/forms';
 import { useAct } from '@/lib/hooks';
 import { api } from '@/lib/api';
-import { PRODUCT_TYPES, useMat } from './shared';
+import { useProductTypes } from '@/lib/features';
+import { useMat } from './shared';
 
 /** One form for bulk quotations, recurring supply, CBG enquiries and standing requirements. */
 export function QuotationForm({
@@ -20,10 +21,12 @@ export function QuotationForm({
 }) {
   const { t } = useTranslation();
   const mat = useMat();
+  const productTypes = useProductTypes();
+  const processed = productTypes.length > 1; // processed-fuel quotations only while that feature is on
   const f = useForm({
     defaultValues: {
-      type: fixedType ?? initial?.type ?? 'BULK',
-      productType: 'PELLET',
+      type: fixedType ?? (initial?.type === 'CBG_ENQUIRY' && !processed ? 'BULK' : (initial?.type ?? 'BULK')),
+      productType: 'RAW_BIOMASS',
       category: 'wheat_straw',
       qty: initial?.qty ?? '',
       frequency: 'ONE_TIME',
@@ -61,7 +64,7 @@ export function QuotationForm({
     <form onSubmit={f.handleSubmit((v) => save.mutate(v))}>
       {!fixedType && (
         <SelectField label={t('quote.type')} {...f.register('type')}>
-          {['BULK', 'RECURRING', 'CBG_ENQUIRY'].map((x) => (
+          {(processed ? ['BULK', 'RECURRING', 'CBG_ENQUIRY'] : ['BULK', 'RECURRING']).map((x) => (
             <option key={x} value={x}>
               {t(`quote.types.${x}`)}
             </option>
@@ -70,13 +73,17 @@ export function QuotationForm({
       )}
       {type !== 'CBG_ENQUIRY' && (
         <div style={{ display: 'grid', gap: 10, gridTemplateColumns: 'repeat(auto-fit,minmax(180px,1fr))' }}>
-          <SelectField label={t('market.productType')} {...f.register('productType')}>
-            {PRODUCT_TYPES.filter((x) => x !== 'CBG_ENQUIRY').map((x) => (
-              <option key={x} value={x}>
-                {t(`market.types.${x}`)}
-              </option>
-            ))}
-          </SelectField>
+          {processed && (
+            <SelectField label={t('market.productType')} {...f.register('productType')}>
+              {productTypes
+                .filter((x) => x !== 'CBG_ENQUIRY')
+                .map((x) => (
+                  <option key={x} value={x}>
+                    {t(`market.types.${x}`)}
+                  </option>
+                ))}
+            </SelectField>
+          )}
           <SelectField label={t('market.material')} {...f.register('category')}>
             {BIOMASS_SLUGS.map((x) => (
               <option key={x} value={x}>

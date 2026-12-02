@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { NavLink, Outlet } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
   Activity,
@@ -12,6 +12,7 @@ import {
   Gauge,
   Leaf,
   MapPinned,
+  Menu,
   PanelLeftClose,
   PanelLeftOpen,
   Receipt,
@@ -24,12 +25,16 @@ import {
   Wheat,
   Banknote,
   Warehouse,
+  X,
 } from 'lucide-react';
 import { Logo } from '@/components/ui';
+import { useFeatures } from '@/lib/features';
+import type { FeatureKey } from '@biosnap/shared';
 import { ChromeOverlays, HeaderControls, NoticeSlot, SkipLink, useChrome } from './Chrome';
 import s from './layout.module.scss';
 
-const GROUPS = [
+type NavItem = readonly [string, typeof Gauge, string, FeatureKey?];
+const GROUPS: readonly (readonly [string, readonly NavItem[]])[] = [
   [
     'broker.group.overview',
     [
@@ -59,7 +64,7 @@ const GROUPS = [
     'broker.group.processing',
     [
       ['/broker/processing-hubs', Building2, 'broker.nav.hubs'],
-      ['/broker/processing-batches', Factory, 'broker.nav.batches'],
+      ['/broker/processing-batches', Factory, 'broker.nav.batches', 'manufacturing'],
       ['/broker/inventory', Warehouse, 'broker.nav.inventory'],
     ],
   ],
@@ -67,7 +72,8 @@ const GROUPS = [
     'broker.group.sales',
     [
       ['/broker/consumers', Boxes, 'broker.nav.consumers'],
-      ['/broker/orders', ShoppingBag, 'broker.nav.orders'],
+      ['/broker/bulk-orders', ClipboardList, 'broker.nav.bulkOrders'],
+      ['/broker/orders', ShoppingBag, 'broker.nav.orders', 'listingMarketplace'],
     ],
   ],
   [
@@ -90,37 +96,59 @@ export function BrokerLayout() {
   const { t } = useTranslation();
   const chrome = useChrome();
   const [collapsed, setCollapsed] = useState(false);
+  const [drawer, setDrawer] = useState(false); // off-canvas menu on phones and small tablets
+  const { pathname } = useLocation();
+  useEffect(() => setDrawer(false), [pathname]);
+  const toggleMenu = () =>
+    window.matchMedia('(max-width: 900px)').matches ? setDrawer((d) => !d) : setCollapsed((c) => !c);
+  const { flags } = useFeatures();
   return (
-    <div className={`${s.brokerShell} ${collapsed ? s.collapsed : ''}`}>
+    <div className={`${s.brokerShell} ${collapsed ? s.collapsed : ''} ${drawer ? s.drawerOpen : ''}`}>
       <SkipLink />
       <aside className={s.sidebar} aria-label={t('nav.main')}>
         <div className={s.sideTop}>
           <Logo light size={30} />
         </div>
         <nav>
-          {GROUPS.map(([g, items]) => (
-            <div key={g} className={s.group}>
-              <p>{t(g)}</p>
-              {items.map(([to, Icon, k]) => (
-                <NavLink key={to} to={to} title={t(k)}>
-                  <Icon size={20} aria-hidden />
-                  <span>{t(k)}</span>
-                </NavLink>
-              ))}
-            </div>
-          ))}
+          {GROUPS.map(([g, all]) => {
+            const items = all.filter(([, , , flag]) => !flag || flags[flag]); // switched-off features leave the menu
+            return (
+              <div key={g} className={s.group}>
+                <p>{t(g)}</p>
+                {items.map(([to, Icon, k]) => (
+                  <NavLink key={to} to={to} title={t(k)}>
+                    <Icon size={20} aria-hidden />
+                    <span>{t(k)}</span>
+                  </NavLink>
+                ))}
+              </div>
+            );
+          })}
         </nav>
       </aside>
+      {drawer && (
+        <button
+          type="button"
+          className={s.scrim}
+          aria-label={t('broker.toggleSidebar')}
+          onClick={() => setDrawer(false)}
+        />
+      )}
       <div className={s.brokerMain}>
         <header className={s.brokerBar}>
           <button
             type="button"
             className={s.ctrl}
-            onClick={() => setCollapsed(!collapsed)}
-            aria-pressed={collapsed}
+            onClick={toggleMenu}
+            aria-pressed={drawer || collapsed}
             aria-label={t('broker.toggleSidebar')}
           >
-            {collapsed ? <PanelLeftOpen size={20} aria-hidden /> : <PanelLeftClose size={20} aria-hidden />}
+            <span className={s.dIcon}>
+              {collapsed ? <PanelLeftOpen size={20} aria-hidden /> : <PanelLeftClose size={20} aria-hidden />}
+            </span>
+            <span className={s.mIcon}>
+              {drawer ? <X size={22} aria-hidden /> : <Menu size={22} aria-hidden />}
+            </span>
           </button>
           <span className={s.barTitle}>
             <Receipt size={16} aria-hidden /> {t('broker.demoBar')}

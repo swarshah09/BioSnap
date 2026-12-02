@@ -43,7 +43,8 @@ export async function demoUserFor(role: Role) {
 
 /** Guards the sign-in endpoints: they are switched off while AUTH_DISABLED=true. */
 export function authEnabled(_req: Request, _res: Response, next: NextFunction) {
-  if (isAuthDisabled()) return next(new AppError(404, 'AUTH_DISABLED', 'Sign-in is switched off in this build'));
+  if (isAuthDisabled())
+    return next(new AppError(404, 'AUTH_DISABLED', 'Sign-in is switched off in this build'));
   next();
 }
 

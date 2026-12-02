@@ -21,7 +21,6 @@ import {
   Truck,
   Users,
   Wallet,
-  Wheat,
   Warehouse,
   Tractor,
 } from 'lucide-react';
@@ -29,12 +28,14 @@ import { Async } from '@/components/feedback';
 import { Notice, PageHeader } from '@/components/ui';
 import { Grid, StatCard } from '@/components/data';
 import { useGet } from '@/lib/hooks';
+import { useFeature } from '@/lib/features';
 import { money, num, weight } from '@/lib/format';
 import { ChartCard, COLORS, rupeeTick } from './shared';
 import s from './broker.module.scss';
 
 export default function Dashboard() {
   const { t } = useTranslation();
+  const manufacturing = useFeature('manufacturing');
   const q = useGet<any>('/analytics/dashboard');
   const c = useGet<any>('/analytics/charts');
   return (
@@ -46,8 +47,98 @@ export default function Dashboard() {
           const f = d.finance;
           return (
             <>
-              <h2>{t('broker.dash.supply')}</h2>
+              <h2>{t('broker.bulk.title')}</h2>
+              <Grid min={190} dense>
+                <StatCard
+                  icon={<ClipboardList size={20} aria-hidden />}
+                  tone={d.bulkOrders.awaitingAction ? 'gold' : undefined}
+                  label={t('broker.bulk.awaiting')}
+                  value={d.bulkOrders.awaitingAction}
+                  hint={t('broker.bulk.awaitingHint')}
+                />
+                <StatCard
+                  icon={<Package size={20} aria-hidden />}
+                  label={t('broker.bulk.quoted')}
+                  value={d.bulkOrders.quoted}
+                />
+                <StatCard
+                  icon={<Truck size={20} aria-hidden />}
+                  label={t('broker.bulk.sourcing')}
+                  value={d.bulkOrders.sourcing}
+                />
+                <StatCard
+                  icon={<Boxes size={20} aria-hidden />}
+                  label={t('broker.bulk.ready')}
+                  value={d.bulkOrders.ready}
+                />
+                <StatCard
+                  icon={<Warehouse size={20} aria-hidden />}
+                  tone={d.bulkOrders.shortfallKg ? 'gold' : undefined}
+                  label={t('broker.bulk.shortfall')}
+                  value={weight(d.bulkOrders.shortfallKg)}
+                  hint={t('broker.bulk.shortfallHint')}
+                />
+              </Grid>
+              <p className={s.note}>
+                <Link to="/broker/bulk-orders">{t('broker.bulk.openQueue')}</Link>
+              </p>
+              <h2>{t('broker.ops.title')}</h2>
+              <p className={s.note}>{t('broker.ops.intro')}</p>
+              <ol className={s.pipeline} aria-label={t('broker.ops.title')}>
+                {[
+                  [
+                    'collection',
+                    Truck,
+                    d.operations.collectedKg,
+                    t('broker.ops.collectionHint', { n: d.completedPickups }),
+                  ],
+                  [
+                    'segregation',
+                    Boxes,
+                    d.operations.atHubKg,
+                    t('broker.ops.segregationHint', { n: d.operations.lots }),
+                  ],
+                  [
+                    'aggregation',
+                    Warehouse,
+                    d.operations.storedKg,
+                    t('broker.ops.aggregationHint', { kg: weight(d.operations.reservedKg) }),
+                  ],
+                  [
+                    'storage',
+                    Package,
+                    d.operations.storedKg - d.operations.reservedKg,
+                    t('broker.ops.storageHint'),
+                  ],
+                  [
+                    'resale',
+                    Banknote,
+                    d.operations.soldKg,
+                    t('broker.ops.resaleHint', { n: d.activeOrders }),
+                  ],
+                ].map(([k, Icon, kg, hint]: any) => (
+                  <li key={k}>
+                    <Icon size={22} aria-hidden />
+                    <strong>{t(`broker.ops.${k}`)}</strong>
+                    <span className={s.pipeKg}>{weight(kg)}</span>
+                    <small>{hint}</small>
+                  </li>
+                ))}
+              </ol>
+              <h2>{t('broker.ops.gradesTitle')}</h2>
               <Grid min={190}>
+                {d.operations.byGrade.map((g: any) => (
+                  <StatCard
+                    key={g.grade}
+                    icon={<Warehouse size={20} aria-hidden />}
+                    label={t('broker.ops.grade', { grade: g.grade })}
+                    value={weight(g.kg)}
+                    hint={t('broker.dash.reserved', { kg: weight(g.reservedKg) })}
+                  />
+                ))}
+              </Grid>
+              <h2>{t('broker.dash.supply')}</h2>
+              <Grid min={190} dense>
                 <StatCard
                   icon={<Tractor size={20} aria-hidden />}
                   label={t('broker.dash.farmers')}
@@ -64,34 +155,9 @@ export default function Dashboard() {
                   value={d.activeListings}
                 />
                 <StatCard
-                  icon={<Wheat size={20} aria-hidden />}
-                  label={t('broker.dash.collected')}
-                  value={weight(d.totalCollectedKg)}
-                />
-                <StatCard
                   icon={<Truck size={20} aria-hidden />}
                   label={t('broker.dash.pendingPickups')}
                   value={d.pendingPickups}
-                />
-                <StatCard
-                  icon={<Truck size={20} aria-hidden />}
-                  label={t('broker.dash.completedPickups')}
-                  value={d.completedPickups}
-                />
-              </Grid>
-              <h2>{t('broker.dash.stock')}</h2>
-              <Grid min={190}>
-                <StatCard
-                  icon={<Warehouse size={20} aria-hidden />}
-                  label={t('broker.dash.raw')}
-                  value={weight(d.rawInventoryKg)}
-                  hint={t('broker.dash.rawHint')}
-                />
-                <StatCard
-                  icon={<Factory size={20} aria-hidden />}
-                  label={t('broker.dash.processed')}
-                  value={weight(d.processedInventoryKg)}
-                  hint={t('broker.dash.reserved', { kg: weight(d.processedReservedKg) })}
                 />
                 <StatCard
                   icon={<Package size={20} aria-hidden />}
@@ -99,8 +165,21 @@ export default function Dashboard() {
                   value={d.activeOrders}
                 />
               </Grid>
+              {manufacturing && (
+                <>
+                  <h2>{t('broker.dash.stock')}</h2>
+                  <Grid min={190} dense>
+                    <StatCard
+                      icon={<Factory size={20} aria-hidden />}
+                      label={t('broker.dash.processed')}
+                      value={weight(d.processedInventoryKg)}
+                      hint={t('broker.dash.reserved', { kg: weight(d.processedReservedKg) })}
+                    />
+                  </Grid>
+                </>
+              )}
               <h2>{t('broker.dash.money')}</h2>
-              <Grid min={190}>
+              <Grid min={190} dense>
                 <StatCard
                   tone="green"
                   icon={<Banknote size={20} aria-hidden />}
@@ -119,11 +198,13 @@ export default function Dashboard() {
                   label={t('broker.fin.logistics')}
                   value={money(f.pickupLogisticsPaise + f.deliveryLogisticsPaise)}
                 />
-                <StatCard
-                  icon={<Factory size={20} aria-hidden />}
-                  label={t('broker.fin.processing')}
-                  value={money(f.processingPaise + f.otherDirectPaise)}
-                />
+                {manufacturing && (
+                  <StatCard
+                    icon={<Factory size={20} aria-hidden />}
+                    label={t('broker.fin.processing')}
+                    value={money(f.processingPaise + f.otherDirectPaise)}
+                  />
+                )}
                 <StatCard
                   tone="gold"
                   icon={<Boxes size={20} aria-hidden />}

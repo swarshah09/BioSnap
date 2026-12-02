@@ -21,18 +21,26 @@ const METHODS: Record<'PELLET' | 'BRIQUETTE', string> = {
  * process, and is handled as a procurement enquiry (Quotation type CBG_ENQUIRY).
  */
 export async function createBatch(
-  input: { hubId: string; category: string; outputType: 'PELLET' | 'BRIQUETTE'; inputKg: number },
+  input: {
+    hubId: string;
+    category: string;
+    outputType: 'PELLET' | 'BRIQUETTE';
+    inputKg: number;
+    grade?: string;
+  },
   actor: Actor,
 ) {
   const hub = await ProcessingHub.findById(input.hubId);
   if (!hub) throw notFound('Hub');
   if (!hub.capabilities.includes(input.outputType))
     throw badRequest(`${hub.name} cannot produce ${input.outputType.toLowerCase()}s`, 'HUB_CAPABILITY');
+  // Raw stock is segregated by grade: use the requested grade, else the grade with the most free stock.
   const raw = await InventoryItem.findOne({
     hub: hub._id,
     productType: 'RAW_BIOMASS',
     category: input.category,
-  });
+    ...(input.grade ? { grade: input.grade } : {}),
+  }).sort({ quantityKg: -1 });
   if (!raw) throw conflict('There is no raw material of this type at this hub', 'NO_RAW_STOCK');
   const cfg = await getConfig();
   const rawCost = Math.round(raw.avgCostPaisePerKg * input.inputKg);

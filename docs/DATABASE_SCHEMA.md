@@ -41,11 +41,11 @@ erDiagram
 | **PickupRequest** | collection | partial-unique index: one *active* pickup per listing; vehicle, collector, distance, transport cost |
 | **Vehicle** | collection vehicles | `AVAILABLE/ASSIGNED/MAINTENANCE`; claimed atomically on assignment |
 | **ProcessingHub** | hubs + collection centres | capabilities PELLET / BRIQUETTE, lat/lng |
-| **ProcessingBatch** | conversion | stage machine, `rawCostPaise`, expected/actual output, loss, costs |
-| **InventoryItem** | stock per hub × product type × category | unique compound index; `quantityKg`, `reservedKg`, weighted `avgCostPaisePerKg` |
+| **ProcessingBatch** | conversion *(dormant: FEATURE_MANUFACTURING)* | stage machine, `rawCostPaise`, expected/actual output, loss, costs |
+| **InventoryItem** | stock per hub × product type × category × quality grade (segregated lots) | unique compound index; `quantityKg`, `reservedKg`, weighted `avgCostPaisePerKg` |
 | **InventoryTransaction** | ledger | RECEIVE_RAW, CONSUME, PRODUCE, RESERVE, RELEASE, DISPATCH, ADJUST |
-| **Product** | marketplace item | type RAW_BIOMASS / PELLET / BRIQUETTE / CBG_ENQUIRY; CBG has no inventory link |
-| **B2BOrder** | order | line snapshots (price, landed cost), `pricing{subtotal,transport,additional,tax,total}`, `stockReserved` flag, invoice no. |
+| **Product** | marketplace item | type RAW_BIOMASS / PELLET / BRIQUETTE / CBG_ENQUIRY; CBG has no inventory link. Only RAW_BIOMASS is sold unless FEATURE_PROCESSED_FUEL_SALES is on |
+| **B2BOrder** | order | `flow` MARKETPLACE (cart, flag off) or BULK_REQUEST (demand-driven); line snapshots (price, landed cost, grade), `pricing{…}`, invoice no. Bulk orders add `quotation` (visible to buyer), `decisionNote`, `pickupPoint`, and **internal** `allocations[{inventoryItem,hub,kg,cost}]`, `sourcing`, `internalNote` that are never sent to buyers |
 | **Quotation** | bulk / recurring / CBG / standing requirement | REQUESTED → QUOTED → ACCEPTED/REJECTED/EXPIRED |
 | **Payment** | simulated farmer payout | **unique `listing`**; `simulated:true` |
 | **Notification** | in-app, i18n key + params | translated by the client |

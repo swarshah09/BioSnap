@@ -90,7 +90,7 @@ export default function Logistics() {
           const totalCost = groups.reduce((x, g) => x + g.cost, 0);
           return (
             <>
-              <Grid min={200}>
+              <Grid min={200} dense>
                 <StatCard label={t('broker.totalPickups')} value={active.length} />
                 <StatCard label={t('broker.openPickups')} value={groups.reduce((x, g) => x + g.open, 0)} />
                 <StatCard tone="gold" label={t('broker.transportSpend')} value={money(totalCost)} />

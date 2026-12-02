@@ -11,6 +11,7 @@ export function Reveal({ children, delay = 0 }: { children: ReactNode; delay?: n
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-40px' }}
       transition={{ duration: 0.45, delay }}
+      style={{ height: '100%' }} // cards in a row keep equal heights
     >
       {children}
     </motion.div>

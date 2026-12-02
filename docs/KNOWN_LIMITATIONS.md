@@ -6,7 +6,7 @@ Honest list of what this MVP does **not** do or only does partially.
 
 * **Payments** are simulated (reference `SIM-…`). No gateway, no real bank/UPI data, no KYC.
 * **Vehicles**: no GPS; positions on the map are district-level demo points. Driver/vehicle details are fictional.
-* **Processing**: plant operations are a state machine with configurable yields (pellet 85 %, briquette 88 %), not machine integration. CBG is an enquiry-only pathway.
+* **Processed fuels and manufacturing are switched off** (`FEATURE_PROCESSED_FUEL_SALES`, `FEATURE_MANUFACTURING`; see [FEATURE_FLAGS](FEATURE_FLAGS.md)). The dormant processing code is a state machine with configurable yields (pellet 85 %, briquette 88 %), not machine integration. CBG is an enquiry-only pathway.
 * **Prices, densities, grade multipliers, moisture rules, contamination %, tax, transport rates, impact factors** are illustrative seed values, editable but not sourced from markets or labs. Environmental figures are *modelled*, never "verified" and are not carbon credits.
 * **Product specifications** (moisture, calorific value, ash) are demonstration data.
 * **Invoices** are demonstration HTML documents, not tax invoices.
@@ -45,3 +45,5 @@ Honest list of what this MVP does **not** do or only does partially.
 Secrets management, HTTPS/HSTS termination, dependency scanning, audit-log tamper protection, per-account lockout, password reset and email verification, field-level encryption for any real PII, data retention and privacy policy (placeholders only).
 
 * **No sign-in for now (`AUTH_DISABLED=true`).** Anyone who can reach the app can act as a farmer, buyer or broker/admin on the shared demo accounts. Role rules are still enforced server-side, but identity is not verified. Use only with fictional data; set `AUTH_DISABLED=false` to restore sign-in.
+* **Bulk order allocation is per stock lot** (hub, material, grade), not per individual farmer listing. The broker sees which farmer deliveries a lot is made of, but a lot is consumed as a whole, not listing by listing. Quote validity is checked at confirmation; there is no automatic expiry job. Bulk-order notifications are English only.
+* The **listing-based marketplace** (browse, cart, checkout) is switched off with `FEATURE_LISTING_MARKETPLACE`; see [FEATURE_FLAGS](FEATURE_FLAGS.md).

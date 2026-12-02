@@ -22,7 +22,10 @@ export function errorHandler(err: any, req: Request, res: Response, _next: NextF
       ok: false,
       error: {
         code: 'UPLOAD_ERROR',
-        message: err.code === 'LIMIT_FILE_SIZE' ? `Photo is too large (max ${MAX_UPLOAD_BYTES / 1024 / 1024} MB)` : 'Upload failed',
+        message:
+          err.code === 'LIMIT_FILE_SIZE'
+            ? `Photo is too large (max ${MAX_UPLOAD_BYTES / 1024 / 1024} MB)`
+            : 'Upload failed',
       },
     });
   if (err?.code === 11000)

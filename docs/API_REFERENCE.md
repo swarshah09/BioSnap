@@ -174,6 +174,26 @@ Base URL: `/api/v1`. Every response is `{ "ok": true, "data": …, "meta"?: … 
 | POST | `/quotations/:id/quote` | any |
 | POST | `/quotations/:id/respond` | any |
 
+## bulk orders
+
+| Method | Path | Access |
+|---|---|---|
+| POST | `/bulk-orders` | any |
+| GET | `/bulk-orders` | any |
+| GET | `/bulk-orders/supply-gaps` | any |
+| GET | `/bulk-orders/:id` | any |
+| POST | `/bulk-orders/:id/respond` | any |
+| POST | `/bulk-orders/:id/cancel` | any |
+| GET | `/bulk-orders/:id/availability` | any |
+| POST | `/bulk-orders/:id/review` | any |
+| POST | `/bulk-orders/:id/quote` | any |
+| POST | `/bulk-orders/:id/reject` | any |
+| POST | `/bulk-orders/:id/allocate` | any |
+| POST | `/bulk-orders/:id/unallocate` | any |
+| POST | `/bulk-orders/:id/sourcing` | any |
+| POST | `/bulk-orders/:id/ready` | any |
+| POST | `/bulk-orders/:id/complete` | any |
+
 ## payments
 
 | Method | Path | Access |

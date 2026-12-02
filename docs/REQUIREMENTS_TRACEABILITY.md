@@ -80,3 +80,17 @@ Status: ✅ implemented · 🟡 simulated/partial (see limitations) · ⛔ out o
 | Translation key coverage | TR |
 | Unsupported voice fallback | VOICE |
 | E2E 1–6 (farmer → broker → payment → batch → buyer → dashboard) | `pitch-flow.spec.ts` tests 1–6; mobile + desktop viewports via `mobile.spec.ts` + desktop project |
+
+
+## C. Demand-driven procurement (revision)
+
+| # | Requirement | Status | Feature · routes | Backend | Tests |
+|---|---|---|---|---|---|
+| R1 | Replace the marketplace with **Place Bulk Order** (type, grade, quantity, date, location, pickup/delivery) | ✅ | `/consumer/orders/new` | `POST /bulk-orders`, `bulkOrderService.requestBulkOrder` | API (bulkOrders), E2E |
+| R2 | Orders accepted regardless of inventory | ✅ | same | no stock check at request | API, E2E |
+| R3 | Orders go to the broker for review, quotation, fulfilment | ✅ | `/broker/bulk-orders*`, dashboard | `GET /bulk-orders`, notifications | API |
+| R4 | Broker checks inventory, allocates from several lots, finds shortages, arranges sourcing | ✅ (lot-level) | broker order detail | `availability`, `allocate`, `startSourcing`, `supplyGaps` | API (race, all-or-nothing) |
+| R5 | Buyer reviews quotation, confirms, tracks | ✅ | `/consumer/orders/:id` | `respond`, tracker | API, E2E |
+| R6 | Lifecycle Requested → Under Review → Quotation → Confirmed → Sourcing → Ready → Completed | ✅ | stage tracker | `BULK_ORDER_MACHINE` | API |
+| R7 | Listings, suppliers, procurement prices, allocation private from buyers | ✅ | n/a | `presentForBuyer` allow-list, `/hubs` staff-only | API (privacy), E2E |
+| R8 | Old listing marketplace disabled by feature flag, code kept | ✅ | routes redirect | `FEATURE_LISTING_MARKETPLACE`, `requireFeature` | API, E2E |

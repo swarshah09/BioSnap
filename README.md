@@ -1,6 +1,6 @@
 # BioSnap Markets
 
-**Transforming Rural Waste into Green Energy.** An AI-assisted circular-economy marketplace connecting farmers, BioSnap (the broker/operator), biomass processing hubs and industrial energy buyers. This repository is a working, demonstration-ready MVP built from the *BioSnap Markets* pitch deck: three role-based apps over one MongoDB database, a voice-guided farmer experience, an honest AI scanner, and a broker command centre.
+**Transforming Rural Waste into Green Energy.** An AI-assisted circular-economy marketplace connecting farmers, BioSnap (the broker/operator, which collects, segregates, aggregates and stores the waste) and biogas / biomass-pellet manufacturers who buy it in bulk. This repository is a working, demonstration-ready MVP built from the *BioSnap Markets* pitch deck: three role-based apps over one MongoDB database, a voice-guided farmer experience, an honest AI scanner, and a broker command centre.
 
 > **Everything shown is fictional demonstration data.** Payments, vehicle movement, factory processing, prices, conversion yields and impact factors are **simulated** and labelled as such in the UI. See [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md).
 
@@ -45,8 +45,12 @@ docs             architecture, schema, API, AI & pricing engines, business model
 ### The three experiences
 
 * **Seller** `/seller/*` – mobile-first, large buttons, bottom navigation, persistent *Help me*, a speaker on every screen. Scan waste (camera / upload / demo sample) → honest result → 7-step listing wizard with drafts → 8-step pickup timeline → verified weight and payout breakdown → earnings.
-* **Consumer / B2B** `/consumer/*` (+ public `/marketplace`) – filters, product pages with demo-labelled specs, cart, self-pickup or BioSnap delivery, recurring and bulk quotations, CBG enquiries, order tracking, demo invoices.
-* **Broker** `/broker/*` – desktop command centre: procurement approval (rate locked), pickups and vehicles, on-site weight verification, simulated payouts, hub inventory, processing batches, B2B orders, market prices (versioned), finance (gross contribution, *not* profit), analytics, impact (recorded vs modelled), audit log.
+* **Consumer / B2B** `/consumer/*` (+ public `/marketplace`) – **Place Bulk Order** (waste type, grade, quantity, date, location, pickup or delivery; allowed even when out of stock), quotation review and confirmation, order tracking through the full lifecycle, recurring quotations, standing requirements, demo invoices.
+* **Broker** `/broker/*` – desktop command centre: procurement approval (rate locked), pickups and vehicles, on-site weight verification, simulated payouts, segregated hub inventory (per material and grade), the collection-to-resale pipeline, the bulk-order queue (stock check, quotation, allocation across lots, sourcing of shortages, fulfilment), market prices (versioned), finance (gross contribution, *not* profit), analytics, impact (recorded vs modelled), audit log.
+
+### Business model and feature flags
+
+BioSnap sells **segregated raw agricultural waste** in bulk to biogas and pellet manufacturers. Processed-fuel sales and manufacturing are built but switched off with `FEATURE_PROCESSED_FUEL_SALES` and `FEATURE_MANUFACTURING` and `FEATURE_LISTING_MARKETPLACE` (all default `false`). Buyers do not browse listings: they **place demand-driven bulk orders** (type, grade, quantity, date, place) and BioSnap quotes, allocates stock, sources any shortage and fulfils the order. See [docs/FEATURE_FLAGS.md](docs/FEATURE_FLAGS.md).
 
 ### Design decisions worth knowing
 
@@ -72,7 +76,7 @@ Not covered by automation: live camera capture (needs a device camera), real AI 
 
 ## Documentation
 
-[Product overview](docs/PRODUCT_OVERVIEW.md) · [Architecture](docs/ARCHITECTURE.md) · [Database schema](docs/DATABASE_SCHEMA.md) · [API reference](docs/API_REFERENCE.md) · [AI estimation engine](docs/AI_ESTIMATION_ENGINE.md) · [Pricing engine](docs/PRICING_ENGINE.md) · [Business model](docs/BUSINESS_MODEL.md) · [Localization](docs/LOCALIZATION.md) · [Accessibility](docs/ACCESSIBILITY.md) · [Pitch demo guide](docs/PITCH_DEMO_GUIDE.md) · [Pitch Q&A](docs/PITCH_QUESTIONS_AND_ANSWERS.md) · [Known limitations](docs/KNOWN_LIMITATIONS.md) · [Production roadmap](docs/PRODUCTION_ROADMAP.md) · [Deployment](docs/DEPLOYMENT.md) · [Requirements traceability](docs/REQUIREMENTS_TRACEABILITY.md)
+[Product overview](docs/PRODUCT_OVERVIEW.md) · [Architecture](docs/ARCHITECTURE.md) · [Database schema](docs/DATABASE_SCHEMA.md) · [API reference](docs/API_REFERENCE.md) · [AI estimation engine](docs/AI_ESTIMATION_ENGINE.md) · [Pricing engine](docs/PRICING_ENGINE.md) · [Business model](docs/BUSINESS_MODEL.md) · [Localization](docs/LOCALIZATION.md) · [Accessibility](docs/ACCESSIBILITY.md) · [Pitch demo guide](docs/PITCH_DEMO_GUIDE.md) · [Pitch Q&A](docs/PITCH_QUESTIONS_AND_ANSWERS.md) · [Known limitations](docs/KNOWN_LIMITATIONS.md) · [Production roadmap](docs/PRODUCTION_ROADMAP.md) · [Deployment](docs/DEPLOYMENT.md) · [Business model and feature flags](docs/FEATURE_FLAGS.md) · [Requirements traceability](docs/REQUIREMENTS_TRACEABILITY.md)
 
 ## Deploying
 

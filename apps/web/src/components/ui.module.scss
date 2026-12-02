@@ -5,18 +5,28 @@
   justify-content: center;
   gap: 8px;
   min-height: var(--touch);
-  padding: 0 20px;
+  padding: 9px 20px;
   border-radius: 12px;
   border: 2px solid transparent;
   font-weight: 700;
   font-size: 1rem;
+  line-height: 1.25;
+  text-align: center;
   cursor: pointer;
   text-decoration: none;
   transition:
-    transform 0.1s,
+    transform 0.12s,
     background 0.15s,
-    box-shadow 0.15s;
-  white-space: nowrap;
+    box-shadow 0.15s,
+    border-color 0.15s;
+  // Long labels wrap instead of overflowing small screens.
+  white-space: normal;
+  svg {
+    flex: none;
+  }
+  &:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
   &:active {
     transform: translateY(1px);
   }
@@ -25,9 +35,9 @@
     cursor: not-allowed;
   }
   &.lg {
-    min-height: 60px;
-    font-size: 1.125rem;
-    padding: 0 26px;
+    min-height: 58px;
+    font-size: 1.0625rem;
+    padding: 12px 26px;
     border-radius: 16px;
   }
   &.block {
@@ -35,10 +45,12 @@
   }
 }
 .primary {
-  background: var(--forest);
+  background: var(--grad-forest);
   color: #fff;
+  box-shadow: 0 2px 8px rgba(23, 74, 54, 0.28);
   &:hover:not(:disabled) {
-    background: #0f3828;
+    background: linear-gradient(135deg, #0f3828 0%, #185a3d 100%);
+    box-shadow: 0 6px 16px rgba(23, 74, 54, 0.32);
   }
 }
 .secondary {
@@ -65,10 +77,12 @@
   }
 }
 .gold {
-  background: var(--gold);
+  background: var(--grad-gold);
   color: var(--charcoal);
+  box-shadow: 0 2px 8px rgba(213, 165, 72, 0.35);
   &:hover:not(:disabled) {
-    background: #c8962f;
+    background: linear-gradient(135deg, #deae4f 0%, #c8962f 100%);
+    box-shadow: 0 6px 16px rgba(213, 165, 72, 0.4);
   }
 }
 .spin {
@@ -162,16 +176,28 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 16px;
-  margin-bottom: 20px;
+  gap: 12px 24px;
+  margin-bottom: 24px;
   flex-wrap: wrap;
-  h1 {
-    margin-bottom: 4px;
-  }
   .intro {
     color: var(--text-muted);
     max-width: 62ch;
     margin: 0;
+  }
+}
+.titleBlock {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+// The listen button sits beside the title instead of on a line of its own.
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 6px;
+  h1 {
+    margin: 0;
+    min-width: 0;
   }
 }
 .headerActions {
@@ -179,6 +205,12 @@
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
+  @media (max-width: 640px) {
+    width: 100%;
+    > * {
+      flex: 1 1 auto;
+    }
+  }
 }
 .overlay {
   position: fixed;
@@ -191,12 +223,43 @@
 }
 .modal {
   background: #fff;
-  border-radius: 18px;
+  border-radius: 22px;
   width: min(560px, 100%);
   max-height: 92vh;
+  max-height: 92dvh;
   display: flex;
   flex-direction: column;
-  box-shadow: var(--shadow-2);
+  box-shadow: var(--shadow-3);
+  animation: pop 0.18s ease-out;
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+}
+// On phones dialogs become bottom sheets: easy to reach with a thumb.
+@media (max-width: 640px) {
+  .overlay {
+    place-items: end center;
+    padding: 0;
+  }
+  .modal {
+    width: 100%;
+    max-height: 90dvh;
+    border-radius: 22px 22px 0 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    animation: sheet 0.22s ease-out;
+  }
+  .modalFoot > * {
+    flex: 1 1 140px;
+  }
+}
+@keyframes sheet {
+  from {
+    transform: translateY(40px);
+    opacity: 0.6;
+  }
 }
 .modalHead {
   display: flex;

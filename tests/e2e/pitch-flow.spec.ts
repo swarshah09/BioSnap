@@ -69,7 +69,7 @@ test('3. broker verifies weight and records a simulated payment', async ({ page 
   await page.getByRole('dialog').getByRole('button', { name: 'Record payment' }).click();
   await expect(pr.getByRole('button', { name: 'Deliver to hub' })).toBeVisible();
   await pr.getByRole('button', { name: 'Deliver to hub' }).click();
-  await page.getByLabel('Hub', { exact: true }).selectOption({ label: 'Banswara Biomass Hub (Demo)' });
+  await page.getByLabel('Hub', { exact: true }).selectOption({ label: 'Banswara Storage Hub (Demo)' });
   await page.getByRole('dialog').getByRole('button', { name: 'Deliver to hub' }).click();
   await expect(pr.getByText('At hub')).toBeVisible();
 
@@ -79,32 +79,20 @@ test('3. broker verifies weight and records a simulated payment', async ({ page 
   await expect(page.getByRole('link', { name: 'Wheat straw' }).first()).toBeVisible();
 });
 
-test('4. processing batch turns raw stock into finished inventory', async ({ page }) => {
+test('4. delivered waste is segregated by material and grade into storage lots', async ({ page }) => {
   await enterAs(page, 'broker');
+  await page.goto('/broker/dashboard');
+  await expect(page.getByRole('heading', { name: 'Operations pipeline' })).toBeVisible();
+  for (const stage of ['Collected', 'Segregated at hubs', 'Aggregated stock', 'Free to sell', 'Sold in bulk'])
+    await expect(page.getByText(stage, { exact: true })).toBeVisible();
+  await expect(page.getByText(/^Grade A stock$/)).toBeVisible();
   await page.goto('/broker/inventory');
-  await expect(page.getByRole('tab', { name: 'Raw biomass' })).toBeVisible();
-  await page.goto('/broker/processing-batches');
-  await page.getByRole('button', { name: 'New batch' }).click();
-  const dlg = page.getByRole('dialog');
-  await dlg.getByLabel('Hub', { exact: true }).selectOption({ label: 'Banswara Biomass Hub (Demo)' });
-  await dlg.getByLabel('Waste type').selectOption('wheat_straw');
-  await dlg.getByLabel('Input (kg)').fill('400');
-  await dlg.getByRole('button', { name: 'Start batch' }).click();
-  await expect(page.getByRole('row').nth(1)).toContainText('400 kg'); // wait for the refreshed table
-  // newest batch is the first data row; address it by its code because its stage text changes as we advance it
-  const code = (await page.getByRole('row').nth(1).locator('td').first().textContent())!.trim();
-  const newest = page.getByRole('row').filter({ hasText: code });
-  for (let i = 0; i < 5; i++) {
-    await newest.getByRole('button', { name: /^Move to:/ }).click();
-    await page.waitForTimeout(300);
-  }
-  await newest.getByRole('button', { name: 'Complete batch' }).click();
-  await page.getByRole('dialog').getByLabel('Actual output (kg)').fill('340');
-  await page.getByRole('dialog').getByRole('button', { name: 'Complete batch' }).click();
-  await expect(newest.getByText('Finished inventory available')).toBeVisible();
+  await expect(page.getByRole('tab', { name: 'Segregated waste' })).toBeVisible();
+  await expect(page.getByRole('columnheader', { name: 'Quality grade' })).toBeVisible();
+  await expect(page.getByRole('tab', { name: 'Processed fuel' })).toHaveCount(0); // finished-fuel stock is switched off
 });
 
-test('5. industrial buyer purchases available stock', async ({ page }) => {
+test('5. manufacturer places a bulk order; BioSnap quotes, allocates and fulfils it', async ({ page }) => {
   await enterAs(page, 'broker');
   await page.goto('/broker/finance');
   await expect(page.getByText('Revenue').first()).toBeVisible();
@@ -115,37 +103,54 @@ test('5. industrial buyer purchases available stock', async ({ page }) => {
       .textContent()) ?? '0',
   );
 
+  // buyer: demand-driven request (no listings to browse, no stock check)
   await switchRole(page, 'consumer');
-  await page.goto('/consumer/marketplace?type=PELLET');
-  await page
-    .getByRole('link', { name: /Wheat straw biomass pellets/ })
-    .first()
-    .click();
-  await expect(page.getByText('Specification values are illustrative demonstration data.')).toBeVisible();
-  await page.getByLabel('Quantity (kg)').fill('500');
-  await page.getByRole('button', { name: 'Add to cart' }).click();
-  await page.getByRole('button', { name: 'Go to checkout' }).click();
+  await page.goto('/consumer/orders/new');
+  await page.getByLabel('Agricultural waste type').selectOption('rice_straw');
+  await page.getByLabel('Quality grade').selectOption('A');
+  await page.getByLabel('Required quantity (kg)').fill('800');
   await page.getByRole('radio', { name: /Self-pickup/ }).click();
-  await page.getByLabel('Company name').fill('Demo Boilers Pvt Ltd');
-  await page.getByLabel('Collection centre district').fill('Banswara');
+  await page.getByLabel('Preferred collection district').fill('Kota');
+  await page.getByLabel('Company name').fill('Demo Pellets Pvt Ltd');
   await page.getByLabel('Contact person').fill('Buyer Contact');
   await page.getByLabel('Phone (optional)').fill('+91 90001 12345');
-  await page.getByRole('button', { name: 'Place order' }).click();
+  await page.getByRole('button', { name: 'Submit bulk order request' }).click();
   await expect(page.getByRole('heading', { name: /Order ORD-/ })).toBeVisible();
-  await expect(page.getByText('Order placed').first()).toBeVisible();
-
-  // broker confirms (reserves stock), readies, schedules pickup and completes
+  await expect(page.getByText('Order requested').first()).toBeVisible();
   const code = (await page.getByRole('heading', { name: /Order ORD-/ }).textContent())!.match(
     /ORD-\d{6}/,
   )![0];
+  const id = page.url().split('/').pop()!;
+
+  // broker: review -> stock check -> quotation
   await switchRole(page, 'broker');
-  await page.goto('/broker/orders');
-  const or = page.getByRole('row').filter({ hasText: code });
-  await or.getByRole('button', { name: 'Confirm & reserve stock' }).click();
-  await or.getByRole('button', { name: 'Mark ready' }).click();
-  await or.getByRole('button', { name: 'Schedule pickup' }).click();
-  await or.getByRole('button', { name: 'Complete' }).click();
-  await expect(or.getByText('Collected / delivered – order completed')).toBeVisible();
+  await page.goto(`/broker/bulk-orders/${id}`);
+  await page.getByRole('button', { name: 'Start review' }).click();
+  await expect(page.getByRole('heading', { name: 'Stock check' })).toBeVisible();
+  await page.getByLabel('Price per tonne (₹)').fill('6200');
+  await page.getByRole('button', { name: 'Send quotation' }).click();
+  await expect(page.getByText('Waiting for the buyer to confirm')).toBeVisible();
+
+  // buyer: reviews the quotation and confirms
+  await switchRole(page, 'consumer');
+  await page.goto(`/consumer/orders/${id}`);
+  await expect(page.getByRole('heading', { name: 'Quotation' })).toBeVisible();
+  await page.getByRole('button', { name: 'Confirm order' }).click();
+  await expect(page.getByText('Thank you for confirming').first()).toBeVisible();
+
+  // broker: allocate from stock, mark ready, hand over
+  await switchRole(page, 'broker');
+  await page.goto(`/broker/bulk-orders/${id}`);
+  await page.getByRole('button', { name: 'Auto-allocate' }).click();
+  await expect(page.getByText('800 kg of 800 kg allocated.')).toBeVisible();
+  await page.getByRole('button', { name: 'Mark ready for pickup / delivery' }).click();
+  await page.getByRole('button', { name: 'Mark collected / delivered' }).click();
+  await expect(page.getByText('Completed', { exact: true }).first()).toBeVisible();
+
+  // buyer sees the completed order and invoice, with no supplier or stock details
+  await switchRole(page, 'consumer');
+  await page.goto('/consumer/orders');
+  await expect(page.getByRole('row').filter({ hasText: code })).toContainText('Completed');
 });
 
 test('6. broker dashboard reflects the updated transactions', async ({ page }) => {

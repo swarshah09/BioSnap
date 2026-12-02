@@ -4,6 +4,8 @@ import {
   OrderCreateSchema,
   ORDER_STATUSES,
   PRODUCT_TYPES,
+  RAW_PRODUCT_TYPES,
+  isProcessedProductType,
   QuotationCreateSchema,
   BIOMASS_SLUGS,
   QUOTATION_STATUSES,
@@ -15,10 +17,14 @@ import * as Q from '../services/quotationService';
 import { availableKg, ensureItem } from '../services/inventoryService';
 import { audit } from '../services/audit';
 import { notFound } from '../utils/errors';
+import { featureDisabled, isEnabled, requireFeature } from '../config/features';
+import { presentForBuyer } from '../services/bulkOrderService';
 import { objectId, ok, paging, parse, wrap } from '../utils/http';
 
 // ------------------------------------------------------------------ products (public catalogue)
 export const productsRouter = Router();
+// The listing-based marketplace is switched off (FEATURE_LISTING_MARKETPLACE): buyers place bulk orders instead.
+productsRouter.use(requireFeature('listingMarketplace'));
 const presentProduct = (p: any) => {
   const inv = p.inventoryItem;
   const avail = inv ? Math.floor(availableKg(inv)) : null;
@@ -38,7 +44,16 @@ productsRouter.get(
   wrap(async (req, res) => {
     const { page, limit, skip } = paging(req);
     const q: any = { active: true };
-    if (req.query.type && PRODUCT_TYPES.includes(req.query.type as any)) q.productType = req.query.type;
+    // Processed fuels (pellets, briquettes, CBG) are sold only when FEATURE_PROCESSED_FUEL_SALES is on.
+    const allowedTypes: readonly string[] = isEnabled('processedFuelSales')
+      ? PRODUCT_TYPES
+      : RAW_PRODUCT_TYPES;
+    q.productType =
+      req.query.type && PRODUCT_TYPES.includes(req.query.type as any)
+        ? allowedTypes.includes(String(req.query.type))
+          ? req.query.type
+          : { $in: [] }
+        : { $in: allowedTypes };
     if (req.query.category && BIOMASS_SLUGS.includes(req.query.category as any))
       q.category = req.query.category;
     if (req.query.grade) q.qualityGrade = req.query.grade;
@@ -69,7 +84,8 @@ productsRouter.get(
       .populate('inventoryItem')
       .populate('hub', 'name district lat lng')
       .lean();
-    if (!p) throw notFound('Product');
+    if (!p || (isProcessedProductType(p.productType) && !isEnabled('processedFuelSales')))
+      throw notFound('Product');
     ok(res, presentProduct(p));
   }),
 );
@@ -93,9 +109,16 @@ productsRouter.post(
       }),
       req.body,
     );
+    if (isProcessedProductType(d.productType) && !isEnabled('processedFuelSales'))
+      throw featureDisabled('processedFuelSales');
     const inv =
       d.hubId && d.productType !== 'CBG_ENQUIRY'
-        ? await ensureItem({ hub: d.hubId, productType: d.productType, category: d.category })
+        ? await ensureItem({
+            hub: d.hubId,
+            productType: d.productType,
+            category: d.category,
+            grade: d.qualityGrade, // stock is segregated by material AND quality grade
+          })
         : undefined;
     const p = await Product.create({ ...d, hub: d.hubId, inventoryItem: inv?._id });
     await audit(req.user, 'product.create', 'Product', p._id);
@@ -134,6 +157,7 @@ async function loadOrder(req: any) {
 }
 ordersRouter.post(
   '/quote',
+  requireFeature('listingMarketplace'),
   requireRole('consumer'),
   wrap(async (req, res) => {
     const d = parse(OrderCreateSchema.pick({ items: true, fulfilment: true, location: true }), req.body);
@@ -143,6 +167,7 @@ ordersRouter.post(
 );
 ordersRouter.post(
   '/',
+  requireFeature('listingMarketplace'),
   requireRole('consumer'),
   wrap(async (req, res) =>
     ok(res, await O.placeOrder(req.user._id, parse(OrderCreateSchema, req.body)), 201),
@@ -153,17 +178,28 @@ ordersRouter.get(
   wrap(async (req, res) => {
     const { page, limit, skip } = paging(req);
     const q: any = isBroker(req.user) ? {} : { buyer: req.user._id };
+    // Brokers: this list is the cart-checkout (marketplace) flow; demand-driven orders live under /bulk-orders.
+    if (isBroker(req.user) && req.query.flow !== 'ALL') q.flow = { $ne: 'BULK_REQUEST' };
     if (req.query.status) q.status = { $in: String(req.query.status).split(',') };
     const [rows, total] = await Promise.all([
-      B2BOrder.find(q).populate('buyer', 'name').sort({ createdAt: -1 }).skip(skip).limit(limit).lean(),
+      B2BOrder.find(q).populate('buyer', 'name').sort({ createdAt: -1 }).skip(skip).limit(limit),
       B2BOrder.countDocuments(q),
     ]);
-    ok(res, rows, 200, { page, limit, total });
+    // Buyers never receive internal fields (stock lots, costs, sourcing): allow-list presenter.
+    ok(
+      res,
+      rows.map((o) => (isBroker(req.user) ? o.toObject() : presentForBuyer(o))),
+      200,
+      { page, limit, total },
+    );
   }),
 );
 ordersRouter.get(
   '/:id',
-  wrap(async (req, res) => ok(res, (await loadOrder(req)).toObject())),
+  wrap(async (req, res) => {
+    const o = await loadOrder(req);
+    ok(res, isBroker(req.user) ? o.toObject() : presentForBuyer(o));
+  }),
 );
 ordersRouter.get(
   '/:id/invoice',

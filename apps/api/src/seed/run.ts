@@ -24,11 +24,13 @@ import {
 } from '../services/pickupService';
 import { recordFarmerPayment } from '../services/paymentService';
 import { advanceBatch, createBatch } from '../services/processingService';
-import { ensureItem } from '../services/inventoryService';
+import { availableKg, ensureItem } from '../services/inventoryService';
 import { advanceOrder, placeOrder } from '../services/orderService';
+import * as BO from '../services/bulkOrderService';
 import { createQuotation, brokerQuote } from '../services/quotationService';
 import { clearConfigCache, getConfig } from '../services/platformConfig';
 import { DISTRICT_COORDS } from '../utils/geo';
+import { features } from '../config/features';
 import {
   BASE_PRICES,
   BUYERS,
@@ -542,6 +544,10 @@ export async function seed() {
     }
   }
 
+  // Revised business model: BioSnap sells segregated RAW waste. The processed-fuel demo (batches, pellets, briquettes,
+  // CBG) is only seeded when FEATURE_MANUFACTURING / FEATURE_PROCESSED_FUEL_SALES are switched on.
+  const processedDemo = features().manufacturing || features().processedFuelSales;
+
   // --- processing batches (consume the delivered raw stock, produce finished inventory)
   interface BSpec {
     hub: string;
@@ -551,18 +557,20 @@ export async function seed() {
     stage: 'COMPLETED' | 'DRYING' | 'CANCELLED';
     ago: number;
   }
-  const batches: BSpec[] = [
-    { hub: 'Banswara', cat: 'wheat_straw', out: 'PELLET', kg: 1500, stage: 'COMPLETED', ago: 135 },
-    { hub: 'Banswara', cat: 'wheat_straw', out: 'PELLET', kg: 1500, stage: 'COMPLETED', ago: 105 },
-    { hub: 'Banswara', cat: 'mustard_stalks', out: 'BRIQUETTE', kg: 1000, stage: 'COMPLETED', ago: 98 },
-    { hub: 'Kota', cat: 'rice_straw', out: 'PELLET', kg: 1800, stage: 'COMPLETED', ago: 78 },
-    { hub: 'Kota', cat: 'rice_husk', out: 'PELLET', kg: 2000, stage: 'COMPLETED', ago: 52 },
-    { hub: 'Kota', cat: 'rice_straw', out: 'BRIQUETTE', kg: 1200, stage: 'COMPLETED', ago: 46 },
-    { hub: 'Jodhpur', cat: 'cotton_stalks', out: 'BRIQUETTE', kg: 1200, stage: 'COMPLETED', ago: 30 },
-    { hub: 'Jodhpur', cat: 'mustard_stalks', out: 'PELLET', kg: 1300, stage: 'COMPLETED', ago: 20 },
-    { hub: 'Jodhpur', cat: 'wheat_straw', out: 'PELLET', kg: 800, stage: 'DRYING', ago: 4 },
-    { hub: 'Jodhpur', cat: 'mustard_stalks', out: 'PELLET', kg: 300, stage: 'CANCELLED', ago: 8 },
-  ];
+  const batches: BSpec[] = !processedDemo
+    ? []
+    : [
+        { hub: 'Banswara', cat: 'wheat_straw', out: 'PELLET', kg: 1500, stage: 'COMPLETED', ago: 135 },
+        { hub: 'Banswara', cat: 'wheat_straw', out: 'PELLET', kg: 1500, stage: 'COMPLETED', ago: 105 },
+        { hub: 'Banswara', cat: 'mustard_stalks', out: 'BRIQUETTE', kg: 1000, stage: 'COMPLETED', ago: 98 },
+        { hub: 'Kota', cat: 'rice_straw', out: 'PELLET', kg: 1500, stage: 'COMPLETED', ago: 78 },
+        { hub: 'Kota', cat: 'rice_husk', out: 'PELLET', kg: 2000, stage: 'COMPLETED', ago: 52 },
+        { hub: 'Kota', cat: 'rice_straw', out: 'BRIQUETTE', kg: 1200, stage: 'COMPLETED', ago: 46 },
+        { hub: 'Jodhpur', cat: 'cotton_stalks', out: 'BRIQUETTE', kg: 1200, stage: 'COMPLETED', ago: 30 },
+        { hub: 'Jodhpur', cat: 'mustard_stalks', out: 'PELLET', kg: 1300, stage: 'COMPLETED', ago: 20 },
+        { hub: 'Jodhpur', cat: 'wheat_straw', out: 'PELLET', kg: 800, stage: 'DRYING', ago: 4 },
+        { hub: 'Jodhpur', cat: 'mustard_stalks', out: 'PELLET', kg: 300, stage: 'CANCELLED', ago: 8 },
+      ];
   const stagesUpTo = ['SORTING', 'DRYING', 'SIZE_REDUCTION', 'PROCESSING', 'QUALITY_CHECK'] as const;
   for (const b of batches) {
     const batch: any = await createBatch(
@@ -600,9 +608,12 @@ export async function seed() {
     specs: any,
     desc: string,
   ) => {
+    if (productType !== 'RAW_BIOMASS' && !processedDemo) return null; // processed fuels are switched off
     const hub = hubs[hubKey];
     const inv =
-      productType === 'CBG_ENQUIRY' ? undefined : await ensureItem({ hub: hub._id, productType, category });
+      productType === 'CBG_ENQUIRY'
+        ? undefined
+        : await ensureItem({ hub: hub._id, productType, category, grade });
     return M.Product.create({
       name,
       productType,
@@ -697,39 +708,32 @@ export async function seed() {
     { moisturePct: 8, calorificKcalPerKg: 4000, ashPct: 6, sizeMm: '6 mm' },
     'Pellets from mustard stalks. Illustrative specifications.',
   );
-  P.rawWheat = await mk(
-    'Banswara',
-    'RAW_BIOMASS',
-    'wheat_straw',
-    'Raw wheat straw (loose, unprocessed)',
-    5600,
-    500,
-    'B',
-    { moisturePct: 14 },
-    'RAW agricultural residue - NOT a finished fuel. For buyers with their own processing.',
-  );
-  P.rawSawdust = await mk(
-    'Jodhpur',
-    'RAW_BIOMASS',
-    'sawdust',
-    'Raw sawdust (unprocessed)',
-    7800,
-    500,
-    'B',
-    { moisturePct: 16 },
-    'RAW sawdust from local mills - NOT a finished fuel.',
-  );
-  P.rawWheatJ = await mk(
-    'Jodhpur',
-    'RAW_BIOMASS',
-    'wheat_straw',
-    'Raw wheat straw - Jodhpur (unprocessed)',
-    5700,
-    500,
-    'B',
-    { moisturePct: 14 },
-    'RAW agricultural residue - NOT a finished fuel.',
-  );
+  // Raw, segregated lots: one marketplace product per (hub, material, quality grade) that holds stock.
+  const catName = Object.fromEntries(CATEGORIES.map((c) => [c.slug, c.name]));
+  const gradeMult: Record<string, number> = { A: 1.1, B: 1, C: 0.85 };
+  const lotItems: any[] = await M.InventoryItem.find({ productType: 'RAW_BIOMASS', quantityKg: { $gt: 0 } })
+    .populate('hub')
+    .sort({ createdAt: 1 })
+    .lean();
+  for (const it of features().listingMarketplace ? lotItems : []) {
+    const key = `${it.hub.district}:${it.category}:${it.grade}`;
+    P[key] = await M.Product.create({
+      name: `${catName[it.category]} - Grade ${it.grade} (segregated)`,
+      productType: 'RAW_BIOMASS',
+      category: it.category,
+      description: `Segregated ${String(catName[it.category]).toLowerCase()}, quality Grade ${it.grade}, aggregated at ${it.hub.name}. Sold in bulk to biogas and biomass-pellet manufacturers. Specifications are illustrative demonstration data.`,
+      imageUrl: '/products/raw.png',
+      pricePerTonnePaise:
+        Math.round(BASE_PRICES[it.category as keyof typeof BASE_PRICES] * 1.35 * gradeMult[it.grade]) * 1000,
+      minOrderKg: 500,
+      hub: it.hub._id,
+      region: it.hub.district,
+      qualityGrade: it.grade,
+      specs: { moisturePct: it.category === 'rice_straw' ? 18 : 13 },
+      deliveryOptions: ['SELF_PICKUP', 'DELIVERY'],
+      inventoryItem: it._id,
+    });
+  }
   P.cbg = await mk(
     'Kota',
     'CBG_ENQUIRY',
@@ -752,7 +756,8 @@ export async function seed() {
     to: string;
     ago: number;
   }
-  const orders: OSpec[] = [
+  // Legacy processed-fuel orders: only used when a fuel feature is on (their products exist only then).
+  const legacyOrders: OSpec[] = [
     { buyer: 0, prod: 'bwPellet', kg: 500, mode: 'DELIVERY', to: 'COMPLETED', ago: 100 },
     { buyer: 4, prod: 'bwPellet', kg: 600, mode: 'SELF_PICKUP', to: 'COMPLETED', ago: 82 },
     { buyer: 3, prod: 'bmBrick', kg: 300, mode: 'DELIVERY', to: 'COMPLETED', ago: 70 },
@@ -766,7 +771,30 @@ export async function seed() {
     { buyer: 1, prod: 'krsPellet', kg: 300, mode: 'DELIVERY', to: 'DISPATCHED', ago: 1 },
     { buyer: 3, prod: 'krsBrick', kg: 500, mode: 'DELIVERY', to: 'PLACED', ago: 0 },
   ];
+  // Bulk orders of segregated raw waste by manufacturers (lot key = hub:material:grade).
+  const rawOrders: OSpec[] = [
+    { buyer: 0, prod: 'Banswara:wheat_straw:A', kg: 500, mode: 'DELIVERY', to: 'COMPLETED', ago: 100 },
+    { buyer: 4, prod: 'Banswara:wheat_straw:A', kg: 600, mode: 'SELF_PICKUP', to: 'COMPLETED', ago: 82 },
+    { buyer: 3, prod: 'Banswara:mustard_stalks:B', kg: 500, mode: 'DELIVERY', to: 'COMPLETED', ago: 70 },
+    { buyer: 1, prod: 'Kota:rice_straw:B', kg: 500, mode: 'SELF_PICKUP', to: 'COMPLETED', ago: 40 },
+    { buyer: 5, prod: 'Kota:rice_husk:C', kg: 600, mode: 'DELIVERY', to: 'COMPLETED', ago: 28 },
+    { buyer: 2, prod: 'Jodhpur:cotton_stalks:A', kg: 500, mode: 'DELIVERY', to: 'COMPLETED', ago: 14 },
+    { buyer: 2, prod: 'Jodhpur:mustard_stalks:A', kg: 500, mode: 'SELF_PICKUP', to: 'COMPLETED', ago: 6 },
+    { buyer: 0, prod: 'Banswara:wheat_straw:A', kg: 500, mode: 'DELIVERY', to: 'INVENTORY_RESERVED', ago: 3 },
+    { buyer: 7, prod: 'Kota:rice_husk:C', kg: 500, mode: 'SELF_PICKUP', to: 'INVENTORY_RESERVED', ago: 2 },
+    { buyer: 6, prod: 'Jodhpur:mustard_stalks:A', kg: 500, mode: 'SELF_PICKUP', to: 'READY', ago: 2 },
+    { buyer: 1, prod: 'Kota:rice_straw:B', kg: 500, mode: 'DELIVERY', to: 'DISPATCHED', ago: 1 },
+    { buyer: 3, prod: 'Jodhpur:wheat_straw:B', kg: 500, mode: 'DELIVERY', to: 'PLACED', ago: 0 },
+  ];
+  // Cart orders on listing products only exist when the old marketplace flag is on.
+  const orders = [
+    ...(features().listingMarketplace ? rawOrders : []),
+    ...(processedDemo ? legacyOrders : []),
+  ];
   for (const o of orders) {
+    if (!P[o.prod]) continue; // lot or product not present in this seed
+    const stock = await M.InventoryItem.findById(P[o.prod].inventoryItem);
+    if (stock && o.kg > availableKg(stock)) continue; // e.g. a lot already consumed by a legacy batch
     const b = buyers[o.buyer];
     const order: any = await placeOrder(b.user._id, {
       items: [{ productId: String(P[o.prod]._id), quantityKg: o.kg }],
@@ -804,35 +832,145 @@ export async function seed() {
     );
   }
 
+  // --- demand-driven bulk orders (the main B2B flow): buyers state a need, BioSnap sources and fulfils it.
+  // Created through the real services, then back-dated. Lot stock is consumed by completed orders and allocations.
+  interface BulkSpec {
+    buyer: number;
+    cat: string;
+    grade: 'A' | 'B' | 'C';
+    kg: number;
+    mode: 'SELF_PICKUP' | 'DELIVERY';
+    to: 'REQUESTED' | 'UNDER_REVIEW' | 'QUOTED' | 'CONFIRMED' | 'SOURCING' | 'READY' | 'COMPLETED';
+    ago: number;
+    note?: string;
+  }
+  const bulk: BulkSpec[] = [
+    { buyer: 0, cat: 'wheat_straw', grade: 'A', kg: 1000, mode: 'DELIVERY', to: 'COMPLETED', ago: 100 },
+    { buyer: 4, cat: 'wheat_straw', grade: 'A', kg: 1200, mode: 'SELF_PICKUP', to: 'COMPLETED', ago: 82 },
+    { buyer: 3, cat: 'mustard_stalks', grade: 'B', kg: 800, mode: 'DELIVERY', to: 'COMPLETED', ago: 70 },
+    { buyer: 1, cat: 'rice_straw', grade: 'B', kg: 900, mode: 'SELF_PICKUP', to: 'COMPLETED', ago: 40 },
+    { buyer: 5, cat: 'rice_husk', grade: 'C', kg: 1000, mode: 'DELIVERY', to: 'COMPLETED', ago: 28 },
+    { buyer: 2, cat: 'cotton_stalks', grade: 'A', kg: 900, mode: 'DELIVERY', to: 'COMPLETED', ago: 14 },
+    { buyer: 2, cat: 'mustard_stalks', grade: 'A', kg: 1000, mode: 'SELF_PICKUP', to: 'READY', ago: 3 },
+    {
+      buyer: 0,
+      cat: 'wheat_straw',
+      grade: 'A',
+      kg: 10000,
+      mode: 'DELIVERY',
+      to: 'SOURCING',
+      ago: 4,
+      note: 'Quarterly feedstock for our pellet plant (demo)',
+    },
+    { buyer: 7, cat: 'rice_husk', grade: 'C', kg: 1500, mode: 'DELIVERY', to: 'CONFIRMED', ago: 2 },
+    // owned by the demo buyer account so the pitch can show a quotation to review
+    { buyer: 0, cat: 'rice_straw', grade: 'A', kg: 1000, mode: 'SELF_PICKUP', to: 'QUOTED', ago: 2 },
+    { buyer: 1, cat: 'wheat_straw', grade: 'B', kg: 700, mode: 'DELIVERY', to: 'UNDER_REVIEW', ago: 1 },
+    { buyer: 3, cat: 'sawdust', grade: 'A', kg: 500, mode: 'SELF_PICKUP', to: 'REQUESTED', ago: 0 },
+    { buyer: 5, cat: 'cotton_stalks', grade: 'A', kg: 1500, mode: 'DELIVERY', to: 'REQUESTED', ago: 0 },
+  ];
+  const lotMult: Record<string, number> = { A: 1.1, B: 1, C: 0.85 };
+  const stages = ['UNDER_REVIEW', 'QUOTED', 'CONFIRMED', 'SOURCING', 'READY', 'COMPLETED'] as const;
+  for (const o of bulk) {
+    const b = buyers[o.buyer];
+    const buyerActor = { _id: b.user._id, role: 'consumer' } as any;
+    const order: any = await BO.requestBulkOrder(b.user._id, {
+      category: o.cat,
+      grade: o.grade,
+      quantityKg: o.kg,
+      preferredDate: daysAgo(o.ago - 8),
+      fulfilment: o.mode,
+      location: { label: 'Plant', district: b.district, state: 'Rajasthan', country: 'IN' },
+      company: { name: b.company },
+      contact: { name: b.user.name, phone: b.user.phone },
+      instructions: o.note,
+    });
+    const reach = o.to === 'REQUESTED' ? -1 : stages.indexOf(o.to);
+    if (reach >= 0) await BO.beginReview(order, adminActor);
+    if (reach >= 1)
+      await BO.quote(
+        order,
+        {
+          pricePerTonnePaise:
+            Math.round(BASE_PRICES[o.cat as keyof typeof BASE_PRICES] * 1.35 * lotMult[o.grade]) * 1000,
+          validDays: 14,
+          note: 'Price for the full quantity, delivery and handling shown separately (demo).',
+          promisedDate: daysAgo(o.ago - 6),
+        },
+        adminActor,
+      );
+    if (reach >= 2) await BO.respond(order, 'ACCEPT', undefined, buyerActor);
+    if (o.to === 'SOURCING') {
+      await BO.allocate(order, { auto: true }, adminActor); // whatever stock exists; the rest must be procured
+      await BO.startSourcing(
+        order,
+        {
+          plan: 'Procure the balance of Grade A wheat straw from approved farmer listings in Banswara and Udaipur',
+          expectedBy: daysAgo(-9),
+        },
+        adminActor,
+      );
+    } else if (o.to === 'READY' || o.to === 'COMPLETED') {
+      await BO.allocate(order, { auto: true }, adminActor);
+      await BO.markReady(order, {}, adminActor);
+      if (o.to === 'COMPLETED') await BO.complete(order, adminActor);
+    }
+    const base = daysAgo(o.ago);
+    await backdate(
+      M.B2BOrder,
+      order._id,
+      base,
+      o.to === 'COMPLETED' ? { completedAt: new Date(base.getTime() + 6 * DAY) } : {},
+    );
+  }
+
   // --- quotations / requirements
   const q1 = await createQuotation(buyers[0].user._id, {
     type: 'BULK',
-    productId: String(P.bwPellet._id),
-    productType: 'PELLET',
+    productId: P['Banswara:wheat_straw:A'] ? String(P['Banswara:wheat_straw:A']._id) : undefined,
+    productType: 'RAW_BIOMASS',
     category: 'wheat_straw',
     quantityKg: 20000,
     frequency: 'ONE_TIME',
     deliveryLocation: 'Jaipur',
-    notes: 'Quarterly boiler fuel stock-up (demo)',
+    notes: 'Quarterly feedstock stock-up for a pellet plant (demo)',
   });
-  await brokerQuote(q1, 9400_00, 'Volume price for 20 t, delivery extra (demo).', adminActor);
+  await brokerQuote(
+    q1,
+    5600_00,
+    'Volume price for 20 t of Grade A wheat straw, delivery extra (demo).',
+    adminActor,
+  );
   await createQuotation(buyers[1].user._id, {
     type: 'RECURRING',
-    productType: 'PELLET',
+    productType: 'RAW_BIOMASS',
     category: 'rice_straw',
     quantityKg: 10000,
     frequency: 'MONTHLY',
     deliveryLocation: 'Kota',
-    notes: 'Monthly supply requirement (demo)',
+    notes: 'Monthly feedstock supply for a biogas plant (demo)',
   });
   await createQuotation(buyers[5].user._id, {
-    type: 'CBG_ENQUIRY',
-    productType: 'CBG_ENQUIRY',
-    quantityKg: 5000,
+    type: 'REQUIREMENT',
+    productType: 'RAW_BIOMASS',
+    category: 'rice_husk',
+    quantityKg: 15000,
     frequency: 'MONTHLY',
     deliveryLocation: 'Kota',
-    notes: 'Interested in CBG for process heat (demo enquiry)',
+    targetPricePerTonnePaise: 5000_00,
+    notes: 'Standing requirement: dry, low-contamination rice husk (demo)',
   });
+  // Processed-fuel enquiries (legacy demo) exist only while FEATURE_PROCESSED_FUEL_SALES is on.
+  if (features().processedFuelSales) {
+    await createQuotation(buyers[5].user._id, {
+      type: 'CBG_ENQUIRY',
+      productType: 'CBG_ENQUIRY',
+      quantityKg: 5000,
+      frequency: 'MONTHLY',
+      deliveryLocation: 'Kota',
+      notes: 'Interested in CBG for process heat (demo enquiry)',
+    });
+  }
 
   // Notifications created while seeding carry "now" timestamps; mark them read so the demo starts clean.
   await M.Notification.updateMany({}, { read: true });
@@ -854,11 +992,12 @@ async function main() {
     );
     return disconnectDb();
   }
+  await M.InventoryItem.syncIndexes(); // make sure the per-grade unique index is in place on older databases
   await M.ImpactConfiguration.create({ key: 'default' });
   await seed();
   const counts = Object.fromEntries(
     await Promise.all(
-      ['User', 'WasteListing', 'PickupRequest', 'ProcessingBatch', 'B2BOrder', 'Product', 'Payment'].map(
+      ['User', 'WasteListing', 'PickupRequest', 'InventoryItem', 'B2BOrder', 'Product', 'Payment'].map(
         async (n) => [n, await (M as any)[n].countDocuments()],
       ),
     ),

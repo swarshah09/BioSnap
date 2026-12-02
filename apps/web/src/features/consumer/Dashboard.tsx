@@ -6,6 +6,7 @@ import { LinkButton, PageHeader, StatusBadge } from '@/components/ui';
 import { DataTable, Grid, StatCard } from '@/components/data';
 import { useAuth } from '@/lib/auth';
 import { useGet } from '@/lib/hooks';
+import { orderStatusLabel } from './shared';
 import { date, money, weight } from '@/lib/format';
 
 export default function Dashboard() {
@@ -20,8 +21,8 @@ export default function Dashboard() {
         intro={t('consumer.intro')}
         introKey="consumer.intro"
         actions={
-          <LinkButton to="/consumer/marketplace" icon={<Boxes size={18} aria-hidden />}>
-            {t('nav.marketplace')}
+          <LinkButton to="/consumer/orders/new" icon={<Boxes size={18} aria-hidden />}>
+            {t('nav.placeOrder')}
           </LinkButton>
         }
       />
@@ -31,7 +32,7 @@ export default function Dashboard() {
           const done = rows.filter((o) => o.status === 'COMPLETED');
           return (
             <>
-              <Grid min={210}>
+              <Grid min={210} dense>
                 <StatCard
                   icon={<Boxes size={20} aria-hidden />}
                   label={t('consumer.activeOrders')}
@@ -52,7 +53,7 @@ export default function Dashboard() {
                 <StatCard
                   tone="gold"
                   label={t('consumer.spend')}
-                  value={money(done.reduce((s, o) => s + o.pricing.totalPaise, 0))}
+                  value={money(done.reduce((s, o) => s + (o.pricing?.totalPaise ?? 0), 0))}
                 />
               </Grid>
               <h2>{t('consumer.recentOrders')}</h2>
@@ -80,12 +81,12 @@ export default function Dashboard() {
                   {
                     key: 's',
                     header: t('seller.statusCol'),
-                    render: (r) => <StatusBadge status={r.status} />,
+                    render: (r) => <StatusBadge status={r.status} label={orderStatusLabel(t, r)} />,
                   },
                   {
                     key: 't',
                     header: t('checkout.total'),
-                    render: (r) => money(r.pricing.totalPaise),
+                    render: (r) => (r.pricing ? money(r.pricing.totalPaise) : t('bulk.pricePending')),
                     align: 'end',
                   },
                 ]}

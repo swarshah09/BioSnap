@@ -2,13 +2,29 @@
 
 ## How BioSnap makes money (from the deck)
 
-BioSnap is the **intermediary**: it buys residue from farmers at a locked procurement rate, aggregates and transports it, converts it at partner hubs, and sells **processed eco-fuels (pellets, briquettes) to factories and gas networks that are mandated to replace coal**. Revenue is the spread between the farmer payout plus collection and processing costs, and the B2B sale price. CBG is a separate, longer-term line handled by enquiry.
+BioSnap is the **intermediary**: it buys residue from farmers at a locked procurement rate, collects and weighs it, **segregates it by material and quality grade**, aggregates it into lots at storage hubs, and **sells it in bulk to biogas and biomass-pellet manufacturers**. Revenue is the spread between the farmer payout plus collection and storage costs, and the bulk resale price. BioSnap does not manufacture or sell processed fuels in the current model: pellet/briquette production and CBG enquiries are switched off by feature flags (see [FEATURE_FLAGS](FEATURE_FLAGS.md)).
+
+## Revised business workflow
+
+```mermaid
+flowchart TB
+  B["Industrial buyer<br/>Requests 10 tonnes of Grade A wheat straw"] --> M["BioSnap Markets<br/>Order management · Pricing · Sourcing"]
+  M --> I["Existing inventory<br/>Allocate available stock"]
+  M --> S["Additional sourcing<br/>Procure from farmers"]
+  I --> Q["Segregation and quality verification<br/>Aggregate the required quantity"]
+  S --> Q
+  Q --> F["Order fulfilment<br/>B2B pickup or delivery"]
+```
+
+Buyers order by need (material, grade, quantity, date, place) rather than choosing farmer listings. Details and the order
+lifecycle are in [FEATURE_FLAGS](FEATURE_FLAGS.md#demand-driven-bulk-orders-the-current-buyer-flow).
 
 | Revenue / margin lever | In the product |
 |---|---|
 | Procurement vs selling price | `MarketPrice` procurement and selling columns; product price per tonne |
 | Logistics efficiency | aggregation by district; transport cost per pickup; grouping view |
-| Processing yield & cost | conversion yields and ₹/kg processing cost (settings) |
+| Segregation by grade | lots per material and quality grade, priced with a grade multiplier |
+| Processing yield & cost | *(dormant: FEATURE_MANUFACTURING)* conversion yields and ₹/kg processing cost |
 | Quality grading | grade multiplier and measured moisture at weighing |
 | Recurring supply | quotations of type RECURRING / REQUIREMENT |
 

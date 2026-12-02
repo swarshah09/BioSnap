@@ -47,6 +47,7 @@
     "openApp": "Open app",
     "orders": "Orders",
     "pickup": "Pickup",
+    "placeOrder": "Place Bulk Order",
     "profile": "Profile",
     "quotations": "Quotations",
     "requirements": "Requirements",
@@ -57,7 +58,21 @@
     "contact": "Contact",
     "privacy": "Privacy policy",
     "terms": "Terms",
-    "demoNote": "BioSnap Markets is a demonstration MVP. All people, companies, prices and transactions shown are fictional."
+    "demoNote": "BioSnap Markets is a demonstration MVP. All people, companies, prices and transactions shown are fictional.",
+    "about": "We collect agricultural waste from farmers, segregate it by material and quality, and supply it in bulk to biogas and biomass-pellet manufacturers.",
+    "stepsLabel": "How BioSnap works",
+    "step": {
+      "collect": "Collect",
+      "segregate": "Segregate",
+      "aggregate": "Aggregate",
+      "supply": "Supply in bulk"
+    },
+    "explore": "Explore",
+    "apps": "Open an app",
+    "company": "Company",
+    "sell": "Sell your waste",
+    "buy": "Buy agricultural waste",
+    "admin": "BioSnap administrators"
   },
   "units": {
     "kg": "kg",
@@ -75,7 +90,8 @@
     "rangeOrder": "The highest weight must not be lower than the lowest",
     "weightRequired": "Please enter the weight",
     "bagsRequired": "Please enter the number of bags",
-    "dimensionRequired": "Please enter this measurement"
+    "dimensionRequired": "Please enter this measurement",
+    "bulkMin": "Bulk orders start at 500 kg"
   },
   "errors": {
     "NETWORK": "We could not reach the server. Please check your internet and try again.",
@@ -233,5 +249,18 @@
     "mixed_biomass": "Mixed agricultural biomass",
     "unclear": "Unclear photo",
     "unsupported": "Unsupported material"
+  },
+  "bulkNotify": {
+    "newRequest": "New bulk order request {{code}}: {{kg}} kg of {{material}}",
+    "review": "BioSnap is reviewing your order {{code}}",
+    "quoted": "Your quotation for order {{code}} is ready to review",
+    "rejected": "Order {{code}} could not be accepted",
+    "confirmed": "Order {{code}} was confirmed by the buyer",
+    "revision": "The buyer asked for a revised quotation on {{code}}",
+    "declined": "The buyer declined the quotation for {{code}}",
+    "sourcing": "BioSnap is arranging additional supply for order {{code}}",
+    "ready": "Order {{code}} is ready for pickup or delivery",
+    "completed": "Order {{code}} is completed",
+    "cancelled": "Order {{code}} was cancelled"
   }
 }

@@ -2,6 +2,7 @@ import type { IncomingMessage, ServerResponse } from 'node:http';
 import { createApp } from './app';
 import { ensureDb } from './config/db';
 import { logger } from './config/logger';
+import { InventoryItem } from './models';
 import { getConfig } from './services/platformConfig';
 
 // Vercel entry point (bundled by scripts/build-vercel.mjs). The Express app is created once per warm instance;
@@ -11,6 +12,7 @@ let ready: Promise<void> | null = null;
 const init = () =>
   (ready ??= (async () => {
     await ensureDb();
+    await InventoryItem.syncIndexes(); // drops the pre-grade unique index on databases created by an older version
     await getConfig();
   })().catch((e) => {
     ready = null;

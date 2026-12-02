@@ -47,6 +47,7 @@ flowchart LR
    | `MONGODB_URI` | the Atlas connection string | required; the server refuses to start in production without it |
    | `JWT_SECRET` | output of `openssl rand -hex 32` | required, at least 32 characters |
    | `AUTH_DISABLED` | `true` (default) while sign-in is off | no login: each app opens as its seeded demo user. Set `false` to require JWT-cookie sign-in |
+   | `FEATURE_PROCESSED_FUEL_SALES`, `FEATURE_MANUFACTURING`, `FEATURE_LISTING_MARKETPLACE` | leave unset (`false`) | processed fuels, manufacturing and the old browse/cart/checkout marketplace are switched off (buyers use Place Bulk Order); set `true` to bring one back ([FEATURE_FLAGS](FEATURE_FLAGS.md)) |
    | `DEMO_MODE` | `true` for the pitch | only affects the demo-login endpoint, which is used when `AUTH_DISABLED=false` |
    | `AI_PROVIDER` | `demo` (default), `gemini`, `anthropic` or `openai` | live providers also need their `*_API_KEY` |
    | `CLIENT_ORIGINS` | optional | only needed to allow *other* origins; the deployment's own domain is accepted automatically |
@@ -59,6 +60,9 @@ flowchart LR
    It checks the web app, deep-link fallback, security headers, API health, database access (seeded categories) and the CSRF
    guard. With `AUTH_DISABLED=true` it also checks that each role works without credentials, that role permissions still
    apply and that the sign-in endpoints are off; with sign-in on it checks the auth guard and the cookie flags (`HttpOnly; Secure; SameSite=Lax`).
+
+> **Upgrading an existing database?** Stock now has a quality grade. Run `seed:reset` against a demo database to load the
+> revised demo data (the API also fixes the inventory index itself on startup).
 
 ## Preview the production build locally
 

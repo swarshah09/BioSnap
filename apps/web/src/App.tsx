@@ -5,6 +5,7 @@ import { SellerLayout } from './layouts/SellerLayout';
 import { ConsumerLayout } from './layouts/ConsumerLayout';
 import { BrokerLayout } from './layouts/BrokerLayout';
 import { RequireRole } from './layouts/RequireRole';
+import { FeatureGate } from './lib/features';
 import { SkeletonCards } from './components/feedback';
 
 // Route-based code splitting: each page is its own chunk.
@@ -23,7 +24,10 @@ export default function App() {
           <Route path="about" element={P(() => import('./features/public/About'))} />
           <Route path="how-it-works" element={P(() => import('./features/public/HowItWorks'))} />
           <Route path="impact" element={P(() => import('./features/public/Impact'))} />
-          <Route path="marketplace" element={P(() => import('./features/public/PublicMarketplace'))} />
+          {/* The listing-based marketplace is switched off (FEATURE_LISTING_MARKETPLACE): the routes redirect away. */}
+          <Route element={<FeatureGate flag="listingMarketplace" fallback="/consumer/orders/new" />}>
+            <Route path="marketplace" element={P(() => import('./features/public/PublicMarketplace'))} />
+          </Route>
           {/* Sign-in is switched off for now; old links land on the app chooser. */}
           <Route path="login" element={<Navigate to="/select-role" replace />} />
           <Route path="register" element={<Navigate to="/select-role" replace />} />
@@ -54,10 +58,13 @@ export default function App() {
           <Route element={<ConsumerLayout />}>
             <Route index element={<Navigate to="dashboard" replace />} />
             <Route path="dashboard" element={P(() => import('./features/consumer/Dashboard'))} />
-            <Route path="marketplace" element={P(() => import('./features/consumer/Marketplace'))} />
-            <Route path="products/:id" element={P(() => import('./features/consumer/ProductDetail'))} />
-            <Route path="cart" element={P(() => import('./features/consumer/Cart'))} />
-            <Route path="checkout" element={P(() => import('./features/consumer/Checkout'))} />
+            <Route element={<FeatureGate flag="listingMarketplace" fallback="/consumer/orders/new" />}>
+              <Route path="marketplace" element={P(() => import('./features/consumer/Marketplace'))} />
+              <Route path="products/:id" element={P(() => import('./features/consumer/ProductDetail'))} />
+              <Route path="cart" element={P(() => import('./features/consumer/Cart'))} />
+              <Route path="checkout" element={P(() => import('./features/consumer/Checkout'))} />
+            </Route>
+            <Route path="orders/new" element={P(() => import('./features/consumer/BulkOrderForm'))} />
             <Route path="orders" element={P(() => import('./features/consumer/Orders'))} />
             <Route path="orders/:id" element={P(() => import('./features/consumer/OrderDetail'))} />
             <Route path="pickup" element={P(() => import('./features/consumer/Pickup'))} />
@@ -81,9 +88,16 @@ export default function App() {
             <Route path="logistics" element={P(() => import('./features/broker/Logistics'))} />
             <Route path="vehicles" element={P(() => import('./features/broker/Vehicles'))} />
             <Route path="processing-hubs" element={P(() => import('./features/broker/Hubs'))} />
-            <Route path="processing-batches" element={P(() => import('./features/broker/Batches'))} />
+            {/* Manufacturing is switched off (FEATURE_MANUFACTURING): the route exists but redirects away. */}
+            <Route element={<FeatureGate flag="manufacturing" fallback="/broker/dashboard" />}>
+              <Route path="processing-batches" element={P(() => import('./features/broker/Batches'))} />
+            </Route>
             <Route path="inventory" element={P(() => import('./features/broker/Inventory'))} />
-            <Route path="orders" element={P(() => import('./features/broker/Orders'))} />
+            <Route path="bulk-orders" element={P(() => import('./features/broker/BulkOrders'))} />
+            <Route path="bulk-orders/:id" element={P(() => import('./features/broker/BulkOrderDetail'))} />
+            <Route element={<FeatureGate flag="listingMarketplace" fallback="/broker/bulk-orders" />}>
+              <Route path="orders" element={P(() => import('./features/broker/Orders'))} />
+            </Route>
             <Route path="payments" element={P(() => import('./features/broker/Payments'))} />
             <Route path="finance" element={P(() => import('./features/broker/Finance'))} />
             <Route path="analytics" element={P(() => import('./features/broker/Analytics'))} />

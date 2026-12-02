@@ -4,6 +4,7 @@ import { Async } from '@/components/feedback';
 import { Card, Notice, PageHeader } from '@/components/ui';
 import { DL, Grid, StatCard } from '@/components/data';
 import { useGet } from '@/lib/hooks';
+import { useFeature } from '@/lib/features';
 import { money } from '@/lib/format';
 import { ChartCard, COLORS, rupeeTick } from './shared';
 import s from './broker.module.scss';
@@ -12,6 +13,7 @@ export default function Finance() {
   const { t } = useTranslation();
   const q = useGet<any>('/analytics/finance');
   const c = useGet<any>('/analytics/charts');
+  const manufacturing = useFeature('manufacturing');
   return (
     <>
       <PageHeader title={t('broker.nav.finance')} intro={t('broker.financeIntro')} speak={false} />
@@ -19,7 +21,7 @@ export default function Finance() {
       <Async q={q}>
         {(f) => (
           <>
-            <Grid min={220}>
+            <Grid min={220} dense>
               <StatCard
                 tone="green"
                 label={t('broker.fin.revenue')}
@@ -61,8 +63,12 @@ export default function Finance() {
                     [t('broker.fin.procurement'), money(f.procurementPaise)],
                     [t('broker.fin.pickupLogistics'), money(f.pickupLogisticsPaise)],
                     [t('broker.fin.deliveryLogistics'), money(f.deliveryLogisticsPaise)],
-                    [t('broker.fin.processing'), money(f.processingPaise)],
-                    [t('broker.fin.other'), money(f.otherDirectPaise)],
+                    ...(manufacturing
+                      ? ([
+                          [t('broker.fin.processing'), money(f.processingPaise)],
+                          [t('broker.fin.other'), money(f.otherDirectPaise)],
+                        ] as [string, string][])
+                      : []),
                     [
                       t('broker.fin.directCosts'),
                       <strong key="d">{money(f.directOperatingCostPaise)}</strong>,
@@ -114,12 +120,14 @@ export default function Finance() {
                   fill={COLORS[0]}
                   radius={[4, 4, 0, 0]}
                 />
-                <Bar
-                  dataKey="proc"
-                  name={t('broker.fin.processing')}
-                  fill={COLORS[3]}
-                  radius={[4, 4, 0, 0]}
-                />
+                {manufacturing && (
+                  <Bar
+                    dataKey="proc"
+                    name={t('broker.fin.processing')}
+                    fill={COLORS[3]}
+                    radius={[4, 4, 0, 0]}
+                  />
+                )}
               </BarChart>
             </ResponsiveContainer>
           </ChartCard>

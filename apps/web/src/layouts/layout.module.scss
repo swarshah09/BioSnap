@@ -121,9 +121,10 @@
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(250, 248, 242, 0.96);
-  backdrop-filter: blur(6px);
-  border-bottom: 1px solid var(--border);
+  background: rgba(250, 248, 242, 0.88);
+  backdrop-filter: saturate(1.4) blur(12px);
+  -webkit-backdrop-filter: saturate(1.4) blur(12px);
+  border-bottom: 1px solid rgba(216, 226, 218, 0.9);
 }
 .pubInner {
   max-width: 1200px;
@@ -133,6 +134,21 @@
   align-items: center;
   gap: 12px;
   flex-wrap: wrap;
+  @media (max-width: 520px) {
+    gap: 6px;
+  }
+}
+// "Open app": in the header from 520px up, inside the menu on phones (so the header never wraps).
+.hdrCta {
+  @media (max-width: 520px) {
+    display: none;
+  }
+}
+.navCta {
+  margin: 8px 0 4px;
+  @include m.up(520px) {
+    display: none;
+  }
 }
 .pubNav {
   display: none;
@@ -155,6 +171,9 @@
     flex-direction: column;
     order: 5;
     width: 100%;
+    padding: 6px 0 10px;
+    border-top: 1px solid var(--border);
+    animation: drop 0.18s ease-out;
   }
   @include m.up(m.$bp-md) {
     display: flex;
@@ -177,37 +196,148 @@
     display: none;
   }
 }
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
 .pubFooter {
-  background: var(--forest);
-  color: #dfeee5;
+  position: relative;
   margin-top: 60px;
-  .pubInner {
-    align-items: flex-start;
-    justify-content: space-between;
-    padding-block: 32px;
+  color: #dfeee5;
+  background:
+    radial-gradient(900px 260px at 8% 0%, rgba(213, 165, 72, 0.13), transparent 70%),
+    radial-gradient(700px 300px at 95% 100%, rgba(39, 134, 90, 0.35), transparent 70%), var(--forest);
+  overflow: hidden;
+  h3 {
+    margin: 0 0 10px;
+    font-size: 0.8125rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--gold);
   }
   nav {
     display: grid;
     gap: 2px;
+    align-content: start;
     a {
-      color: #dfeee5;
-      padding: 6px 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #e8f3ec;
+      padding: 7px 0;
+      text-decoration: none;
+      width: fit-content;
+      border-bottom: 1px solid transparent;
+      transition:
+        color 0.15s,
+        border-color 0.15s;
+      &:hover,
+      &:focus-visible {
+        color: #fff;
+        border-bottom-color: var(--gold);
+      }
     }
   }
-  p {
-    margin: 8px 0 0;
-    max-width: 34ch;
+}
+.footAccent {
+  height: 5px;
+  background: linear-gradient(90deg, var(--gold), #f0d58f 40%, var(--green) 100%);
+}
+// "Collect -> Segregate -> Aggregate -> Supply" strip
+.footSteps {
+  border-bottom: 1px solid rgba(223, 238, 229, 0.14);
+  ul {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 18px var(--gutter);
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 8px;
+    align-items: center;
+    justify-content: center;
+  }
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    color: #fff;
   }
 }
+.stepIcon {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(213, 165, 72, 0.18);
+  border: 1px solid rgba(213, 165, 72, 0.55);
+  color: #f0d58f;
+}
+.stepArrow {
+  color: #8fb9a1;
+  margin-inline: 4px;
+  @media (max-width: 560px) {
+    display: none;
+  }
+}
+.footGrid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  gap: 28px 32px;
+  align-items: start;
+  padding-block: 36px 28px;
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr 1fr;
+  }
+  @media (max-width: 560px) {
+    grid-template-columns: 1fr;
+  }
+}
+.footBrand {
+  p {
+    margin: 10px 0 0;
+    max-width: 38ch;
+    color: #e8f3ec;
+  }
+}
+.footAbout {
+  color: #c4d9cb !important;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.footBar {
+  border-top: 1px solid rgba(223, 238, 229, 0.14);
+  background: rgba(10, 36, 26, 0.35);
+  .pubInner {
+    padding-block: 14px;
+    justify-content: space-between;
+    font-size: 0.875rem;
+    color: #c4d9cb;
+  }
+}
+.footDemo {
+  max-width: 62ch;
+}
 .footLang {
+  margin-top: 16px;
   min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   border: 2px solid #8fb9a1;
   color: #fff;
-  background: transparent;
+  background: rgba(255, 255, 255, 0.06);
   border-radius: 10px;
   padding: 0 14px;
   font-weight: 700;
   cursor: pointer;
+  &:hover {
+    background: rgba(255, 255, 255, 0.14);
+  }
 }
 // ---------- seller (mobile first)
 .sellerShell {
@@ -230,6 +360,11 @@
   max-width: 760px;
   margin: 0 auto;
   padding: 18px var(--gutter);
+  // Tablets and desktops get a roomier reading column.
+  @include m.up(m.$bp-md) {
+    max-width: 880px;
+    padding-top: 28px;
+  }
 }
 .bottomNav {
   position: fixed;
@@ -307,7 +442,9 @@
   min-height: 100vh;
 }
 .conHeader {
-  background: #fff;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: saturate(1.4) blur(12px);
+  -webkit-backdrop-filter: saturate(1.4) blur(12px);
   border-bottom: 1px solid var(--border);
   position: sticky;
   top: 0;
@@ -319,14 +456,39 @@
   padding: 8px var(--gutter);
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 4px 10px;
   flex-wrap: wrap;
+  .controls {
+    margin-inline-start: auto;
+  }
+  .cart {
+    margin-inline-start: auto;
+  }
+  .cart ~ .controls {
+    margin-inline-start: 0;
+  }
 }
+// Phones: the menu is its own scrollable row of chips under the logo, never squeezed beside it.
 .conNav {
   display: flex;
-  gap: 2px;
-  flex: 1;
+  gap: 4px;
+  order: 3;
+  flex: 1 0 100%;
   overflow-x: auto;
+  scrollbar-width: none;
+  padding: 2px 0 6px;
+  -webkit-mask-image: linear-gradient(90deg, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, #000 90%, transparent);
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  @include m.up(m.$bp-md) {
+    order: 0;
+    flex: 1 1 auto;
+    padding: 0;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
   a {
     padding: 10px 12px;
     border-radius: 10px;
@@ -334,9 +496,11 @@
     color: var(--charcoal);
     font-weight: 600;
     white-space: nowrap;
+    flex: none;
     &.active {
       background: var(--sage);
       color: var(--forest);
+      box-shadow: inset 0 -3px 0 var(--green);
     }
     &:hover {
       background: #f1f5f1;
@@ -358,7 +522,7 @@
 .conMain {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 24px var(--gutter) 60px;
+  padding: clamp(16px, 3vw, 28px) var(--gutter) 60px;
 }
 // ---------- broker (desktop first)
 .brokerShell {
@@ -378,19 +542,83 @@
       display: none;
     }
   }
-  @media (max-width: 860px) {
-    grid-template-columns: 68px 1fr;
-    .sidebar span,
-    .sidebar .group p {
+  // Phones and small tablets: the menu is an off-canvas drawer opened from the top bar.
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+    &.collapsed {
+      grid-template-columns: 1fr;
+      .sidebar span,
+      .sidebar .group p {
+        display: revert;
+      }
+      .sidebar a {
+        justify-content: flex-start;
+      }
+      .sideTop {
+        display: block;
+      }
+    }
+    .sidebar {
+      position: fixed;
+      inset-block: 0;
+      inset-inline-start: 0;
+      width: min(300px, 86vw);
+      height: 100vh;
+      height: 100dvh;
+      z-index: 90;
+      transform: translateX(-104%);
+      transition: transform 0.25s ease;
+      padding: 16px 12px calc(24px + env(safe-area-inset-bottom));
+      a {
+        min-height: 46px;
+        font-size: 1rem;
+      }
+    }
+    :global([dir='rtl']) & .sidebar {
+      transform: translateX(104%);
+    }
+    &.drawerOpen .sidebar {
+      transform: none;
+      box-shadow: var(--shadow-3);
+    }
+    .barTitle {
       display: none;
     }
-    .sideTop {
+    .brokerBar .controls .ctrl span {
       display: none;
     }
   }
 }
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  border: 0;
+  background: rgba(15, 30, 22, 0.5);
+  animation: fade 0.2s ease-out;
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+.dIcon,
+.mIcon {
+  display: inline-flex;
+}
+.mIcon {
+  display: none;
+}
+@media (max-width: 900px) {
+  .dIcon {
+    display: none;
+  }
+  .mIcon {
+    display: inline-flex;
+  }
+}
 .sidebar {
-  background: var(--forest);
+  background: linear-gradient(180deg, #174a36 0%, #123d2c 100%);
   color: #dfeee5;
   padding: 14px 10px;
   position: sticky;
@@ -427,6 +655,7 @@
     &.active {
       background: #fff;
       color: var(--forest);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
     }
   }
 }
@@ -443,8 +672,10 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 16px;
-  background: #fff;
+  padding: 8px clamp(10px, 2vw, 16px);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: saturate(1.4) blur(12px);
+  -webkit-backdrop-filter: saturate(1.4) blur(12px);
   border-bottom: 1px solid var(--border);
   .controls {
     margin-inline-start: auto;
@@ -454,12 +685,29 @@
   display: inline-flex;
   gap: 6px;
   align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
   font-size: 0.8rem;
   color: var(--text-muted);
   font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  svg {
+    flex: none;
+  }
+}
+.controls .ctrl {
+  white-space: nowrap;
+}
+// Laptops and below: the top-bar buttons keep their icons and drop the text so nothing wraps.
+@media (max-width: 1100px) {
+  .brokerBar .controls .ctrl span {
+    display: none;
+  }
 }
 .brokerContent {
-  padding: 24px;
+  padding: clamp(14px, 3vw, 28px);
   max-width: 1500px;
   width: 100%;
 }

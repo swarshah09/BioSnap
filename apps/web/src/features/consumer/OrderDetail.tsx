@@ -10,6 +10,7 @@ import { useAct, useGet } from '@/lib/hooks';
 import { api } from '@/lib/api';
 import { date, dateTime, money, weight } from '@/lib/format';
 import { orderFlow } from './shared';
+import BulkOrderView from './BulkOrderView';
 import s from './consumer.module.scss';
 
 export default function OrderDetail() {
@@ -24,6 +25,7 @@ export default function OrderDetail() {
   return (
     <Async q={q}>
       {(o) => {
+        if (o.flow === 'BULK_REQUEST') return <BulkOrderView o={o} />;
         const flow = orderFlow(o.fulfilment);
         const closed = ['CANCELLED', 'REJECTED'].includes(o.status);
         const idx = flow.indexOf(o.status);

@@ -9,10 +9,13 @@ import { getConfig, clearConfigCache } from '../services/platformConfig';
 import { audit } from '../services/audit';
 import { ImpactConfiguration } from '../models';
 import { notFound } from '../utils/errors';
+import { isEnabled, requireFeature } from '../config/features';
 import { objectId, ok, paging, parse, wrap } from '../utils/http';
 
 export const processingRouter = Router();
 processingRouter.use(authenticate, requireRole('broker'));
+// Manufacturing is switched off in the current business model (FEATURE_MANUFACTURING); the code below is kept intact.
+processingRouter.use('/batches', requireFeature('manufacturing'));
 
 processingRouter.get(
   '/batches',
@@ -41,6 +44,7 @@ processingRouter.post(
         category: z.enum(BIOMASS_SLUGS),
         outputType: z.enum(['PELLET', 'BRIQUETTE']),
         inputKg: z.number().positive().max(1_000_000),
+        grade: z.enum(['A', 'B', 'C']).optional(),
       }),
       req.body,
     );
@@ -103,9 +107,11 @@ inventoryRouter.use(authenticate, requireRole('broker'));
 inventoryRouter.get(
   '/',
   wrap(async (_req, res) => {
-    const items = await InventoryItem.find()
+    // Finished-fuel stock rows only appear when a fuel feature is on; raw, segregated stock is always listed.
+    const showProcessed = isEnabled('manufacturing') || isEnabled('processedFuelSales');
+    const items = await InventoryItem.find(showProcessed ? {} : { productType: 'RAW_BIOMASS' })
       .populate('hub', 'name district')
-      .sort({ productType: 1, category: 1 })
+      .sort({ productType: 1, category: 1, grade: 1 })
       .lean();
     ok(
       res,
@@ -125,7 +131,7 @@ inventoryRouter.get(
       InventoryTransaction.find()
         .populate({
           path: 'item',
-          select: 'productType category hub',
+          select: 'productType category grade hub',
           populate: { path: 'hub', select: 'name' },
         })
         .sort({ createdAt: -1 })

@@ -41,7 +41,7 @@ export const DEMO_SAMPLES: DemoSample[] = [
         heightM: 1.3,
         basis: 'Demo: 1 m reference rod beside the pile',
       },
-      recommendedApplications: ['Biomass pellet production', 'Briquettes for industrial boilers'],
+      recommendedApplications: ['Feedstock for biomass-pellet manufacturers', 'Feedstock for biogas plants'],
     },
   },
   {
@@ -59,7 +59,10 @@ export const DEMO_SAMPLES: DemoSample[] = [
       referenceObjectDetected: false,
       pileDimensions: null,
       suggestedInfo: ['Enter pile length, width and height', 'Or enter the number of bags / known weight'],
-      recommendedApplications: ['Biomass pellet production (after drying)', 'Briquettes'],
+      recommendedApplications: [
+        'Feedstock for biogas plants (after drying)',
+        'Feedstock for biomass-pellet manufacturers',
+      ],
       warnings: [
         'Demonstration result: not produced by analysing your photograph.',
         'Rice straw has high silica; ash handling matters.',
@@ -83,7 +86,7 @@ export const DEMO_SAMPLES: DemoSample[] = [
         heightM: 1.4,
         basis: 'Demo: 1 m reference rod beside the pile',
       },
-      recommendedApplications: ['Briquettes', 'Biomass pellet production'],
+      recommendedApplications: ['Feedstock for biomass-pellet manufacturers'],
     },
   },
   {
@@ -100,7 +103,7 @@ export const DEMO_SAMPLES: DemoSample[] = [
       foreignMaterials: ['Leaf litter'],
       referenceObjectDetected: false,
       pileDimensions: null,
-      recommendedApplications: ['Briquettes', 'Biomass pellet production'],
+      recommendedApplications: ['Feedstock for biomass-pellet manufacturers'],
     },
   },
   {
@@ -116,7 +119,7 @@ export const DEMO_SAMPLES: DemoSample[] = [
       referenceObjectDetected: false,
       pileDimensions: null,
       suggestedInfo: ['Count the bags and enter the weight of one bag if known'],
-      recommendedApplications: ['Boiler fuel', 'Briquettes'],
+      recommendedApplications: ['Feedstock for biomass-pellet manufacturers'],
     },
   },
   {
@@ -131,7 +134,7 @@ export const DEMO_SAMPLES: DemoSample[] = [
       dryness: 'dry',
       referenceObjectDetected: false,
       pileDimensions: null,
-      recommendedApplications: ['Biomass pellet production', 'Briquettes'],
+      recommendedApplications: ['Feedstock for biomass-pellet manufacturers'],
     },
   },
   {

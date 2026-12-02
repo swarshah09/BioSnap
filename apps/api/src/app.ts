@@ -3,6 +3,7 @@ import helmet from 'helmet';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
 import { clientOrigins } from './config/env';
+import { features } from './config/features';
 import { apiLimiter, csrfGuard } from './middleware/security';
 import { errorHandler, notFoundHandler } from './middleware/errors';
 import { authRouter, usersRouter } from './routes/auth';
@@ -13,6 +14,7 @@ import { pickupsRouter, vehiclesRouter, hubsRouter } from './routes/logistics';
 import { processingRouter, inventoryRouter } from './routes/processing';
 import { productsRouter, ordersRouter, quotationsRouter } from './routes/commerce';
 import { paymentsRouter } from './routes/payments';
+import { bulkOrdersRouter } from './routes/bulkOrders';
 import { analyticsRouter } from './routes/analytics';
 
 export function createApp() {
@@ -26,6 +28,7 @@ export function createApp() {
 
   const v1 = express.Router();
   v1.get('/health', (_req, res) => res.json({ ok: true, data: { status: 'up' } }));
+  v1.get('/features', (_req, res) => res.json({ ok: true, data: features() }));
   v1.use('/auth', authRouter);
   v1.use('/users', usersRouter);
   v1.use('/ai', aiRouter);
@@ -39,6 +42,7 @@ export function createApp() {
   v1.use('/inventory', inventoryRouter);
   v1.use('/products', productsRouter);
   v1.use('/orders', ordersRouter);
+  v1.use('/bulk-orders', bulkOrdersRouter);
   v1.use('/quotations', quotationsRouter);
   v1.use('/payments', paymentsRouter);
   v1.use('/analytics', analyticsRouter);

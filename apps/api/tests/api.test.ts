@@ -18,8 +18,6 @@ beforeAll(async () => {
   ]);
 });
 
-
-
 async function scanAndList(client: Client, withPickup = true) {
   // multipart upload helper (the generic wrapper above is JSON-only)
   const agent = request.agent(app);
@@ -123,11 +121,14 @@ describe('authentication & role authorization', () => {
       .attach('images', png, 'pile.png');
     expect(scan.status).toBe(201);
     const name: string = scan.body.data.images[0];
-    const got = await owner.get(`/api/v1/ai/files/${name}`).buffer(true).parse((res, cb) => {
-      const chunks: Buffer[] = [];
-      res.on('data', (c: Buffer) => chunks.push(c));
-      res.on('end', () => cb(null, Buffer.concat(chunks)));
-    });
+    const got = await owner
+      .get(`/api/v1/ai/files/${name}`)
+      .buffer(true)
+      .parse((res, cb) => {
+        const chunks: Buffer[] = [];
+        res.on('data', (c: Buffer) => chunks.push(c));
+        res.on('end', () => cb(null, Buffer.concat(chunks)));
+      });
     expect(got.status).toBe(200);
     expect(got.headers['content-type']).toMatch(/image\/jpeg/);
     expect((got.body as Buffer).length).toBeGreaterThan(100); // a real JPEG, not an empty body

@@ -30,7 +30,7 @@ export default function Analytics() {
       <Async q={q}>
         {(d) => (
           <>
-            <Grid min={220}>
+            <Grid min={220} dense>
               <StatCard
                 tone="green"
                 label={t('broker.charts.completionRate')}

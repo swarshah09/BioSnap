@@ -8,6 +8,7 @@ import { DL, Grid } from '@/components/data';
 import { SelectField, TextField } from '@/components/forms';
 import { useAct, useGet } from '@/lib/hooks';
 import { api } from '@/lib/api';
+import { useFeature } from '@/lib/features';
 import { num, weight } from '@/lib/format';
 import s from './broker.module.scss';
 
@@ -16,6 +17,7 @@ export default function Hubs() {
   const hubs = useGet<any[]>('/hubs');
   const inv = useGet<any[]>('/inventory');
   const [open, setOpen] = useState(false);
+  const manufacturing = useFeature('manufacturing'); // pellet / briquette capability only matters when manufacturing is on
   const f = useForm({
     defaultValues: { name: '', kind: 'HUB', district: 'Kota', capacity: '', pellet: true, briquette: true },
   });
@@ -27,7 +29,9 @@ export default function Hubs() {
         district: v.district,
         capacityKgPerDay: v.capacity ? Number(v.capacity) : undefined,
         capabilities:
-          v.kind === 'HUB' ? [v.pellet && 'PELLET', v.briquette && 'BRIQUETTE'].filter(Boolean) : [],
+          v.kind === 'HUB' && manufacturing
+            ? [v.pellet && 'PELLET', v.briquette && 'BRIQUETTE'].filter(Boolean)
+            : [],
       }),
     { success: 'common.saved', onSuccess: () => setOpen(false) },
   );
@@ -66,18 +70,20 @@ export default function Hubs() {
                         h.capacityKgPerDay ? `${num(h.capacityKgPerDay, 0)} kg` : '-',
                       ],
                       [t('broker.dash.raw'), weight(raw)],
-                      [t('broker.dash.processed'), weight(fin)],
+                      ...(manufacturing
+                        ? [[t('broker.dash.processed'), weight(fin)] as [string, string]]
+                        : []),
                     ]}
                   />
                   <p>
-                    {h.capabilities.length ? (
+                    {manufacturing && h.capabilities.length ? (
                       h.capabilities.map((c: string) => (
                         <Pill key={c} tone="info">
                           {t(`market.types.${c}`)}
                         </Pill>
                       ))
                     ) : (
-                      <Pill>{t('broker.collectOnly')}</Pill>
+                      <Pill>{t(manufacturing ? 'broker.collectOnly' : `broker.hubRole.${h.kind}`)}</Pill>
                     )}
                   </p>
                 </Card>
@@ -117,12 +123,16 @@ export default function Hubs() {
           )}
         </SelectField>
         <TextField label={t('broker.capacityDay')} type="number" {...f.register('capacity')} />
-        <label className={s.note}>
-          <input type="checkbox" {...f.register('pellet')} /> {t('market.types.PELLET')}
-        </label>{' '}
-        <label className={s.note}>
-          <input type="checkbox" {...f.register('briquette')} /> {t('market.types.BRIQUETTE')}
-        </label>
+        {manufacturing && (
+          <>
+            <label className={s.note}>
+              <input type="checkbox" {...f.register('pellet')} /> {t('market.types.PELLET')}
+            </label>{' '}
+            <label className={s.note}>
+              <input type="checkbox" {...f.register('briquette')} /> {t('market.types.BRIQUETTE')}
+            </label>
+          </>
+        )}
       </Modal>
     </>
   );

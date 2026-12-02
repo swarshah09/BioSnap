@@ -4,7 +4,7 @@ import {
   Camera,
   Calculator,
   Truck,
-  Flame,
+  Boxes,
   Tractor,
   Factory,
   Building2,
@@ -32,7 +32,7 @@ const STEPS = [
   [Camera, 'snap'],
   [Calculator, 'price'],
   [Truck, 'pickup'],
-  [Flame, 'convert'],
+  [Boxes, 'convert'],
 ] as const;
 const PROBLEMS = [
   [ShieldAlert, 'access'],
@@ -72,7 +72,7 @@ export default function Landing() {
               <LinkButton to="/select-role" size="lg" variant="gold">
                 {t('landing.hero.sell')}
               </LinkButton>
-              <LinkButton to="/marketplace" size="lg" variant="secondary" className={s.onDark}>
+              <LinkButton to="/consumer/orders/new" size="lg" variant="secondary" className={s.onDark}>
                 {t('landing.hero.market')}
               </LinkButton>
               <LinkButton
@@ -168,7 +168,7 @@ export default function Landing() {
           <h2 id="impact">{t('landing.impact.title')}</h2>
           <Notice tone="warn">{t('landing.impact.demoLabel')}</Notice>
           {v && (
-            <Grid min={200}>
+            <Grid min={200} dense>
               <StatCard
                 label={t('impact.farmers')}
                 value={num(v.farmers, 0)}

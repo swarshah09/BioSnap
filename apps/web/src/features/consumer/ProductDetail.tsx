@@ -41,11 +41,11 @@ export default function ProductDetail() {
             <div className={s.detail}>
               <img src={productImg(p)} alt={p.name} />
               <div>
-                <Pill tone={p.productType === 'RAW_BIOMASS' ? 'warn' : 'info'}>
+                <Pill tone={p.productType === 'RAW_BIOMASS' ? 'good' : 'info'}>
                   {t(`market.types.${p.productType}`)}
                 </Pill>
                 <p>{p.description}</p>
-                {p.productType === 'RAW_BIOMASS' && <Notice tone="warn">{t('market.rawNote')}</Notice>}
+                {p.productType === 'RAW_BIOMASS' && <Notice tone="info">{t('market.rawNote')}</Notice>}
                 {isCbg && <Notice tone="info">{t('market.cbgNote')}</Notice>}
                 <Card>
                   <h2>{t('market.specs')}</h2>

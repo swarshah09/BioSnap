@@ -20,3 +20,13 @@ export const orderFlow = (fulfilment: 'SELF_PICKUP' | 'DELIVERY') =>
     fulfilment === 'DELIVERY' ? 'DISPATCHED' : 'PICKUP_SCHEDULED',
     'COMPLETED',
   ] as const;
+
+/** Stage label for any buyer order: bulk orders use the demand-driven lifecycle names, cart orders the older ones. */
+export function orderStatusLabel(
+  t: (k: string, o?: any) => string,
+  o: { flow?: string; status: string; fulfilment?: string },
+) {
+  if (o.flow !== 'BULK_REQUEST')
+    return t(`status.${o.status}`, { defaultValue: o.status.replace(/_/g, ' ').toLowerCase() });
+  return o.status === 'READY' ? t(`bulk.status.READY_${o.fulfilment}`) : t(`bulk.status.${o.status}`);
+}

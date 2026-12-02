@@ -200,8 +200,10 @@ vehiclesRouter.patch(
 // ------------------------------------------------------------------ hubs (any signed-in user may read: used for pickup points and maps)
 export const hubsRouter = Router();
 hubsRouter.use(authenticate);
+// Hubs reveal where stock is held: staff only (buyers are told their pickup point per order).
 hubsRouter.get(
   '/',
+  requireRole('broker', 'seller'),
   wrap(async (_req, res) => ok(res, await ProcessingHub.find({ active: true }).sort({ name: 1 }).lean())),
 );
 hubsRouter.get(

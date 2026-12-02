@@ -43,7 +43,7 @@ export default function Earnings() {
               <div className={s.actionsRow}>
                 <SpeakButton text={speech} /> <span>{speech}</span>
               </div>
-              <Grid min={200}>
+              <Grid min={200} dense>
                 <StatCard tone="gold" label={t('seller.totalEarned')} value={money(sum(paid))} />
                 <StatCard label={t('seller.pendingPay')} value={money(sum(pending))} />
                 <StatCard label={t('seller.completedPay')} value={paid.length} />

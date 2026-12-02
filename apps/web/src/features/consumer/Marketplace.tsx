@@ -10,7 +10,8 @@ import { Pager } from '@/components/data';
 import { SelectField, TextField } from '@/components/forms';
 import { SpeakButton } from '@/voice/components';
 import { money, num, weight } from '@/lib/format';
-import { productImg, PRODUCT_TYPES, useMat } from './shared';
+import { useProductTypes } from '@/lib/features';
+import { productImg, useMat } from './shared';
 import s from './consumer.module.scss';
 
 const LIMIT = 9;
@@ -19,11 +20,12 @@ const LIMIT = 9;
 export function MarketplaceView({ base, publicMode = false }: { base: string; publicMode?: boolean }) {
   const { t } = useTranslation();
   const mat = useMat();
+  const productTypes = useProductTypes(); // raw waste only while processed-fuel sales are switched off
   const [sp, setSp] = useSearchParams();
   const [search, setSearch] = useState(sp.get('q') ?? '');
   const [page, setPage] = useState(1);
   const filters = {
-    type: sp.get('type') ?? '',
+    type: (productTypes as readonly string[]).includes(sp.get('type') ?? '') ? (sp.get('type') ?? '') : '',
     category: sp.get('category') ?? '',
     grade: sp.get('grade') ?? '',
     maxPrice: sp.get('maxPrice') ?? '',
@@ -68,18 +70,20 @@ export function MarketplaceView({ base, publicMode = false }: { base: string; pu
           onChange={(e) => setSearch(e.target.value)}
           placeholder={t('market.searchPh')}
         />
-        <SelectField
-          label={t('market.productType')}
-          value={filters.type}
-          onChange={(e) => set('type', e.target.value)}
-        >
-          <option value="">{t('market.all')}</option>
-          {PRODUCT_TYPES.map((x) => (
-            <option key={x} value={x}>
-              {t(`market.types.${x}`)}
-            </option>
-          ))}
-        </SelectField>
+        {productTypes.length > 1 && (
+          <SelectField
+            label={t('market.productType')}
+            value={filters.type}
+            onChange={(e) => set('type', e.target.value)}
+          >
+            <option value="">{t('market.all')}</option>
+            {productTypes.map((x) => (
+              <option key={x} value={x}>
+                {t(`market.types.${x}`)}
+              </option>
+            ))}
+          </SelectField>
+        )}
         <SelectField
           label={t('market.material')}
           value={filters.category}

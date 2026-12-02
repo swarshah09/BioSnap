@@ -137,19 +137,19 @@ export function PageHeader({
 }) {
   return (
     <header className={s.pageHeader}>
-      <div>
-        <h1>{title}</h1>
+      <div className={s.titleBlock}>
+        <div className={s.titleRow}>
+          <h1>{title}</h1>
+          {speak &&
+            (introKey ? (
+              <SpeakButton k={introKey} size="sm" />
+            ) : intro ? (
+              <SpeakButton text={`${title}. ${intro}`} size="sm" />
+            ) : null)}
+        </div>
         {intro && <p className={s.intro}>{intro}</p>}
       </div>
-      <div className={s.headerActions}>
-        {speak &&
-          (introKey ? (
-            <SpeakButton k={introKey} />
-          ) : intro ? (
-            <SpeakButton text={`${title}. ${intro}`} />
-          ) : null)}
-        {actions}
-      </div>
+      {actions && <div className={s.headerActions}>{actions}</div>}
     </header>
   );
 }

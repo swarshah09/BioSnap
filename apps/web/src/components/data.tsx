@@ -13,7 +13,7 @@ export interface Column<T> {
   hideOnMobile?: boolean;
 }
 
-/** Responsive table: horizontal scroll on narrow screens; first column stays readable. */
+/** Responsive table: a normal table on tablets and desktops, stacked cards (label + value) on phones. */
 export function DataTable<T extends { _id?: string }>({
   columns,
   rows,
@@ -50,7 +50,11 @@ export function DataTable<T extends { _id?: string }>({
           {rows.map((r, i) => (
             <tr key={r._id ?? i} className={onRowClick ? s.click : ''} onClick={() => onRowClick?.(r)}>
               {columns.map((c) => (
-                <td key={c.key} className={`${c.align === 'end' ? s.end : ''} ${c.hideOnMobile ? s.hm : ''}`}>
+                <td
+                  key={c.key}
+                  data-label={c.header}
+                  className={`${c.align === 'end' ? s.end : ''} ${c.hideOnMobile ? s.hm : ''}`}
+                >
                   {c.render(r)}
                 </td>
               ))}
@@ -128,13 +132,16 @@ export const Grid = ({
   children,
   min = 220,
   className = '',
+  dense = false,
 }: {
   children: ReactNode;
   min?: number;
   className?: string;
+  /** Stat-card grids: two compact columns on phones. */
+  dense?: boolean;
 }) => (
   <div
-    className={`${s.grid} ${className}`}
+    className={`${s.grid} ${dense ? s.dense : ''} ${className}`}
     style={{ gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${min}px), 1fr))` }}
   >
     {children}

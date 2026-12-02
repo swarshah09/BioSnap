@@ -67,7 +67,7 @@ export default function Dashboard() {
 
       <Async q={sum}>
         {(d) => (
-          <Grid min={200}>
+          <Grid min={200} dense>
             <StatCard
               tone="gold"
               icon={<HandCoins size={20} aria-hidden />}

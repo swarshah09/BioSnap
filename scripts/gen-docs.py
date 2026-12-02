@@ -10,6 +10,7 @@ MODS = [
  ('pickups','routes/logistics.ts','pickupsRouter','/pickups',None),('vehicles','routes/logistics.ts','vehiclesRouter','/vehicles','broker'),('hubs','routes/logistics.ts','hubsRouter','/hubs',None),
  ('processing','routes/processing.ts','processingRouter','/processing','broker'),('inventory','routes/processing.ts','inventoryRouter','/inventory','broker'),
  ('products','routes/commerce.ts','productsRouter','/products',None),('orders','routes/commerce.ts','ordersRouter','/orders',None),('quotations','routes/commerce.ts','quotationsRouter','/quotations',None),
+ ('bulk orders','routes/bulkOrders.ts','bulkOrdersRouter','/bulk-orders',None),
  ('payments','routes/payments.ts','paymentsRouter','/payments',None),('analytics','routes/analytics.ts','analyticsRouter','/analytics','broker'),
 ]
 PUBLIC = {('GET','/auth/config'),('POST','/auth/register'),('POST','/auth/login'),('POST','/auth/demo-login'),('POST','/auth/logout'),('GET','/auth/session'),

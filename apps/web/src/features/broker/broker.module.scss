@@ -2,7 +2,7 @@
 .note {
   color: var(--text-muted);
   font-size: 0.8125rem;
-  margin: 8px 0 0;
+  margin: 8px 0 14px;
 }
 .chartGrid {
   display: grid;
@@ -102,11 +102,20 @@
   margin: 8px 0;
   font-size: 0.9rem;
 }
+// Stage filters scroll sideways on phones instead of wrapping into a tall block.
 .tabs {
   display: flex;
   gap: 6px;
   margin-bottom: 14px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+  &::-webkit-scrollbar {
+    display: none;
+  }
   button {
+    flex: none;
+    white-space: nowrap;
     min-height: 44px;
     padding: 0 16px;
     border-radius: 10px;
@@ -120,4 +129,39 @@
     color: #fff;
     border-color: var(--forest);
   }
+}
+
+// Collection -> segregation -> aggregation -> storage -> bulk resale
+.pipeline {
+  list-style: none;
+  margin: 12px 0 8px;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  li {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-1);
+    svg {
+      color: var(--green-600);
+    }
+    strong {
+      font-size: var(--fs-sm);
+      color: var(--text-muted);
+    }
+    small {
+      color: var(--text-muted);
+    }
+  }
+}
+.pipeKg {
+  font-size: var(--fs-xl);
+  font-weight: 800;
+  color: var(--forest);
 }

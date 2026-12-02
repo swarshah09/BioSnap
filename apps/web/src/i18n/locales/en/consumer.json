@@ -1,18 +1,18 @@
 {
   "market": {
-    "title": "Biomass marketplace",
-    "intro": "Browse processed fuels and raw biomass. Raw biomass is not a finished fuel.",
+    "title": "Agricultural waste marketplace",
+    "intro": "Browse segregated agricultural waste by material and quality grade. Buy in bulk as feedstock for biogas and biomass-pellet production.",
     "publicNote": "You can browse here. Open the buyer app to order.",
     "register": "Open the buyer app",
     "search": "Search",
-    "searchPh": "e.g. wheat straw pellets",
+    "searchPh": "e.g. Grade A wheat straw",
     "productType": "Product type",
     "material": "Material",
     "grade": "Quality grade",
     "maxPrice": "Max price (₹ per tonne)",
     "minQty": "Min available (kg)",
     "availability": "Availability",
-    "facility": "Processing facility",
+    "facility": "Storage hub",
     "all": "All",
     "results": "{{count}} products",
     "available": "Available",
@@ -24,7 +24,7 @@
     "delivery": "Delivery / pickup",
     "view": "View details",
     "types": {
-      "RAW_BIOMASS": "Raw biomass",
+      "RAW_BIOMASS": "Segregated agricultural waste",
       "PELLET": "Biomass pellets",
       "BRIQUETTE": "Biomass briquettes",
       "CBG_ENQUIRY": "Compressed Bio-Gas (enquiry)"
@@ -39,7 +39,7 @@
       "SELF_PICKUP": "Self-pickup",
       "DELIVERY": "BioSnap delivery"
     },
-    "rawNote": "This is raw agricultural residue, not a finished fuel. It has not been pelletised or briquetted.",
+    "rawNote": "Segregated agricultural waste, graded by quality and sold in bulk as feedstock for biogas and biomass-pellet manufacturers. It is not a processed fuel.",
     "cbgNote": "Compressed Bio-Gas comes from anaerobic digestion and gas upgrading, a different process from pelletising. It is available by enquiry only.",
     "specs": "Specifications",
     "moisture": "Moisture",
@@ -207,5 +207,93 @@
     "recentOrders": "Recent orders",
     "quotesOpen": "{{count}} quotation(s) open.",
     "viewAll": "View all"
+  },
+  "bulk": {
+    "title": "Place Bulk Order",
+    "intro": "Tell us what you need. BioSnap sources, segregates and supplies it. You do not need to check stock: we confirm availability and send you a quotation.",
+    "anyStock": "You can order even if the material is not available today. BioSnap arranges additional sourcing and tells you when your order will be ready.",
+    "what": "What do you need?",
+    "material": "Agricultural waste type",
+    "grade": "Quality grade",
+    "gradeOption": "Grade {{grade}}",
+    "gradeHint": {
+      "A": "Dry, clean, low contamination",
+      "B": "Some moisture or dirt; good general feedstock",
+      "C": "Higher moisture or contamination; suited to biogas"
+    },
+    "qty": "Required quantity (kg)",
+    "qtyHint": "Bulk orders start at {{min}} kg. 1,000 kg = 1 tonne.",
+    "date": "Preferred date",
+    "how": "Pickup or delivery",
+    "mode": {
+      "SELF_PICKUP": "Self-pickup",
+      "DELIVERY": "BioSnap delivery"
+    },
+    "modeText": {
+      "SELF_PICKUP": "Collect with your own vehicle from the pickup point BioSnap gives you.",
+      "DELIVERY": "BioSnap delivers to your plant. Transport is included in the quotation."
+    },
+    "districtPickup": "Preferred collection district",
+    "districtDelivery": "Delivery location (district)",
+    "about": "About your company",
+    "notes": "Special requirements",
+    "notesHint": "For example moisture limit, bale size or delivery window.",
+    "next": "What happens next",
+    "nextStep": {
+      "1": "BioSnap reviews your request and checks availability.",
+      "2": "You receive a quotation with the full price.",
+      "3": "You confirm the order.",
+      "4": "BioSnap sources, prepares and supplies it by pickup or delivery."
+    },
+    "privacy": "BioSnap sources from its own network of verified farmers. Supplier and stock details are not shared.",
+    "submit": "Submit bulk order request",
+    "sent": "Your bulk order request was sent to BioSnap",
+    "updated": "Your response was sent to BioSnap",
+    "requested": "Your request",
+    "pricing": "Price",
+    "pricePending": "Awaiting quotation",
+    "pickupPoint": "Pickup point",
+    "pickupNote": "BioSnap tells you the pickup point for each order when it is ready.",
+    "expected": "Expected ready date: {{date}}",
+    "status": {
+      "REQUESTED": "Order requested",
+      "UNDER_REVIEW": "Under review",
+      "QUOTED": "Quotation provided",
+      "CONFIRMED": "Confirmed",
+      "SOURCING": "Sourcing",
+      "READY": "Ready for pickup / delivery",
+      "READY_SELF_PICKUP": "Ready for pickup",
+      "READY_DELIVERY": "Ready for delivery",
+      "COMPLETED": "Completed",
+      "CANCELLED": "Cancelled",
+      "REJECTED": "Not accepted"
+    },
+    "msg": {
+      "REQUESTED": "BioSnap has received your request and will review it shortly.",
+      "UNDER_REVIEW": "BioSnap is checking availability and preparing your quotation.",
+      "QUOTED": "Your quotation is ready. Please review it, then confirm the order or ask for changes.",
+      "CONFIRMED": "Thank you for confirming. BioSnap is allocating material for your order.",
+      "SOURCING": "BioSnap is arranging additional supply for your order. Expected ready date: {{date}}.",
+      "READY_SELF_PICKUP": "Your order is ready. Please collect it from: {{point}}.",
+      "READY_DELIVERY": "Your order is ready and will be delivered on the agreed date.",
+      "COMPLETED": "Your order is completed. Your demonstration invoice is available below.",
+      "CANCELLED": "This order was cancelled.",
+      "REJECTED": "BioSnap could not accept this order."
+    },
+    "quote": {
+      "title": "Quotation",
+      "total": "total including transport, handling and tax",
+      "valid": "Valid until {{date}}",
+      "expired": "This quotation has expired. Ask BioSnap for a revised quotation.",
+      "note": "Message from BioSnap",
+      "accept": "Confirm order",
+      "revise": "Ask for a revised quotation",
+      "reviseWhat": "What would you like changed?",
+      "reviseSend": "Send request",
+      "decline": "Decline quotation"
+    },
+    "list": {
+      "intro": "Track your bulk orders from request to completion."
+    }
   }
 }

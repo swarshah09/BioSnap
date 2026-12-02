@@ -4,18 +4,25 @@ import { Async } from '@/components/feedback';
 import { LinkButton, PageHeader, StatusBadge } from '@/components/ui';
 import { DataTable } from '@/components/data';
 import { useGet } from '@/lib/hooks';
-import { date, money } from '@/lib/format';
+import { date, money, weight } from '@/lib/format';
+import { useFeature } from '@/lib/features';
+import { orderStatusLabel } from './shared';
 
 export default function Orders() {
   const { t } = useTranslation();
   const nav = useNavigate();
   const q = useGet<any[]>('/orders?limit=50');
+  const marketplace = useFeature('listingMarketplace');
   return (
     <>
       <PageHeader
         title={t('orders.title')}
-        intro={t('orders.intro')}
-        actions={<LinkButton to="/consumer/marketplace">{t('nav.marketplace')}</LinkButton>}
+        intro={t('bulk.list.intro')}
+        actions={
+          <LinkButton to={marketplace ? '/consumer/marketplace' : '/consumer/orders/new'}>
+            {t(marketplace ? 'nav.marketplace' : 'nav.placeOrder')}
+          </LinkButton>
+        }
       />
       <Async q={q} empty={(d) => !d.length}>
         {(rows) => (
@@ -36,17 +43,28 @@ export default function Orders() {
                 hideOnMobile: true,
               },
               {
+                key: 'k',
+                header: t('cart.qty'),
+                render: (r) => weight(r.items.reduce((x: number, i: any) => x + i.quantityKg, 0)),
+                hideOnMobile: true,
+              },
+              {
                 key: 'f',
                 header: t('checkout.fulfilment'),
                 render: (r) => t(`checkout.mode.${r.fulfilment}`),
                 hideOnMobile: true,
               },
               { key: 'd', header: t('seller.date'), render: (r) => date(r.createdAt) },
-              { key: 's', header: t('seller.statusCol'), render: (r) => <StatusBadge status={r.status} /> },
+              {
+                key: 's',
+                header: t('seller.statusCol'),
+                render: (r) => <StatusBadge status={r.status} label={orderStatusLabel(t, r)} />,
+              },
               {
                 key: 't',
                 header: t('checkout.total'),
-                render: (r) => <strong>{money(r.pricing.totalPaise)}</strong>,
+                render: (r) =>
+                  r.pricing ? <strong>{money(r.pricing.totalPaise)}</strong> : t('bulk.pricePending'),
                 align: 'end',
               },
             ]}

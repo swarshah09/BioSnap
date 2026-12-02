@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { BIOMASS_SLUGS, PAYMENT_METHODS, QUALITY_GRADES, ROLES } from './constants';
+import { BIOMASS_SLUGS, MIN_BULK_ORDER_KG, PAYMENT_METHODS, QUALITY_GRADES, ROLES } from './constants';
 
 // ---------------------------------------------------------------- AI vision output
 // Whatever AI provider is used (Gemini / Claude / OpenAI / demo), its output must parse into this shape.
@@ -128,6 +128,32 @@ export const OrderCreateSchema = z.object({
   vehicleInfo: z.string().trim().max(80).optional(),
   contact: z.object({ name: z.string().trim().min(2).max(80), phone: z.string().trim().min(8).max(20) }),
   instructions: z.string().max(400).optional(),
+});
+
+/** "Place Bulk Order": what the buyer needs. Never depends on current stock. */
+export const BulkOrderRequestSchema = z.object({
+  category: z.enum(BIOMASS_SLUGS),
+  grade: z.enum(QUALITY_GRADES),
+  quantityKg: z.number().min(MIN_BULK_ORDER_KG, 'validation.bulkMin').max(5_000_000),
+  preferredDate: z.coerce.date(),
+  fulfilment: z.enum(['SELF_PICKUP', 'DELIVERY']),
+  location: AddressSchema,
+  company: z.object({ name: z.string().trim().min(2).max(120), gstin: z.string().trim().max(20).optional() }),
+  contact: z.object({ name: z.string().trim().min(2).max(80), phone: z.string().trim().min(8).max(20) }),
+  instructions: z.string().max(400).optional(),
+});
+export const BulkQuoteSchema = z.object({
+  pricePerTonnePaise: z.number().int().positive(),
+  validDays: z.number().int().min(1).max(60).default(7),
+  note: z.string().max(400).optional(),
+  promisedDate: z.coerce.date().optional(),
+});
+export const BulkAllocateSchema = z.object({
+  auto: z.boolean().optional(),
+  allocations: z
+    .array(z.object({ inventoryItemId: z.string(), kg: z.number().positive() }))
+    .max(20)
+    .optional(),
 });
 
 export const QuotationCreateSchema = z.object({

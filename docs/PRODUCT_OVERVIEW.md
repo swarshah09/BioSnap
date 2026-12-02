@@ -16,17 +16,17 @@
 1. **Photo listing** – `/seller/scan`: camera / upload / demo sample; AI names the material and says what it cannot tell.
 2. **Instant pricing** – price engine reads a configurable rate table → minimum–maximum earnings. *Estimate only.*
 3. **On-demand pickup** – listing wizard requests a pickup; broker assigns a vehicle; the vehicle collects and **weighs on site**.
-4. **Value conversion** – verified raw biomass enters a hub; a processing batch turns it into pellets or briquettes; industrial buyers order them.
+4. **Segregation and bulk resale** – verified waste enters a hub as a lot of its material and quality grade; manufacturers of biogas and biomass pellets place bulk orders by need and BioSnap fulfils them from stock or by sourcing more (pickup or delivery).
 
-Revenue (deck): *selling processed eco-fuels to factories and gas networks* → B2B orders. Socio-economic impact → second income for farmers, impact dashboard.
+Revenue: *selling segregated agricultural waste in bulk to biogas and pellet manufacturers* → B2B orders. (The deck's processed-fuel line is switched off by feature flags; see [FEATURE_FLAGS](FEATURE_FLAGS.md).) Socio-economic impact → second income for farmers, impact dashboard.
 
 ## Three roles, one database
 
 | Role | Purpose | Entry |
 |---|---|---|
 | **Seller** (farmer, supplier, household, FPO) | scan, list, track pickups, get paid | `/seller/*` – mobile-first, large buttons, voice help |
-| **Consumer / B2B buyer** | browse pellets/briquettes/raw biomass, order, quotations, invoices | `/consumer/*` |
-| **Broker = BioSnap admin** | approve, collect, weigh, pay, process, price, sell, analyse | `/broker/*` – desktop command centre |
+| **Consumer / B2B buyer** | place demand-driven bulk orders (material, grade, quantity), review quotations, confirm, track fulfilment, invoices | `/consumer/*` |
+| **Broker = BioSnap admin** | approve, collect, weigh, pay, segregate, store, price, sell in bulk, analyse | `/broker/*` – desktop command centre |
 
 ## End-to-end supply chain
 
@@ -40,13 +40,11 @@ flowchart LR
   A -- approved --> P[Pickup + vehicle]
   P --> W[On-site weighing<br/>gross - tare, grade, moisture]
   W --> PAY[Farmer payment<br/>simulated, once only]
-  W --> H[Processing hub<br/>raw stock]
-  H --> B[Batch: dry, size, pelletise]
-  B --> FG[Finished pellets / briquettes]
-  FG --> O[B2B order<br/>reserve stock]
+  W --> H[Hub: segregate by<br/>material + grade]
+  H --> FG[Aggregated lots<br/>in storage]
+  FG --> O[Bulk order request<br/>quote, confirm, allocate or source]
   O --> D[Self-pickup or delivery]
-  D --> I[Industrial buyer]
-  CBG[CBG enquiry<br/>separate process] -.-> I
+  D --> I[Biogas / pellet manufacturer]
 ```
 
 ## Design principles

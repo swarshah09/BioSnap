@@ -151,6 +151,58 @@ export const ORDER_HOLDS_STOCK: readonly OrderStatus[] = [
   'DISPATCHED',
 ];
 
+// ---------------------------------------------------------------- demand-driven bulk orders
+// Buyers do not browse listings: they request material (type, grade, quantity) and BioSnap sources, aggregates,
+// segregates and fulfils it. Lifecycle: Order Requested -> Under Review -> Quotation Provided -> Confirmed ->
+// Sourcing -> Ready for Pickup/Delivery -> Completed. These orders live in the B2BOrder collection (flow BULK_REQUEST).
+export const BULK_ORDER_STATUSES = [
+  'REQUESTED',
+  'UNDER_REVIEW',
+  'QUOTED',
+  'CONFIRMED',
+  'SOURCING',
+  'READY',
+  'COMPLETED',
+  'CANCELLED',
+  'REJECTED',
+] as const;
+export type BulkOrderStatus = (typeof BULK_ORDER_STATUSES)[number];
+/** The visible stages, in order (Cancelled / Rejected are off-path outcomes). */
+export const BULK_ORDER_STAGES = [
+  'REQUESTED',
+  'UNDER_REVIEW',
+  'QUOTED',
+  'CONFIRMED',
+  'SOURCING',
+  'READY',
+  'COMPLETED',
+] as const satisfies readonly BulkOrderStatus[];
+export const BULK_ORDER_MACHINE: Machine<BulkOrderStatus> = {
+  REQUESTED: ['UNDER_REVIEW', 'REJECTED', 'CANCELLED'],
+  UNDER_REVIEW: ['QUOTED', 'REJECTED', 'CANCELLED'],
+  QUOTED: ['CONFIRMED', 'UNDER_REVIEW', 'CANCELLED'], // UNDER_REVIEW = buyer asked for a revised quotation
+  CONFIRMED: ['SOURCING', 'READY', 'CANCELLED'],
+  SOURCING: ['READY', 'CANCELLED'],
+  READY: ['COMPLETED', 'CANCELLED'],
+  COMPLETED: [],
+  CANCELLED: [],
+  REJECTED: [],
+};
+/** Statuses in which a buyer may still cancel online (later, they must contact BioSnap). */
+export const BULK_BUYER_CANCELLABLE: readonly BulkOrderStatus[] = [
+  'REQUESTED',
+  'UNDER_REVIEW',
+  'QUOTED',
+  'CONFIRMED',
+];
+/** Statuses that hold allocated stock. */
+export const BULK_HOLDS_STOCK: readonly BulkOrderStatus[] = ['CONFIRMED', 'SOURCING', 'READY'];
+/** Every status a B2BOrder document can have (marketplace orders + bulk orders). */
+export const ALL_ORDER_STATUSES = [
+  ...new Set([...ORDER_STATUSES, ...BULK_ORDER_STATUSES]),
+] as readonly string[];
+export const MIN_BULK_ORDER_KG = 500;
+
 export const QUOTATION_STATUSES = ['REQUESTED', 'QUOTED', 'ACCEPTED', 'REJECTED', 'EXPIRED'] as const;
 export type QuotationStatus = (typeof QUOTATION_STATUSES)[number];
 export const QUOTATION_MACHINE: Machine<QuotationStatus> = {

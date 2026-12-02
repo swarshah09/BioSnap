@@ -19,6 +19,11 @@ const Env = z.object({
   // TEMPORARY: while true there is no sign-in. Each request acts as the seeded demo user of the role named in the
   // `x-biosnap-role` header (seller | consumer | broker). Set AUTH_DISABLED=false to restore JWT-cookie sign-in.
   AUTH_DISABLED: z.enum(['true', 'false']).default('true'),
+  // Business-model feature flags (see packages/shared/src/features.ts). Both off: BioSnap sells segregated raw waste only.
+  FEATURE_PROCESSED_FUEL_SALES: z.enum(['true', 'false']).default('false'),
+  FEATURE_MANUFACTURING: z.enum(['true', 'false']).default('false'),
+  // Old listing-based marketplace (browse products, cart, checkout). Off: buyers place demand-driven bulk orders.
+  FEATURE_LISTING_MARKETPLACE: z.enum(['true', 'false']).default('false'),
   DEMO_MODE: z.enum(['true', 'false']).default('true'),
   ALLOW_DEMO_RESET: z.enum(['true', 'false']).default('false'),
   COOKIE_SECURE: z.enum(['true', 'false']).optional(),
@@ -31,7 +36,8 @@ if (env.NODE_ENV === 'production') {
   const problems: string[] = [];
   if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32)
     problems.push('JWT_SECRET must be set to a random string of at least 32 characters');
-  if (!process.env.MONGODB_URI) problems.push('MONGODB_URI must be set (e.g. a MongoDB Atlas connection string)');
+  if (!process.env.MONGODB_URI)
+    problems.push('MONGODB_URI must be set (e.g. a MongoDB Atlas connection string)');
   if (problems.length) throw new Error(`Invalid production configuration: ${problems.join('; ')}`);
 }
 export const isProd = env.NODE_ENV === 'production';

@@ -9,4 +9,5 @@ export function roleFromPath(pathname: string): Role | undefined {
   const first = pathname.split('/')[1];
   return first === 'seller' || first === 'consumer' || first === 'broker' ? first : undefined;
 }
-export const currentRole = () => (typeof window === 'undefined' ? undefined : roleFromPath(window.location.pathname));
+export const currentRole = () =>
+  typeof window === 'undefined' ? undefined : roleFromPath(window.location.pathname);

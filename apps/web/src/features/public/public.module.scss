@@ -1,18 +1,46 @@
 @use '../../styles/mixins' as m;
 .hero {
-  background: linear-gradient(160deg, var(--forest) 0%, #1d5e43 100%);
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(700px 360px at 85% 0%, rgba(213, 165, 72, 0.22), transparent 70%),
+    radial-gradient(600px 400px at 0% 100%, rgba(39, 134, 90, 0.5), transparent 70%),
+    linear-gradient(160deg, #123d2c 0%, #1d5e43 100%);
   color: #fff;
-  padding: 40px 0 56px;
+  padding: clamp(28px, 6vw, 64px) 0 clamp(40px, 7vw, 76px);
+  // soft decorative rings
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    pointer-events: none;
+  }
+  &::before {
+    width: 520px;
+    height: 520px;
+    inset-inline-end: -160px;
+    top: -200px;
+  }
+  &::after {
+    width: 340px;
+    height: 340px;
+    inset-inline-start: -120px;
+    bottom: -160px;
+  }
 }
 .heroInner {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 var(--gutter);
+  position: relative;
+  z-index: 1;
   display: grid;
-  gap: 32px;
+  gap: clamp(24px, 5vw, 48px);
   align-items: center;
   @include m.up(m.$bp-md) {
-    grid-template-columns: 1.1fr 0.9fr;
+    grid-template-columns: 1.25fr 0.85fr;
   }
   h1 {
     color: #fff;
@@ -39,7 +67,14 @@
   display: flex;
   gap: 12px;
   flex-wrap: wrap;
-  margin: 24px 0 14px;
+  margin: 28px 0 18px;
+  // Phones: three equal, full-width buttons stacked, easy to hit with a thumb.
+  @media (max-width: 560px) {
+    flex-direction: column;
+    > * {
+      width: 100%;
+    }
+  }
 }
 .onDark {
   background: transparent !important;
@@ -58,15 +93,45 @@
 .heroImg {
   width: 100%;
   height: auto;
-  border-radius: 22px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
-  aspect-ratio: 3 / 2;
+  border-radius: var(--radius-lg);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.35),
+    0 0 0 8px rgba(255, 255, 255, 0.08);
+  aspect-ratio: 4 / 3;
   object-fit: cover;
+  @include m.up(m.$bp-md) {
+    aspect-ratio: 3 / 2;
+  }
 }
 .section {
-  padding: 56px 0;
+  padding: clamp(40px, 7vw, 72px) 0;
   &.alt {
-    background: var(--sage);
+    background: var(--grad-sage);
+  }
+  // Section titles are centred with a gold accent so every block starts the same way.
+  .wrap > h2 {
+    position: relative;
+    text-align: center;
+    padding-bottom: 16px;
+    margin-bottom: 12px;
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      inset-inline-start: 50%;
+      width: 56px;
+      height: 4px;
+      border-radius: 4px;
+      background: var(--grad-gold);
+      transform: translateX(-50%);
+    }
+  }
+  .wrap > .sub {
+    text-align: center;
+    margin-inline: auto;
+  }
+  .wrap > p:last-child {
+    text-align: center;
   }
 }
 .wrap {
@@ -84,13 +149,27 @@
 }
 .tile {
   @include m.card;
-  padding: 20px;
+  padding: 22px;
   height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-2);
+  }
   svg {
-    color: var(--green);
-    margin-bottom: 8px;
-    width: 30px;
-    height: 30px;
+    flex: none;
+    box-sizing: content-box;
+    color: var(--green-600);
+    background: var(--sage);
+    border-radius: 16px;
+    padding: 12px;
+    margin-bottom: 12px;
+    width: 28px;
+    height: 28px;
   }
   h3 {
     margin-bottom: 6px;
@@ -112,10 +191,20 @@
     padding: 22px;
     position: relative;
     height: 100%;
+    transition: box-shadow 0.2s;
+    &:hover {
+      box-shadow: var(--shadow-2);
+    }
     svg {
-      color: var(--green);
-      width: 32px;
-      height: 32px;
+      flex: none;
+      box-sizing: content-box;
+      color: var(--green-600);
+      background: var(--sage);
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 10px;
+      width: 28px;
+      height: 28px;
     }
     p {
       color: var(--text-muted);
@@ -147,17 +236,24 @@
 }
 .authCard {
   max-width: 460px;
-  margin: 40px auto;
+  margin: clamp(24px, 5vw, 56px) auto;
   padding: 0 var(--gutter);
 }
 .roleGrid {
   display: grid;
   gap: 14px;
   margin-top: 18px;
+  @include m.up(m.$bp-md) {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 .roleCard {
   @include m.card;
-  padding: 18px;
+  padding: 20px;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s,
+    border-color 0.2s;
   display: grid;
   grid-template-columns: auto 1fr;
   gap: 6px 16px;
@@ -168,12 +264,28 @@
   &:hover {
     border-color: var(--green);
     box-shadow: var(--shadow-2);
+    transform: translateY(-2px);
+  }
+  // Three across on desktop: icon above centred text so the cards read as equals.
+  @include m.up(m.$bp-md) {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    padding: 28px 22px;
+    gap: 10px;
+    svg {
+      grid-row: auto;
+    }
   }
   svg {
     grid-row: span 2;
-    width: 40px;
-    height: 40px;
-    color: var(--green);
+    box-sizing: content-box;
+    width: 30px;
+    height: 30px;
+    padding: 14px;
+    border-radius: 18px;
+    background: var(--sage);
+    color: var(--green-600);
   }
   h3 {
     margin: 0;

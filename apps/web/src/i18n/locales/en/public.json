@@ -2,9 +2,9 @@
   "landing": {
     "hero": {
       "title": "Turn Agricultural Waste into Real Income.",
-      "text": "BioSnap connects farmers with industrial energy buyers through AI-powered waste assessment, transparent pricing and doorstep collection.",
+      "text": "BioSnap collects agricultural waste from farmers, segregates it by material and quality, and supplies it in bulk to biogas and biomass-pellet manufacturers, with AI-powered assessment, transparent pricing and doorstep collection.",
       "sell": "Sell Your Waste",
-      "market": "Explore Biomass Marketplace",
+      "market": "Buy Agri-Waste",
       "scan": "Try AI Waste Scanner",
       "listen": "Listen to this introduction",
       "alt": "Golden crop residue in a field at sunrise (illustration)"
@@ -26,7 +26,7 @@
       },
       "procurement": {
         "title": "Unreliable supply",
-        "text": "Industries that need biomass fuel struggle with fragmented, unorganised supply."
+        "text": "Biogas and pellet manufacturers struggle with fragmented, inconsistent supply of crop residue."
       }
     },
     "how": {
@@ -45,8 +45,8 @@
         "text": "A vehicle collects from your farm and weighs on site."
       },
       "convert": {
-        "title": "Turn waste into green energy feedstock",
-        "text": "At local hubs it becomes biomass pellets and briquettes for industry."
+        "title": "Segregated and supplied in bulk",
+        "text": "BioSnap sorts it by material and quality, aggregates it and supplies it in bulk to manufacturers who place orders with us."
       }
     },
     "who": {
@@ -56,16 +56,16 @@
         "text": "A second income, no transport worries, and a reason not to burn."
       },
       "buyers": {
-        "title": "Industrial buyers",
-        "text": "Reliable biomass pellets and briquettes with clear specifications."
+        "title": "Biogas and pellet manufacturers",
+        "text": "Consistent, segregated feedstock in bulk, with clear material and quality grades."
       },
       "partners": {
-        "title": "Processing partners",
-        "text": "Steady, organised raw material and tracked batches."
+        "title": "Storage and collection partners",
+        "text": "Hubs and collection centres that sort, grade and store waste."
       },
       "biosnap": {
         "title": "BioSnap Markets",
-        "text": "Earns from the margin between collection, processing and industrial sales."
+        "text": "Earns from the margin between the farmer collection price and the bulk resale of segregated waste."
       }
     },
     "tech": {
@@ -85,7 +85,7 @@
       },
       "chain": {
         "title": "Digital supply chain",
-        "text": "Listings, pickups, weighing, processing and orders in one system."
+        "text": "Listings, pickups, weighing, segregation, storage and bulk orders in one system."
       },
       "voice": {
         "title": "Multilingual voice help",
@@ -100,11 +100,11 @@
   },
   "about": {
     "title": "About BioSnap Markets",
-    "mission": "BioSnap Markets is an AI-powered circular economy platform connecting rural farmers, residue suppliers, biomass processing hubs and industrial energy buyers. This app is a working MVP built for demonstration.",
+    "mission": "BioSnap Markets is an AI-powered circular economy platform connecting rural farmers and residue suppliers with biogas and biomass-pellet manufacturers. BioSnap collects agricultural waste, segregates it by material and quality, aggregates it and sells it in bulk. It does not manufacture or sell processed fuels. This app is a working MVP built for demonstration.",
     "honestyTitle": "What is real, simulated and planned",
     "honesty": [
-      "Real in this MVP: accounts and roles, listings, pickups, weighing, payouts logic, processing, inventory, orders, finance calculations, language switching, voice (where the browser has a voice).",
-      "Simulated: payments, vehicle movement, factory processing, market prices, conversion yields and environmental assumptions.",
+      "Real in this MVP: roles, listings, pickups, weighing, payout logic, segregation by material and quality grade, inventory, bulk orders, finance calculations, language switching, voice (where the browser has a voice).",
+      "Simulated: payments, vehicle movement, market prices and environmental assumptions.",
       "Planned: real payment gateway, live fleet tracking, native-reviewed translations, recorded voice guidance."
     ],
     "contact": "Contact details would appear here. This is a demonstration site.",
@@ -119,7 +119,7 @@
     }
   },
   "how": {
-    "title": "From farm to factory",
+    "title": "From farm to manufacturer",
     "intro": "Every kilogram follows the same traceable path.",
     "cta": "Try the guided demo",
     "aiTitle": "What the AI does and does not do",
@@ -163,16 +163,16 @@
         "text": "Recorded after weighing."
       },
       "hub": {
-        "title": "Processing hub",
-        "text": "Raw biomass becomes pellets or briquettes."
+        "title": "Segregation hub",
+        "text": "Waste is sorted by material and quality grade."
       },
       "fuel": {
-        "title": "Pellets, briquettes, CBG",
-        "text": "CBG is a separate process, handled as an enquiry."
+        "title": "Aggregated lots",
+        "text": "Graded waste is aggregated into bulk lots in storage."
       },
       "buyer": {
-        "title": "Industrial buyer",
-        "text": "Orders with pickup or delivery."
+        "title": "Manufacturer",
+        "text": "Places a bulk order for the material, grade and quantity needed. BioSnap sources and fulfils it."
       }
     }
   },
@@ -189,7 +189,7 @@
     "collected": "Residue collected",
     "collections": "Completed collections",
     "processed": "Biomass processed",
-    "buyers": "Industrial buyers served",
+    "buyers": "Manufacturers served",
     "burnAvoided": "Residue burning potentially avoided",
     "co2Burn": "Emissions potentially avoided (burning)",
     "coal": "Coal potentially displaced",
@@ -199,7 +199,8 @@
       "co2Burn": "Emissions from burning residue",
       "coalRatio": "Coal displaced per tonne of pellets/briquettes",
       "co2Coal": "Emissions per tonne of coal"
-    }
+    },
+    "wasteSold": "Waste sold in bulk"
   },
   "auth": {
     "loginTitle": "Sign in",
@@ -224,8 +225,8 @@
       "text": "Farmers, suppliers and households: scan, sell and get paid."
     },
     "consumer": {
-      "title": "I buy biomass fuel",
-      "text": "Factories and plants: browse pellets, order and track."
+      "title": "I buy agricultural waste",
+      "text": "Manufacturers and industrial buyers: purchase segregated agricultural waste in bulk, schedule pickup or delivery, and track orders."
     },
     "broker": {
       "title": "I work for BioSnap",
@@ -239,7 +240,7 @@
     "enter": "Enter",
     "go": "Open as {{role}}",
     "guideTitle": "Guided pitch walkthrough",
-    "guideText": "Follow the scenes in order. Each button signs in as the right role and opens the right screen.",
+    "guideText": "Follow the scenes in order. Each button opens the right app and screen.",
     "as": {
       "seller": "Experience as a Farmer",
       "consumer": "Experience as an Industrial Buyer",
@@ -247,8 +248,8 @@
     },
     "asText": {
       "seller": "Scan waste, list it, request pickup and track payment, in a simple voice-guided interface.",
-      "consumer": "Browse pellets, place bulk orders, choose pickup or delivery and track orders.",
-      "broker": "Approve, collect, weigh, pay, process, sell and see the business numbers."
+      "consumer": "Browse segregated agricultural waste, place bulk orders, choose pickup or delivery and track orders.",
+      "broker": "Approve, collect, weigh, segregate, store, sell in bulk and see the business numbers."
     },
     "roleName": {
       "seller": "farmer",
@@ -273,16 +274,20 @@
         "text": "As administrator open the approval queue, approve the new listing, assign a vehicle, dispatch, collect, verify the weight, record the simulated payment and deliver to a hub."
       },
       "5": {
-        "title": "Processing",
-        "text": "Create a processing batch from the raw stock, move it through the stages, and complete it to create finished pellets."
+        "title": "Segregation and storage",
+        "text": "Open Inventory to see delivered waste segregated by material and quality grade into storage lots, ready for bulk sale."
       },
       "6": {
-        "title": "Industrial procurement",
-        "text": "As a buyer, browse pellets, add to the cart and place a bulk order with self-pickup or delivery. Then confirm it as administrator."
+        "title": "Place a bulk order",
+        "text": "As a buyer, open Place Bulk Order and request Grade A wheat straw, even more than is in stock. Submit it: there are no listings to browse, BioSnap does the sourcing."
       },
       "7": {
+        "title": "Quote, allocate and source",
+        "text": "As administrator open Bulk orders: check the stock, send a quotation, then (after the buyer confirms) allocate from several lots, start sourcing for any shortage and mark the order ready."
+      },
+      "8": {
         "title": "Business impact",
-        "text": "Return to the administrator dashboard to see revenue, direct costs, gross contribution, inventory and farmer earnings update."
+        "text": "Return to the administrator dashboard to see the bulk order queue, supply gaps, revenue, direct costs, gross contribution and farmer earnings update."
       }
     }
   }

@@ -6,10 +6,16 @@
 }
 html {
   -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px; // sticky headers never cover anchor targets
 }
 body {
   margin: 0;
-  background: var(--bg);
+  background:
+    radial-gradient(900px 420px at 100% -80px, rgba(213, 165, 72, 0.1), transparent 70%),
+    radial-gradient(800px 400px at -10% 0, rgba(39, 134, 90, 0.07), transparent 70%), var(--bg);
+  background-attachment: fixed;
   color: var(--text);
   font-family: var(--font-sans);
   font-size: var(--fs-base);
@@ -25,6 +31,10 @@ h4 {
   color: var(--forest);
   letter-spacing: -0.01em;
 }
+h1,
+h2 {
+  text-wrap: balance;
+}
 h1 {
   font-size: var(--fs-2xl);
 }
@@ -36,14 +46,31 @@ h3 {
 }
 p {
   margin: 0 0 1em;
+  text-wrap: pretty;
+}
+::selection {
+  background: rgba(213, 165, 72, 0.35);
 }
 a {
   color: var(--green-600);
   text-underline-offset: 3px;
 }
-img {
+img,
+svg {
   max-width: 100%;
+}
+img {
   display: block;
+  height: auto;
+}
+// Long words / codes never push the page wider than the screen.
+main,
+.card {
+  overflow-wrap: anywhere;
+}
+table td,
+table th {
+  overflow-wrap: normal;
 }
 button,
 input,
@@ -51,6 +78,11 @@ select,
 textarea {
   font: inherit;
   color: inherit;
+}
+button,
+[role='button'],
+a {
+  touch-action: manipulation;
 }
 // Visible focus for keyboard users everywhere.
 :focus-visible {

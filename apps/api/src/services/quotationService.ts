@@ -1,6 +1,7 @@
 import type { Types } from 'mongoose';
-import { QUOTATION_MACHINE, type QuotationStatus } from '@biosnap/shared';
-import { Quotation } from '../models';
+import { QUOTATION_MACHINE, isProcessedProductType, type QuotationStatus } from '@biosnap/shared';
+import { Product, Quotation } from '../models';
+import { featureDisabled, isEnabled } from '../config/features';
 import { createWithCode } from '../utils/codes';
 import { badRequest, forbidden } from '../utils/errors';
 import { move } from './transitions';
@@ -8,9 +9,24 @@ import { audit, notify } from './audit';
 
 type Actor = { _id: Types.ObjectId; role: string };
 
-export const createQuotation = (buyer: Types.ObjectId, input: any) =>
+export async function createQuotation(buyer: Types.ObjectId, input: any) {
+  // Quotations for processed fuels (pellets, briquettes, CBG) are off while FEATURE_PROCESSED_FUEL_SALES is off.
+  if (!isEnabled('processedFuelSales')) {
+    const product: any = input.productId ? await Product.findById(input.productId).lean() : null;
+    if (
+      input.type === 'CBG_ENQUIRY' ||
+      isProcessedProductType(input.productType) ||
+      isProcessedProductType(product?.productType)
+    )
+      throw featureDisabled('processedFuelSales');
+  }
+  return insertQuotation(buyer, input);
+}
+
+const insertQuotation = (buyer: Types.ObjectId, input: any) =>
   createWithCode<any>(Quotation as any, 'QUO', {
     ...input,
+    product: input.productId, // the schema field is `product`
     buyer,
     history: [{ status: 'REQUESTED', at: new Date(), by: buyer }],
   });

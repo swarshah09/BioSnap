@@ -12,7 +12,7 @@ export default function SelectRole() {
     ['/broker/dashboard', ShieldCheck, 'broker'],
   ] as const;
   return (
-    <div className={s.authCard} style={{ maxWidth: 640 }}>
+    <div className={s.authCard} style={{ maxWidth: 980 }}>
       <h1>
         {t('role.title')} <SpeakButton k="role.title" size="sm" />
       </h1>

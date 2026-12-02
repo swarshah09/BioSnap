@@ -6,10 +6,10 @@ Answers are written to be *true to this MVP*. Where something is a plan, it says
 It turns a cost (residue they burn or abandon) into cash with almost no effort: take a photo, see a price range, BioSnap collects and pays after weighing. The interface is voice-guided, big-button and local-language so low literacy is not a barrier. Trust comes from transparency: the rate is locked at approval and the weighing breakdown is shown. *(Farmer adoption is unproven – needs field pilots.)*
 
 **2. How is this different from a conventional marketplace?**
-BioSnap is not a listing board; it is the **intermediary that performs the hard parts**: procurement, aggregation, pricing, transport, weighing, payment, processing and distribution. Farmers deal with one counterparty and never negotiate or arrange freight.
+BioSnap is not a listing board; it is the **intermediary that performs the hard parts**: procurement, aggregation, pricing, transport, weighing, payment, segregation by material and quality, storage and bulk distribution. Farmers deal with one counterparty and never negotiate or arrange freight.
 
 **3. How does BioSnap make money?**
-The spread between the locked farmer rate plus collection and processing costs, and the price of pellets/briquettes sold to industry (deck: B2B sales replacing coal). The finance page shows revenue, COGS, delivery cost and **gross contribution** (not net profit). Demo numbers are fictional.
+The spread between the locked farmer rate plus collection and storage costs, and the bulk price at which segregated waste is sold to biogas and pellet manufacturers. BioSnap does not manufacture fuel in this model. The finance page shows revenue, COGS, delivery cost and **gross contribution** (not net profit). Demo numbers are fictional.
 
 **4. How accurate is the AI scanner?**
 The AI identifies *material*, not weight. Weight is a range from pile size/bags/known weight × a density range, and payment uses the scale, so estimate error never decides a payout. On the fictional seed data the estimate averages ~91 % accuracy with 70 % of weights inside the range – that illustrates the tracking, not real performance. No live-model benchmark is included.
@@ -23,7 +23,7 @@ Low-confidence, blurry or unsupported photos trigger "retake or choose the mater
 By aggregation: pickups are grouped by district, vehicles are assigned against capacity, and a hub network shortens hauls. The app already records distance and transport cost per pickup and shows spend per district. Route optimisation, backhaul and partner fleets are roadmap items; real freight economics must be validated in a pilot.
 
 **7. How will BioSnap aggregate fragmented supply?**
-Many small listings → district-level pickups → hub raw stock → batches. The marketplace buys from farmers, FPOs, suppliers and households alike, and the data (district supply, categories) shows where to place collection centres.
+Many small listings → district-level pickups → hub stock segregated into lots by material and quality grade → bulk orders. The marketplace buys from farmers, FPOs, suppliers and households alike, and the data (district supply, categories) shows where to place collection centres.
 
 **8. How are farmers paid?**
 After on-site weighing the broker records the payout (UPI / bank transfer / cash). **In this MVP payments are simulated – no money moves and no bank details are collected.** Production needs a payout provider and KYC (roadmap). Duplicate payments are prevented, and payment before weighing is impossible.

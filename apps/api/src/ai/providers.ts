@@ -34,7 +34,7 @@ foreignMaterials: array of visible non-biomass items
 referenceObjectDetected: boolean (an object of known size such as a ruler, rod or standard bag)
 pileDimensions: {lengthM,widthM,heightM,basis} ONLY if a reference object makes the estimate defensible, else null
 suggestedInfo: array of extra information the user should provide
-recommendedApplications: array (e.g. "Biomass pellet production")
+recommendedApplications: array (e.g. "Feedstock for biomass-pellet manufacturers" or "Feedstock for biogas plants")
 warnings: array of limitations
 needsRetake: boolean
 retakeReason: string when needsRetake is true

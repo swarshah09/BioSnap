@@ -2,8 +2,9 @@ import { Schema, model, Types } from 'mongoose';
 import {
   BATCH_STAGES,
   BIOMASS_SLUGS,
-  ORDER_STATUSES,
+  ALL_ORDER_STATUSES,
   PRODUCT_TYPES,
+  QUALITY_GRADES,
   QUOTATION_STATUSES,
 } from '@biosnap/shared';
 import { addressSub } from './user';
@@ -19,19 +20,21 @@ const historySub = new Schema(
   { _id: false },
 );
 
-// One row per (hub, product type, category). Stock changes ONLY via atomic conditional updates in inventoryService.
+// One row per (hub, product type, category, grade): raw waste is segregated by material AND quality grade, so each
+// lot of "Wheat straw, Grade A, at Banswara" is its own aggregated stock. Stock changes ONLY via atomic conditional updates in inventoryService.
 const inventoryItemSchema = new Schema(
   {
     hub: { type: Types.ObjectId, ref: 'ProcessingHub', required: true },
     productType: { type: String, enum: PRODUCT_TYPES, required: true },
     category: { type: String, enum: BIOMASS_SLUGS, required: true },
+    grade: { type: String, enum: QUALITY_GRADES, default: 'A' }, // quality grade assigned at weight verification
     quantityKg: { type: Number, default: 0, min: 0 }, // physical stock
     reservedKg: { type: Number, default: 0, min: 0 }, // promised to confirmed orders
     avgCostPaisePerKg: { type: Number, default: 0 }, // weighted average landed cost (procurement + logistics [+ processing])
   },
   base,
 );
-inventoryItemSchema.index({ hub: 1, productType: 1, category: 1 }, { unique: true });
+inventoryItemSchema.index({ hub: 1, productType: 1, category: 1, grade: 1 }, { unique: true });
 export const InventoryItem = model('InventoryItem', inventoryItemSchema);
 
 const inventoryTxSchema = new Schema(
@@ -105,8 +108,9 @@ export const Product = model('Product', productSchema);
 // ------------------------------------------------------------------ B2B order
 const orderItemSub = new Schema(
   {
-    product: { type: Types.ObjectId, ref: 'Product', required: true },
+    product: { type: Types.ObjectId, ref: 'Product' }, // absent on demand-driven bulk orders (no listing is involved)
     name: String,
+    grade: String,
     productType: String,
     category: String,
     inventoryItem: { type: Types.ObjectId, ref: 'InventoryItem' },
@@ -139,7 +143,32 @@ const orderSchema = new Schema(
       taxPaise: Number,
       totalPaise: Number,
     },
-    status: { type: String, enum: ORDER_STATUSES, default: 'PLACED', index: true },
+    // MARKETPLACE = legacy cart checkout (FEATURE_LISTING_MARKETPLACE). BULK_REQUEST = demand-driven bulk order.
+    flow: { type: String, enum: ['MARKETPLACE', 'BULK_REQUEST'], default: 'MARKETPLACE', index: true },
+    status: { type: String, enum: ALL_ORDER_STATUSES, default: 'PLACED', index: true },
+    // Quotation given to the buyer (visible to the buyer).
+    quotation: {
+      pricePerTonnePaise: Number,
+      validUntil: Date,
+      note: String,
+      promisedDate: Date,
+      quotedAt: Date,
+      buyerNote: String, // buyer's reason when asking for a revised quotation
+    },
+    decisionNote: String, // reason shown to the buyer when BioSnap rejects / cancels
+    pickupPoint: String, // where self-pickup happens (shown to the buyer once the order is ready)
+    // INTERNAL (never sent to buyers): which stock lots were allocated, and the sourcing plan for any shortage.
+    allocations: [
+      {
+        _id: false,
+        inventoryItem: { type: Types.ObjectId, ref: 'InventoryItem' },
+        hub: { type: Types.ObjectId, ref: 'ProcessingHub' },
+        kg: Number,
+        costPaisePerKg: Number,
+      },
+    ],
+    sourcing: { shortfallKg: Number, plan: String, expectedBy: Date, startedAt: Date },
+    internalNote: String,
     history: [historySub],
     stockReserved: { type: Boolean, default: false }, // guards against duplicate reservation / double release
     paymentStatus: { type: String, enum: ['PENDING', 'PAID'], default: 'PENDING' },

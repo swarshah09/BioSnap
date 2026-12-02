@@ -31,6 +31,12 @@ Primary spec: the pitch deck PDF + the master prompt. Requirement-to-code map: `
 9. Simulated things (payments, GPS, factory processing, prices, impact factors) must stay visibly labelled.
 10. Authorization is server-side (`requireRole`, `assertOwnerOrBroker`); never rely on hidden UI.
 
+## Business model and feature flags
+BioSnap collects, segregates (by material AND quality grade), aggregates and sells **raw** agricultural waste in bulk to biogas/pellet manufacturers. Processed fuel sales (`FEATURE_PROCESSED_FUEL_SALES`) and manufacturing (`FEATURE_MANUFACTURING`) are OFF by default behind flags: never delete that code, gate new processed-fuel work with `requireFeature()` (API) and `FeatureGate`/`useFeature()` (web). `FEATURE_LISTING_MARKETPLACE` (also OFF) gates the old browse/cart/checkout marketplace: buyers place demand-driven **bulk orders** (`routes/bulkOrders.ts`, `services/bulkOrderService.ts`, lifecycle `BULK_ORDER_MACHINE`). Buyers must only ever receive `presentForBuyer()` output (allow-list): never listings, suppliers, hubs, costs or allocations; add new buyer-visible fields there deliberately. Inventory is one row per hub x type x category x grade. Details: `docs/FEATURE_FLAGS.md`. API tests run with both flags ON (original flows); `features.test.ts` covers OFF.
+
+## UI conventions (responsive, see `apps/web/src/styles`)
+Fluid type and gutter come from `tokens.scss`. `DataTable` renders stacked label/value cards on phones (<=700px) and drops `hideOnMobile` columns on tablets (<=900px): always give columns a `header`. Stat-card grids use `<Grid dense>` (two across on phones). `PageHeader` puts the listen button beside the title. The admin console menu is an off-canvas drawer below 900px; the buyer menu is a scrollable chip row; the public header never wraps (the "Open app" button moves into the menu under 520px). Buttons wrap long labels, so never set `white-space: nowrap` on them. `tests/e2e/responsive.spec.ts` fails if any key page scrolls sideways at 360/820/1024px.
+
 ## Gotchas
 - Vercel: no writable disk, so photos live in MongoDB (`StoredImage`). Never write files at runtime. The API is bundled with esbuild (`keepNames` is required: mongoose resolves `ObjectId` by class name); `sharp` stays external.
 - `sed -i` needs `-i ''` on macOS; prefer Python or the Edit tool for scripted edits.

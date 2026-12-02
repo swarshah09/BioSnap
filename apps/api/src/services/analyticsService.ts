@@ -11,12 +11,20 @@ import {
 } from '../models';
 import { computeFinance } from './finance';
 import { getConfig } from './platformConfig';
+import { supplyGaps } from './bulkOrderService';
 
 // Every number on the broker dashboards comes from here, calculated from real records (seeded or user-created).
 
 const sum = (f: string) => ({ $sum: { $ifNull: [f, 0] } });
 const VERIFIED = ['WEIGHT_VERIFIED', 'SETTLED'];
-const OPEN_ORDERS = ['INVENTORY_RESERVED', 'READY', 'PICKUP_SCHEDULED', 'DISPATCHED'];
+const OPEN_ORDERS = [
+  'CONFIRMED',
+  'SOURCING',
+  'INVENTORY_RESERVED',
+  'READY',
+  'PICKUP_SCHEDULED',
+  'DISPATCHED',
+];
 const COLLECTED_OR_LATER = ['COLLECTED', 'WEIGHT_VERIFIED', 'COMPLETED'];
 
 export async function financeSummary() {
@@ -83,7 +91,7 @@ export async function financeSummary() {
 
 export async function impactSummary() {
   const cfg = await getConfig();
-  const [col, farmers, batches, pellets, buyers, collections] = await Promise.all([
+  const [col, farmers, batches, pellets, buyers, collections, rawSold] = await Promise.all([
     WasteListing.aggregate([
       { $match: { status: { $in: VERIFIED } } },
       { $group: { _id: null, kg: sum('$verification.netKg'), earn: sum('$verification.finalPayoutPaise') } },
@@ -101,6 +109,12 @@ export async function impactSummary() {
     ]),
     B2BOrder.distinct('buyer', { status: 'COMPLETED' }),
     PickupRequest.countDocuments({ status: 'COMPLETED' }),
+    B2BOrder.aggregate([
+      { $match: { status: 'COMPLETED' } },
+      { $unwind: '$items' },
+      { $match: { 'items.productType': 'RAW_BIOMASS' } },
+      { $group: { _id: null, kg: sum('$items.quantityKg') } },
+    ]),
   ]);
   const collectedKg = col[0]?.kg ?? 0;
   const fuelSoldKg = pellets[0]?.kg ?? 0;
@@ -112,7 +126,8 @@ export async function impactSummary() {
       farmerEarningsPaise: col[0]?.earn ?? 0,
       residueCollectedKg: Math.round(collectedKg),
       completedCollections: collections,
-      biomassProcessedKg: Math.round(batches[0]?.inKg ?? 0),
+      biomassProcessedKg: Math.round(batches[0]?.inKg ?? 0), // only non-zero when manufacturing is on
+      wasteSoldKg: Math.round(rawSold[0]?.kg ?? 0), // segregated waste sold in bulk to manufacturers
       industrialBuyersServed: buyers.length,
     },
     // MODELLED, not measured: derived from the configurable factors in ImpactConfiguration.
@@ -143,6 +158,12 @@ export async function dashboard() {
     fin,
     impact,
     collected,
+    delivered,
+    sold,
+    rawByGrade,
+    rawLots,
+    bulkByStatus,
+    gaps,
   ] = await Promise.all([
     User.countDocuments({ role: 'seller' }),
     User.countDocuments({ role: 'consumer' }),
@@ -168,8 +189,58 @@ export async function dashboard() {
       { $match: { status: { $in: VERIFIED } } },
       { $group: { _id: null, kg: sum('$verification.netKg') } },
     ]),
+    WasteListing.aggregate([
+      { $match: { 'hubDelivery.at': { $exists: true } } },
+      { $group: { _id: null, kg: sum('$verification.netKg') } },
+    ]),
+    B2BOrder.aggregate([
+      { $match: { status: 'COMPLETED' } },
+      { $unwind: '$items' },
+      { $match: { 'items.productType': 'RAW_BIOMASS' } },
+      { $group: { _id: null, kg: sum('$items.quantityKg') } },
+    ]),
+    InventoryItem.aggregate([
+      { $match: { productType: 'RAW_BIOMASS' } },
+      { $group: { _id: '$grade', kg: sum('$quantityKg'), reserved: sum('$reservedKg') } },
+      { $sort: { _id: 1 } },
+    ]),
+    InventoryItem.countDocuments({ productType: 'RAW_BIOMASS', quantityKg: { $gt: 0 } }),
+    B2BOrder.aggregate([
+      { $match: { flow: 'BULK_REQUEST' } },
+      { $group: { _id: '$status', count: { $sum: 1 } } },
+    ]),
+    supplyGaps(),
   ]);
+  const bulk = (st: string) => bulkByStatus.find((b: any) => b._id === st)?.count ?? 0;
+  const rawReservedKg = rawByGrade.reduce((a: number, g: any) => a + g.reserved, 0);
   return {
+    // Demand-driven bulk orders: the broker's work queue and where supply is short.
+    bulkOrders: {
+      requested: bulk('REQUESTED'),
+      underReview: bulk('UNDER_REVIEW'),
+      quoted: bulk('QUOTED'),
+      confirmed: bulk('CONFIRMED'),
+      sourcing: bulk('SOURCING'),
+      ready: bulk('READY'),
+      completed: bulk('COMPLETED'),
+      awaitingAction: bulk('REQUESTED') + bulk('UNDER_REVIEW') + bulk('CONFIRMED'),
+      shortfallKg: gaps.reduce((a, g) => a + g.shortfallKg, 0),
+      gaps: gaps.slice(0, 6),
+    },
+    // Collection -> segregation -> aggregation -> storage -> bulk resale (all from real records)
+    operations: {
+      collectedKg: Math.round(collected[0]?.kg ?? 0),
+      atHubKg: Math.round(delivered[0]?.kg ?? 0),
+      storedKg: Math.round(rawInv[0]?.kg ?? 0),
+      reservedKg: Math.round(rawReservedKg),
+      soldKg: Math.round(sold[0]?.kg ?? 0),
+      lots: rawLots,
+      byGrade: rawByGrade.map((g: any) => ({
+        grade: g._id,
+        kg: Math.round(g.kg),
+        reservedKg: Math.round(g.reserved),
+      })),
+    },
     farmers,
     buyers,
     activeListings,

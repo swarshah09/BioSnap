@@ -5,6 +5,7 @@ import { Async } from '@/components/feedback';
 import { Button, Card, Notice, PageHeader } from '@/components/ui';
 import { DataTable } from '@/components/data';
 import { TextField } from '@/components/forms';
+import { useFeature } from '@/lib/features';
 import { useAct, useGet } from '@/lib/hooks';
 import { api } from '@/lib/api';
 import { money } from '@/lib/format';
@@ -13,9 +14,11 @@ import s from './broker.module.scss';
 /** Every assumption that drives an estimate or a conversion is visible and editable here (and audit-logged). */
 export default function Settings() {
   const { t } = useTranslation();
+  const manufacturing = useFeature('manufacturing'); // yields and processing cost matter only when manufacturing is on
   const cfg = useGet<any>('/processing/config');
   const cats = useGet<any[]>('/biomass');
-  const products = useGet<any>('/products?limit=100');
+  const marketplace = useFeature('listingMarketplace'); // product price table belongs to the old listing marketplace
+  const products = useGet<any>(marketplace ? '/products?limit=100' : null);
   const f = useForm({
     defaultValues: {
       pellet: '',
@@ -57,25 +60,29 @@ export default function Settings() {
       <PageHeader title={t('broker.nav.settings')} intro={t('broker.settingsIntro')} speak={false} />
       <Notice tone="info">{t('broker.assumptionsNote')}</Notice>
       <Card>
-        <h2>{t('broker.conversionTitle')}</h2>
+        <h2>{t(manufacturing ? 'broker.conversionTitle' : 'broker.assumptionsTitle')}</h2>
         <form className={s.form2} onSubmit={f.handleSubmit((v) => save.mutate(v))}>
-          <TextField
-            label={t('broker.yieldPellet')}
-            type="number"
-            step="0.01"
-            min="0.3"
-            max="1"
-            {...f.register('pellet')}
-          />
-          <TextField
-            label={t('broker.yieldBriquette')}
-            type="number"
-            step="0.01"
-            min="0.3"
-            max="1"
-            {...f.register('briquette')}
-          />
-          <TextField label={t('broker.procCostKg')} type="number" step="0.01" {...f.register('proc')} />
+          {manufacturing && (
+            <>
+              <TextField
+                label={t('broker.yieldPellet')}
+                type="number"
+                step="0.01"
+                min="0.3"
+                max="1"
+                {...f.register('pellet')}
+              />
+              <TextField
+                label={t('broker.yieldBriquette')}
+                type="number"
+                step="0.01"
+                min="0.3"
+                max="1"
+                {...f.register('briquette')}
+              />
+              <TextField label={t('broker.procCostKg')} type="number" step="0.01" {...f.register('proc')} />
+            </>
+          )}
           <TextField
             label={t('broker.transportRate')}
             type="number"
@@ -111,8 +118,12 @@ export default function Settings() {
       <h2 style={{ marginTop: 24 }}>{t('broker.densityTitle')}</h2>
       <p className={s.note}>{t('broker.densityNote')}</p>
       <Async q={cats}>{(rows) => <DensityTable rows={rows} />}</Async>
-      <h2 style={{ marginTop: 24 }}>{t('broker.productsTitle')}</h2>
-      <Async q={products}>{(rows) => <ProductTable rows={Array.isArray(rows) ? rows : []} />}</Async>
+      {marketplace && (
+        <>
+          <h2 style={{ marginTop: 24 }}>{t('broker.productsTitle')}</h2>
+          <Async q={products}>{(rows) => <ProductTable rows={Array.isArray(rows) ? rows : []} />}</Async>
+        </>
+      )}
     </>
   );
 }

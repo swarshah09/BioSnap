@@ -15,7 +15,7 @@ test('no sign-in or sign-out anywhere, and every app works without authenticatin
   await expect(page.getByRole('link', { name: /sign in|create a (seller|buyer) account/i })).toHaveCount(0);
 
   // the chooser opens each app directly
-  await page.getByRole('link', { name: /I buy biomass fuel/ }).click();
+  await page.getByRole('link', { name: /I buy agricultural waste/ }).click();
   await expect(page).toHaveURL(/\/consumer\/dashboard/);
 
   for (const role of ['seller', 'consumer', 'broker'] as const) {
@@ -25,10 +25,15 @@ test('no sign-in or sign-out anywhere, and every app works without authenticatin
   }
 
   // the public marketplace and the direct API both work with no credentials at all
-  await page.goto('/marketplace');
+  await page.goto('/marketplace'); // the listing marketplace is off: it lands on the bulk-order form
+  await expect(page).toHaveURL(/\/consumer\/orders\/new/);
   await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible();
   const me = await page.request.get('/api/v1/users/me', { headers: { 'x-biosnap-role': 'broker' } });
   expect(me.ok()).toBe(true);
   expect((await me.json()).data.role).toBe('broker');
-  expect((await page.request.post('/api/v1/auth/login', { headers: { 'x-biosnap-csrf': '1' }, data: {} })).status()).toBe(404);
+  expect(
+    (
+      await page.request.post('/api/v1/auth/login', { headers: { 'x-biosnap-csrf': '1' }, data: {} })
+    ).status(),
+  ).toBe(404);
 });

@@ -2,6 +2,13 @@
 .wrap {
   @include m.card;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  @media (max-width: 700px) {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    overflow: visible;
+  }
 }
 .table {
   width: 100%;
@@ -22,6 +29,16 @@
     padding: 12px 14px;
     border-top: 1px solid var(--border);
     vertical-align: middle;
+    overflow-wrap: normal; // wrap between words, never in the middle of one
+    word-break: normal;
+  }
+  td:first-child {
+    white-space: nowrap; // codes such as ORD-000013 stay on one line
+  }
+  @media (max-width: 900px) {
+    .hm {
+      display: none; // secondary columns drop out on tablets and phones
+    }
   }
   tr.click {
     cursor: pointer;
@@ -36,6 +53,57 @@
     .hm {
       display: none;
     }
+    // Stacked cards: each row becomes a card, each cell shows its column label.
+    &,
+    tbody {
+      display: block;
+    }
+    thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+    }
+    tr {
+      display: block;
+      margin: 0 0 12px;
+      padding: 6px 4px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-1);
+    }
+    td {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      border: 0;
+      padding: 7px 12px;
+      text-align: end;
+      &::before {
+        content: attr(data-label);
+        flex: none;
+        max-width: 45%;
+        text-align: start;
+        color: var(--text-muted);
+        font-size: 0.78rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      &[data-label='']::before {
+        display: none;
+      }
+      &[data-label=''] {
+        justify-content: flex-end;
+      }
+    }
+    td:first-child {
+      font-weight: 700;
+      white-space: normal;
+    }
   }
 }
 .pager {
@@ -48,6 +116,7 @@
 .stat {
   @include m.card;
   padding: 16px 18px;
+  min-width: 0;
   display: flex;
   gap: 14px;
   align-items: flex-start;
@@ -92,6 +161,29 @@
   display: grid;
   gap: 14px;
   margin-bottom: 18px;
+  min-width: 0;
+  > * {
+    min-width: 0;
+  }
+  @media (max-width: 520px) {
+    gap: 10px;
+    &.dense {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      .stat {
+        flex-direction: column;
+        gap: 8px;
+        padding: 12px 14px;
+      }
+      .statIcon {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+      }
+      .statValue {
+        font-size: 1.25rem;
+      }
+    }
+  }
 }
 .dl {
   display: grid;

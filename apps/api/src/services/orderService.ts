@@ -1,9 +1,10 @@
 import type { Types } from 'mongoose';
-import { ORDER_HOLDS_STOCK, ORDER_MACHINE, type OrderStatus } from '@biosnap/shared';
+import { ORDER_HOLDS_STOCK, ORDER_MACHINE, isProcessedProductType, type OrderStatus } from '@biosnap/shared';
 import { B2BOrder, ProcessingHub, Product } from '../models';
 import { AppError, badRequest, conflict, forbidden, notFound } from '../utils/errors';
 import { createWithCode } from '../utils/codes';
 import { DISTRICT_COORDS, roadKm } from '../utils/geo';
+import { featureDisabled, isEnabled } from '../config/features';
 import { getConfig } from './platformConfig';
 import { move } from './transitions';
 import { audit, notify } from './audit';
@@ -22,12 +23,14 @@ const MIN_DELIVERY_PAISE = 150_000;
 
 /** Server-side order pricing: subtotal + transport + handling + demonstration tax. The client's totals are never trusted. */
 export async function priceOrder(input: QuoteInput) {
-  const cfg = await getConfig();
   const lines = [];
   let hubId: string | undefined;
   for (const it of input.items) {
     const product: any = await Product.findById(it.productId).populate('inventoryItem');
     if (!product || !product.active) throw notFound('Product');
+    // Processed fuels cannot be bought while FEATURE_PROCESSED_FUEL_SALES is off (BioSnap sells raw segregated waste).
+    if (isProcessedProductType(product.productType) && !isEnabled('processedFuelSales'))
+      throw featureDisabled('processedFuelSales');
     if (product.productType === 'CBG_ENQUIRY' || !product.inventoryItem) {
       throw badRequest(
         'Compressed Bio-Gas is sold by enquiry. Please request a quotation.',
@@ -63,10 +66,30 @@ export async function priceOrder(input: QuoteInput) {
   const tonnes = lines.reduce((s, l) => s + l.quantityKg, 0) / 1000;
   const subtotalPaise = lines.reduce((s, l) => s + l.subtotalPaise, 0);
   const hub = hubId ? await ProcessingHub.findById(hubId).lean() : null;
+  const b = await priceBreakdown({
+    subtotalPaise,
+    tonnes,
+    fulfilment: input.fulfilment,
+    hub,
+    location: input.location,
+  });
+  return { lines, hubId, ...b };
+}
+
+/** Transport (delivery only), handling and demonstration tax on top of a goods subtotal. Shared by cart orders and bulk-order quotations. */
+export async function priceBreakdown(o: {
+  subtotalPaise: number;
+  tonnes: number;
+  fulfilment: 'SELF_PICKUP' | 'DELIVERY';
+  hub?: { lat?: number | null; lng?: number | null } | null;
+  location?: { district?: string; lat?: number; lng?: number };
+}) {
+  const cfg = await getConfig();
+  const { subtotalPaise, tonnes, hub } = o;
   let distanceKm = 0;
   let transportPaise = 0;
-  if (input.fulfilment === 'DELIVERY') {
-    const loc = input.location;
+  if (o.fulfilment === 'DELIVERY') {
+    const loc = o.location;
     const to: [number, number] | undefined =
       loc?.lat != null && loc?.lng != null
         ? [loc.lat, loc.lng]
@@ -82,8 +105,6 @@ export async function priceOrder(input: QuoteInput) {
   const additionalPaise = Math.round(tonnes * LOADING_PAISE_PER_TONNE);
   const taxPaise = Math.round(((subtotalPaise + transportPaise + additionalPaise) * cfg.taxRatePct) / 100);
   return {
-    lines,
-    hubId,
     distanceKm,
     pricing: {
       subtotalPaise,
@@ -141,6 +162,8 @@ async function reserveAll(order: any, by: Types.ObjectId) {
 }
 
 export async function advanceOrder(order: any, to: OrderStatus, actor: Actor) {
+  if (order.flow === 'BULK_REQUEST')
+    throw badRequest('Use the bulk order workflow for this order', 'USE_BULK_WORKFLOW');
   if (to === 'CONFIRMED') {
     // Confirming an order reserves stock straight away so the same tonne cannot be promised twice.
     move('Order', ORDER_MACHINE, order, 'CONFIRMED', actor._id);
@@ -184,6 +207,8 @@ export async function advanceOrder(order: any, to: OrderStatus, actor: Actor) {
 }
 
 export async function buyerCancel(order: any, actor: Actor) {
+  if (order.flow === 'BULK_REQUEST')
+    throw badRequest('Use the bulk order workflow for this order', 'USE_BULK_WORKFLOW');
   if (String(order.buyer) !== String(actor._id)) throw forbidden();
   if (!['PLACED', 'INVENTORY_RESERVED', 'READY'].includes(order.status))
     throw conflict('This order can no longer be cancelled online. Please contact BioSnap.', 'ORDER_LOCKED');

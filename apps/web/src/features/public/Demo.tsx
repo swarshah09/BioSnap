@@ -14,9 +14,10 @@ const SCENES = [
   { n: 2, role: 'seller', to: '/seller/scan' },
   { n: 3, role: 'seller', to: '/seller/listings/new' },
   { n: 4, role: 'broker', to: '/broker/listings?status=SUBMITTED' },
-  { n: 5, role: 'broker', to: '/broker/processing-batches' },
-  { n: 6, role: 'consumer', to: '/consumer/marketplace?type=PELLET' },
-  { n: 7, role: 'broker', to: '/broker/dashboard' },
+  { n: 5, role: 'broker', to: '/broker/inventory' },
+  { n: 6, role: 'consumer', to: '/consumer/orders/new' },
+  { n: 7, role: 'broker', to: '/broker/bulk-orders' },
+  { n: 8, role: 'broker', to: '/broker/dashboard' },
 ] as const;
 const ROLES: [Role, typeof Tractor][] = [
   ['seller', Tractor],
@@ -51,11 +52,7 @@ export default function Demo() {
             <Icon size={32} color="var(--green)" aria-hidden />
             <h2>{t(`demo.as.${role}`)}</h2>
             <p>{t(`demo.asText.${role}`)}</p>
-            <Button
-              block
-              size="lg"
-              onClick={() => go(homeFor(role))}
-            >
+            <Button block size="lg" onClick={() => go(homeFor(role))}>
               {t('demo.enter')}
             </Button>
           </Card>
@@ -70,10 +67,7 @@ export default function Demo() {
           </h3>
           <p>{t(`demo.scenes.${sc.n}.text`)}</p>
           <div className={s.row}>
-            <Button
-              variant="secondary"
-              onClick={() => go(sc.to, 'lang' in sc ? sc.lang : undefined)}
-            >
+            <Button variant="secondary" onClick={() => go(sc.to, 'lang' in sc ? sc.lang : undefined)}>
               {t('demo.go', { role: t(`demo.roleName.${sc.role}`) })}
             </Button>
             <SpeakButton k={`demo.scenes.${sc.n}.text`} size="sm" />

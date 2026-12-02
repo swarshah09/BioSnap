@@ -14,6 +14,11 @@ export default defineConfig({
       JWT_SECRET: 'test-secret-test-secret',
       DEMO_MODE: 'true',
       AUTH_DISABLED: 'false',
+      // The existing suites exercise the retained processed-fuel / manufacturing code, so they run with the flags ON.
+      // features.test.ts switches them OFF at runtime to test the current business model.
+      FEATURE_PROCESSED_FUEL_SALES: 'true',
+      FEATURE_MANUFACTURING: 'true',
+      FEATURE_LISTING_MARKETPLACE: 'true', // legacy cart marketplace; bulkOrders.test.ts switches it OFF at runtime
     },
   },
 });

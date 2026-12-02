@@ -158,7 +158,13 @@ export async function deliverToHub(pickup: any, hubId: string, actor: Actor) {
     { new: true },
   );
   if (!claimed) throw conflict('This material was already delivered to a hub', 'ALREADY_DELIVERED');
-  const item = await ensureItem({ hub: hub._id, productType: 'RAW_BIOMASS', category: listing.category });
+  // Segregation: stock is kept per material AND the quality grade given at weight verification.
+  const item = await ensureItem({
+    hub: hub._id,
+    productType: 'RAW_BIOMASS',
+    category: listing.category,
+    grade: listing.verification.grade ?? 'A',
+  });
   const netKg = listing.verification.netKg!;
   const cost = (listing.verification.finalPayoutPaise ?? 0) + (pickup.transportCostPaise ?? 0); // landed cost
   await receive(item._id, netKg, cost, 'RECEIVE_RAW', { model: 'WasteListing', id: listing._id }, actor._id);
